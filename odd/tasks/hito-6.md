@@ -50,7 +50,7 @@ Cerrar el proyecto con evidencia presentable de los ocho criterios de la rúbric
 |---|---|---|---|---|
 | H6-D1 | Mathias + David | specs | P0 | `docs/evidencia-hito-6.md` con los 8 criterios, enlaces y “No verificable” explícito |
 | H6-D2 | Mathias + David | specs | P0 | `docs/producto/resumen-funcional-final.md` con 24 capacidades, estado real/fallback, URLs y límites |
-| H6-D3 | Sebastian + Mathias | specs | P0 | `docs/arquitectura/final.md` + `c4.md` actualizado (Kong, consumidor, CloudAMQP, Storage, observabilidad); índice de ADR con 33 entradas |
+| H6-D3 | Sebastian + Mathias | specs | P0 | `docs/arquitectura/final.md` + `c4.md` actualizado (Kong, consumidor, CloudAMQP, Storage, observabilidad); índice de ADR con 35 entradas (0001–0035) |
 | H6-D4 | Sebastian + David | specs | P0 | `docs/seguridad/informe-pruebas-seguridad.md` con ≥2 pruebas, OWASP Top 10, runs y riesgos residuales |
 | H6-D5 | Nikol + Diego | specs | P0 | `docs/demo/guion-demo-final.md`: 8–10 min, datos, URLs, fallback G6/G5/G7/LLM, preflight y ensayo |
 | H6-D6 | Mathias + David | specs | P0 | `docs/operacion/observabilidad-alertas.md` + ADR-0034 propuesto: señales, umbrales, owners, canal y runbook |
@@ -68,8 +68,9 @@ Cerrar el proyecto con evidencia presentable de los ocho criterios de la rúbric
 | H6-S1 | Sebastian | backend | P1 | Informe de seguridad: ZAP + CodeQL/Trivy/SCA, mapeo OWASP, prueba de auth/IDOR con dos clientes |
 | H6-S2 | Mathias | backend | P1 | Observabilidad mínima: `/metrics` o equivalente, dashboard, alertas de 5xx/p95/readiness/catálogo/outbox/DLQ |
 | H6-S3 | Mathias | backend | P2 | SMTP real o excepción ratificada; `ATTACHMENT_STORAGE=supabase` o excepción con dueño/fecha |
-| H6-S4 | Sebastian | backend | P2 | `performance.yml` enlaza `docs/slo-performance.md` en `development`, no `main` |
+| H6-S4 | Sebastian | backend | P2 | Cerrar #297: `performance.yml` enlaza `docs/slo-performance.md` en `development`, no `main`, y el warm-up alerta |
 | H6-S5 | Nikol | frontend | P2 | E2E-07 determinista sin `test.skip` condicional por variantes |
+| H6-S6 | Sebastian | backend | P1 | Cerrar #298: separar monitoreo del gate de despliegue, verificación post-deploy real (readiness, catálogo, gateway) y rollback documentado |
 
 ### Fase 3: demo y cierre
 

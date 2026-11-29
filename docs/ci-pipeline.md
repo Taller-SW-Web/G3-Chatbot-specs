@@ -73,6 +73,43 @@ No hay `nx affected`: el build de Next.js es monolítico. El job `validate` agru
 - Un cambio en `sonar-project.properties` requiere `ci:sonar-config` y revisión de owner.
 - Los helpers con token se ejecutan desde el commit base cuando existe; el PR de bootstrap usa su copia una vez.
 
+## Despliegue y verificación post-despliegue
+
+El CI valida el código; **no demuestra que el runtime esté sano**. La verificación de producción vive en workflows separados y no forma parte del gate de PR ([ADR-0035](arquitectura/adr/ADR-0035-verificacion-post-despliegue-desacoplada.md), issue [#298](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/298)).
+
+### Caso `ef195cb` (2026-11-28/29)
+
+| Capa | Resultado |
+|---|---|
+| CI del commit | ✅ run [46191208312](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46191208312): 20 jobs verdes |
+| Railway backend | ✅ deployment `03e1645a-87de-4736-9d04-1595cde41e41` en `SUCCESS`; 1/1 réplica; `/health` 200 |
+| Railway consumer | ✅ deployment `c2a27f62-99e2-44c1-82f7-06ef14197653` en `SUCCESS` |
+| Railway gateway | ⏭️ `SKIPPED` por `watchPatterns=/gateway/**`; el commit no tocó `gateway/` |
+| `Verify production` | ✅ run [46191664178](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46191664178): solo `/health` y OpenAPI |
+| `Daily production smoke` | ❌ run [46298066882](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46298066882): catálogo 503 |
+| `Catalog keep-alive` | ❌ runs de 03:38, 12:37, 16:43 y 20:54 UTC: catálogo 503 |
+
+El commit quedó en rojo por el **monitoreo**, no por el despliegue. `/health` y `/health/ready` siguieron en 200; el que no respondía era G6 Productos. El CI de PR usa módulos fake/respx y no puede detectar una dependencia externa caída.
+
+### Regla: el monitoreo no es un gate de despliegue
+
+- `smoke.yml` y `warmup.yml` son **monitoreo**: fallan, alertan y crean/actualizan una issue; no deben bloquear un deployment ni decidir el estado del commit.
+- `verify-production.yml` es **verificación post-despliegue**: comprueba `/health/ready`, catálogo, el 403 del gateway y el frontend. Corre después del deployment y no espera un check requerido.
+- Los checks requeridos de `development` no cambian: `test` + `Analyze (python)` en backend; `check` + `Analyze (javascript-typescript)` en frontend; `OpenSpec y enlaces` en specs.
+- Railway espera **todos** los check suites del commit cuando `source.checkSuites=true`. Mientras se mantenga el deploy nativo, un workflow programado que falle puede dejar un deployment en `WAITING`/`SKIPPED`; ver [`operacion/despliegues-railway.md`](operacion/despliegues-railway.md).
+
+### Flujo objetivo
+
+| Etapa | Qué corre | Bloquea |
+|---|---|---|
+| PR | CI full + gates de contrato, seguridad y Sonar | Merge |
+| Merge a `development` | Deploy de backend y consumer; gateway solo si cambia `gateway/` | Nada: el deploy es el siguiente paso |
+| Post-despliegue | `/health/ready`, catálogo, 403 del gateway, frontend | No bloquea el deploy; si falla, alerta e issue |
+| Monitoreo programado | Smoke diario y keep-alive del catálogo | No bloquea; alerta e issue |
+| Rollback | Redeploy del deployment anterior + verificación post-despliegue | Runbook |
+
+**Evolución posterior (fuera del Hito 6):** staging con aprobación manual de producción, deploy por GitHub Actions con `needs`, build-once y promoción por digest, y E2E/DAST contra staging. Se adoptan del flujo de referencia de PUC la separación CI/despliegue/verificación, el smoke post-deploy, la alerta/issue automática y el rollback; **no** se copian GitLab, Nx, Helm/Kubernetes, GxP, cobertura 100 %, 28 imágenes ni network policies.
+
 ## Verificación local (para colaboradores)
 
 El CI corre full: un PR de documentación también ejecuta tests, Docker, DAST, gateway y Sonar. Para reproducir los gates:

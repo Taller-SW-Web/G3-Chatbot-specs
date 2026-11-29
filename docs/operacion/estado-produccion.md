@@ -1,7 +1,7 @@
 # Estado de producción — Canal Chatbot G3
 
-> **Snapshot:** 2026-11-29 04:00 UTC. No es un monitoreo continuo; re-verificar antes de la demo.
-> **Commits:** backend `ef195cb`, frontend `0c24277`; specs `7f45b33`.
+> **Snapshot:** 2026-11-29 23:10 UTC. No es un monitoreo continuo; re-verificar antes de la demo.
+> **Commits:** backend `ef195cb`, frontend `0c24277`; specs `af25cce`.
 > **Regla:** este documento declara el estado real, incluido lo que está degradado. No reemplaza los runbooks.
 
 ## 1. Checks de solo lectura
@@ -16,9 +16,11 @@
 | Kong `https://g3-chatbot-gateway-production.up.railway.app/health` | **200**, `Via: 1.1 kong/3.9.5` | Gateway vivo |
 | `GET .../api/v1/sesion/perfil` directo | **401** | Auth funciona; **no** es 403 de gateway (#283) |
 | `GET .../api/v1/chat/conversaciones` directo | **200/201** | Bypass del gateway confirmado (#283) |
-| `GET .../api/v1/catalogo/productos` | **404/503** | G6 no disponible |
-| `GET .../api/v1/catalogo/promociones` | **404/503** | G6 no disponible |
-| G6 host `api-gateway.calmgrass-...` | HTML “Azure Container App - Unavailable” | G6 caído/no desplegado |
+| `GET .../api/v1/catalogo/productos` | **503** `SERVICIO_NO_DISPONIBLE` + `correlationId` | G6 no disponible; ya no se propaga 404 en la colección |
+| `GET .../api/v1/catalogo/promociones` | **503/404** | G6 no disponible |
+| G6 host `api-gateway.calmgrass-...` | HTML “Azure Container App - Unavailable” (`404`) | G6 caído/detenido, no es el backend de G3 |
+| `Verify production` (`ef195cb`) | ✅ run `46191664178` | Solo `/health` y OpenAPI |
+| `Production health` / `Catalog warm-up` | ❌ runs `46298066882`, `46221270792` | Catálogo 503; el commit `ef195cb` queda rojo por monitoreo |
 
 ## 2. Estado por componente
 
@@ -36,6 +38,7 @@
 | SMTP | ❌ `fake` | No envía correo real |
 | Adjuntos | 🟡 `local` | Volumen efímero |
 | Observabilidad | ❌ mínima | Sin métricas/dashboard/alertas |
+| CI/CD | ✅ build/deploy; ⚠️ monitoreo | `ef195cb` desplegó en `SUCCESS`; el commit está rojo por smoke/keep-alive de G6 (#298) |
 
 ## 3. Incidente activo: catálogo/G6
 
@@ -44,6 +47,7 @@
 - El host de G6 devuelve “Azure Container App - Unavailable”, lo que apunta a un servicio detenido/no desplegado, no a Kong.
 - **Impacto:** home, catálogo, búsqueda, carrito y checkout con datos reales; E2E real 1/3.
 - **Acción:** H6-00/H6-01: restaurar G6 o cambiar `PRODUCTS_BASE_URL`; mapear el fallo a 503 `SERVICIO_NO_DISPONIBLE`, no a 404. Mientras tanto, fallback declarado.
+- **Efecto en CI/CD:** el 2026-11-28 `ef195cb` desplegó backend y consumer en `SUCCESS`; el 2026-11-29 el smoke y el warm-up fallaron por el catálogo y dejaron check runs rojos sobre el commit. `Verify production` pasó porque solo miraba `/health` y OpenAPI. No es un fallo de build ni de despliegue (#298).
 
 ## 4. Límites y riesgos
 
@@ -52,6 +56,7 @@
 - **#288:** `FakeEmailSender` registra el correo completo.
 - **SMTP/Storage:** excepciones aceptadas con riesgo; declararlas en la demo.
 - **Observabilidad:** `/health` no detecta el catálogo caído; el warm-up es el único indicador.
+- **Monitoreo vs gate:** `source.checkSuites=true` en backend y consumer hace que Railway espere todos los check suites; un smoke rojo por G6 puede dejar un deployment en `WAITING`/`SKIPPED`. Se separa en #298.
 - **Datos:** no usar datos reales en la demo; el correo es fake.
 
 ## 5. Cómo re-verificar

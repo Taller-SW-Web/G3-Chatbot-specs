@@ -28,8 +28,15 @@
   commit que era HEAD cuando se disparó. Si falla, “envenena” ese commit aunque el fallo sea externo al
   código desplegado.
 
-Ejemplo real: el commit `5b670e8` quedó `SKIPPED` el 2026-11-26 porque el run programado
+Ejemplo real 1: el commit `5b670e8` quedó `SKIPPED` el 2026-11-26 porque el run programado
 `Production health` falló sobre ese HEAD; el check `test` estaba verde.
+
+Ejemplo real 2: el commit `ef195cb` desplegó backend y consumer en `SUCCESS` el 2026-11-28
+(21:27 UTC). El 2026-11-29 los workflows programados `Production health` y `Catalog warm-up`
+fallaron por G6 (503) y esos check runs quedaron asociados al commit. El código y el deploy
+estaban bien; el rojo era de una dependencia externa. `Verify production` pasó porque solo
+comprobaba `/health` y OpenAPI. Es el caso que justifica separar el monitoreo del gate
+([#298](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/298)).
 
 ## 3. Diagnóstico
 
@@ -72,7 +79,26 @@ propios check suites.
 Vuelve a lanzar el deployment del commit actual cuando los workflows estén verdes. Si el timeout se
 repite, revisa la cola de runners y la duración de `test`/CodeQL antes de tocar Wait for CI.
 
-## 5. Rollback de Wait for CI
+## 5. Verificación post-despliegue
+
+`verify-production.yml` corre después del deployment y **no** es un check requerido. Comprueba:
+
+| Check | Comando | Esperado |
+|---|---|---|
+| Liveness | `curl -fsS .../health` | 200 `status=ok` |
+| Readiness | `curl -fsS .../health/ready` | 200 `database=up` |
+| Catálogo | `curl -fsS ".../api/v1/catalogo/productos?pagina=1&tamanio=1"` | 200 con productos; 503 = G6 caído |
+| Gateway directo | `curl -o /dev/null -w "%{http_code}" .../api/v1/sesion/perfil` | 403 `GATEWAY_REQUIRED` cuando #283 esté cerrado; hoy 401 |
+| Gateway health | `curl -fsS https://g3-chatbot-gateway-production.up.railway.app/health` | 200 |
+| Frontend | `curl -o /dev/null -w "%{http_code}" https://g3-chatbot-frontend.vercel.app/` | 200 |
+
+Reglas:
+
+1. Si falla readiness o el frontend, el deployment se considera fallido: rollback.
+2. Si falla solo el catálogo (G6), el backend sigue sano: se alerta y se abre/actualiza una issue; no se hace rollback del backend.
+3. El resultado se publica en el run y se enlaza desde el issue del deployment; no se agrega un check requerido nuevo.
+
+## 6. Rollback de Wait for CI
 
 Desactivar Wait for CI es una **excepción de plataforma**, no una operación normal. Requiere aprobación
 del owner de plataforma y debe registrarse en el issue o PR que la justifica.
@@ -86,10 +112,12 @@ del owner de plataforma y debe registrarse en el issue o PR que la justifica.
 3. Despliega y verifica `/health` y `/openapi.json`.
 4. Vuelve a activarlo en cuanto el gate vuelva a estar verde; no lo dejes apagado.
 
-## 6. Referencias
+## 7. Referencias
 
-- [`ci-pipeline.md`](../ci-pipeline.md) — checks requeridos, full mode y gates.
+- [`ci-pipeline.md`](../ci-pipeline.md) — checks requeridos, full mode, gates y verificación post-despliegue.
+- [`ADR-0035`](../arquitectura/adr/ADR-0035-verificacion-post-despliegue-desacoplada.md) — decisión de separar el monitoreo del gate.
 - `G3-Chatbot-backend/.github/workflows/smoke.yml` — smoke programado de producción.
 - `G3-Chatbot-backend/.github/workflows/verify-production.yml` — verificación post-deploy.
 - Backend [#221](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/221) — activación de Wait for CI en el consumidor.
+- Backend [#298](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/298) — monitoreo post-deploy vs gate de despliegue.
 - [`evidencia-mecanismo-asincrono.md`](../evidencia-mecanismo-asincrono.md) — evidencia del outbox y del incidente.

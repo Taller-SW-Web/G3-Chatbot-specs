@@ -47,5 +47,7 @@ Reglas:
 | [ADR-0031](ADR-0031-api-gateway-kong-oss.md) | Kong OSS en modo DB-less como API Gateway delante del backend | Aceptada | 2026-11-26 |
 | [ADR-0032](ADR-0032-pipeline-ci-por-alcance.md) | Pipeline de CI por alcance, costo y evidencia | Aceptada; ejecución full desde ADR-0033 | 2026-11-27 |
 | [ADR-0033](ADR-0033-pipeline-full-en-cada-run.md) | Pipeline full en cada run | Aceptada | 2026-11-27 |
+| [ADR-0034](ADR-0034-observabilidad-y-alertas.md) | Observabilidad y alertas mínimas del Canal Chatbot | Propuesta | 2026-11-29 |
+| [ADR-0035](ADR-0035-verificacion-post-despliegue-desacoplada.md) | Verificación post-despliegue desacoplada del gate de CI | Propuesta | 2026-11-29 |
 
 Las vistas que estas decisiones explican están en el [modelo C4](../c4.md).

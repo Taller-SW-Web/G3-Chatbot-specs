@@ -1,5 +1,7 @@
 # Pipeline de CI en GitHub
 
+> **Actualización 2026-11-29:** las cifras de tests de este documento pueden ser históricas. Runs vigentes: backend [46191208312](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46191208312) (2 013 unitarias, 87 de integración), frontend [46139308487](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/actions/runs/46139308487) (978 unitarias, 26 E2E), specs [46134781778](https://github.com/Taller-SW-Web/G3-Chatbot-specs/actions/runs/46134781778).
+
 Este documento describe el pipeline vigente de los tres repositorios. La ejecución full está decidida en [ADR-0033](arquitectura/adr/ADR-0033-pipeline-full-en-cada-run.md); el alcance y el costo original siguen explicados en [ADR-0032](arquitectura/adr/ADR-0032-pipeline-ci-por-alcance.md), y el gate de herramientas/seguridad en [ADR-0024](arquitectura/adr/ADR-0024-calidad-y-seguridad-en-el-pipeline.md).
 
 ## Reglas comunes

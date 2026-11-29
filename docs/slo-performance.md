@@ -9,6 +9,9 @@ carga: **catálogo**, **chat** y **checkout**. No crea comportamiento nuevo. Las
 los requisitos no funcionales que ya están en las specs, y este documento solo agrega lo que las
 specs no dicen: la tasa de error, el throughput y las condiciones de la medición.
 
+> [!IMPORTANT] Actualización 2026-11-29
+> La corrida vigente es [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505) (`dd07137`): **checkout en paralelo con 2 VUs**, **29,55 compras/s**, 7 098 eventos consumidos, 0 reintentos/DLQ/fallos. Las secciones que dicen “checkout en serie” o citan solo `45887721116` son históricas. #190 está cerrada.
+
 ## 1. Condiciones de la medición
 
 Los SLO se miden contra el **stack local o de CI**, nunca contra producción:
@@ -85,10 +88,7 @@ Criterios de la tabla:
 - **Chat sin `429`.** El límite de 20 mensajes por minuto por cliente (SPEC-05) es una regla de
   negocio, no un fallo de capacidad. La carga se diseña para no tocarlo: cada cliente virtual tiene
   su propia sesión anónima (`chat_sid`) y espera entre mensajes.
-- **Checkout con un solo cliente.** El fake de Seguridad tiene un único cliente activo
-  (`cliente@demo.pe`) y el carrito es uno por cliente, así que dos compras en paralelo pelearían por
-  el mismo carrito. Por eso el checkout se mide en serie. Medirlo en paralelo exige sembrar más
-  clientes en el fake de Seguridad, un cambio en `shared/` que queda pendiente.
+- **Checkout en paralelo (desde 2026-11-28).** El fake de Seguridad ya siembra clientes adicionales; el run [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505) usa `CHECKOUT_VUS=2` y mide **29,55 compras/s** con 0 errores. La descripción de “un solo cliente / serie” queda como histórica de las corridas del 24–26/11.
 - **Throughput.** La carga objetivo representa la demo del curso con holgura (unas decenas de
   clientes a la vez). No es una prueba de capacidad máxima.
 
@@ -160,8 +160,9 @@ corridos en serie. **Los tres flujos cumplen todos los SLO.**
 Lectura: con los módulos y el LLM en fake, el backend queda uno o dos órdenes de magnitud por debajo
 de los techos. El margen es el presupuesto que queda para la latencia de los módulos reales y de
 OpenAI. El workflow manual `performance.yml` ya registra una corrida en GitHub Actions (H5-P3) y la
-corrida con RabbitMQ en Docker quedó cubierta por H5-P5 (2026-11-26). El checkout se mide en serie
-hasta ampliar el fake de Seguridad ([backend#190](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/190)).
+corrida con RabbitMQ en Docker quedó cubierta por H5-P5 (2026-11-26). El checkout ya se mide en
+paralelo con 2 VUs en la corrida [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505)
+(29,55 compras/s, 7 098 eventos, 0 fallos); backend#190 está cerrada.
 
 ## 5. Fuera de alcance
 

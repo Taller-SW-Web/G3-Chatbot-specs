@@ -3,6 +3,8 @@
 > Tarea H3-16 de [`odd/tasks/hito-3.md`](../odd/tasks/hito-3.md): casos de prueba a partir de los escenarios de las specs del hito y E2E de humo con Playwright.
 >
 > **Nota (2026-11-26):** documento histórico del Hito 3. La referencia a que Vercel publica producción desde `main` ya no aplica: producción ejecuta `development` y `main` es un placeholder de un commit con solo `README.md`.
+>
+> **Actualización 2026-11-29:** el catálogo de producción está 404/503 por G6; el E2E real está 1/3 y el de CI 26/26. El estado vigente y los pendientes están en [`evidencia-hito-3.md`](evidencia-hito-3.md).
 
 Cada caso sale de un escenario (`#### Scenario`) de las specs del alcance del hito, sin reinterpretarlo: **Dado** es la precondición, **Cuando** la acción y **Entonces** el resultado esperado. Si una spec cambia, el caso cambia con ella.
 

@@ -1,5 +1,7 @@
 # Auditoría de specs contra el código — noviembre 2026
 
+> **Documento histórico:** este corte es del 2026-11-21. Al 2026-11-29 el conteo es **124 requisitos/467 escenarios**, las evals están 9/9, G6 está caído y #283–#289 están abiertas. Para el estado vigente usar [`evidencia-hito-5.md`](evidencia-hito-5.md) y [`evidencia-hito-6.md`](evidencia-hito-6.md).
+
 > **Alcance:** 24 capabilities de `openspec/specs/` contra `G3-Chatbot-backend` (`development` en
 > `b75fbea6`, 1308 tests) y `G3-Chatbot-frontend` (`development` en `7432d463`, 744 tests), en el estado
 > del 2026-11-21.

@@ -4,9 +4,9 @@
 
 ## Responsables
 
-- **[completar]:** backend — endpoints propios, integración con Ventas (CSAT), reutilización de `AttachmentStorage`.
-- **[completar]:** frontend — pulgares/copiar en el chat, modal de calificación, pantalla de sugerencias.
-- **[completar] (QA):** casos de prueba a partir de los escenarios, verificación de que ninguno de los tres mecanismos bloquea el flujo principal si falla.
+- **Mathias:** backend — endpoints propios, integración con Ventas (CSAT), reutilización de `AttachmentStorage`.
+- **Diego:** frontend — pulgares/copiar en el chat, modal de calificación, pantalla de sugerencias.
+- **Nikol (QA):** casos de prueba a partir de los escenarios, verificación de que ninguno de los tres mecanismos bloquea el flujo principal si falla.
 
 ## Purpose
 

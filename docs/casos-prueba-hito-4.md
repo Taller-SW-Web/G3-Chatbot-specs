@@ -1,6 +1,13 @@
 # Casos de prueba del Hito 4
 
 > Tarea H4-Q1 de [`odd/tasks/hito-4.md`](../odd/tasks/hito-4.md): casos de prueba a partir de los escenarios de las specs del hito y E2E de humo con Playwright. Fecha: 2026-11-06.
+>
+> **Actualización 2026-11-29:** el documento se escribió contra `main`/2026-11-06. Hoy producción es `development`, Playwright corre en CI (26 E2E) y no quedan `test.fixme`; el catálogo está caído por G6. El estado vigente está en [`evidencia-hito-4.md`](evidencia-hito-4.md).
+>
+
+
+> [!NOTE] Actualización 2026-11-29
+> Playwright **sí corre en CI** (26 E2E en el run `46139308487`), `development` es producción y `main` es placeholder. El documento conserva el corte del 2026-11-06; el estado vigente y los pendientes están en [`evidencia-hito-4.md`](evidencia-hito-4.md).
 
 Cada caso sale de un escenario (`#### Scenario`) de las specs del alcance del hito, sin reinterpretarlo: **Dado** es la precondición, **Cuando** la acción y **Entonces** el resultado esperado. Si una spec cambia, el caso cambia con ella.
 

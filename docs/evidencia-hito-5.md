@@ -3,7 +3,31 @@
 > Tarea **H5-I3** de [`odd/tasks/hito-5.md`](../odd/tasks/hito-5.md), issue [#61](https://github.com/Taller-SW-Web/G3-Chatbot-specs/issues/61).
 > Fecha de corte: **2026-11-27** (UTC). Entorno de referencia: `development` en backend, frontend y specs; producción sobre `development`.
 
+> [!IMPORTANT] Actualización 2026-11-29
+> El cuerpo de este documento conserva el corte del **2026-11-27** como evidencia histórica. Al HEAD `ef195cb`/`0c24277`, estos datos cambiaron:
+>
+> | Tema | Estado al 2026-11-27 | Estado verificado al 2026-11-29 |
+> |---|---|---|
+> | Evals | 7/9; #175/#258 abiertos | **9/9, 0 skipped**; run [46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507); #175/#258 cerrados |
+> | H5-P3 | Pendiente; checkout en serie | **Cerrada**; run [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505), checkout 2 VUs, 29,55 compras/s |
+> | H5-F1 | PR #198 abierto; P1 #182–#191 abiertos | **Cerrada**; PR #198 mergeado; P1 cerrados; quedan P2 #209–#211 |
+> | H5-X1 | Producción verificada | **Parcial**: catálogo 404/503 por G6; gateway bypass #283; E2E real 1/3 |
+> | Runs de referencia | `46050322098`/`46048924659` | `46191208312`/`46139308487`/`46166152507`/`46146016505` |
+>
+> Para el estado vigente usar esta tabla y [`estado-produccion.md`](operacion/estado-produccion.md). No presentar las secciones de abajo sin esta corrección.
+
 Este documento reúne la evidencia verificable del Hito 5. No repite los casos: la matriz operativa está en [`casos-prueba-hito-5.md`](casos-prueba-hito-5.md). Cuando una sección aún no tiene evidencia, se indica el issue que la va a producir; no se marca como cumplida.
+
+> [!IMPORTANT] Actualización 2026-11-29
+> El cuerpo de este documento conserva el corte del 2026-11-27. Al HEAD actual:
+> - **Evals:** **9/9, 0 skipped** con `gpt-6-luna`, run [46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507); #175 y #258 cerradas.
+> - **H5-P3:** cerrada; run [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505) con checkout paralelo (2 VUs), **29,55 compras/s**, 7 098 eventos consumidos, 0 fallos.
+> - **H5-F1:** cerrada; PR frontend [#198](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/pull/198) mergeado (`cad0d6e`), #145 y los P1 #182/#184/#186/#188/#189/#190 cerrados. Quedan P2 #209/#210/#211.
+> - **H5-X1:** **parcial**; el 2026-11-29 el catálogo devuelve 404/503 por G6 y el gateway directo no exige `X-Gateway-Secret` (#283). `/health` y `/health/ready` siguen 200.
+> - **Runs vigentes:** backend [46191208312](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46191208312), frontend [46139308487](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/actions/runs/46139308487), specs [46134781778](https://github.com/Taller-SW-Web/G3-Chatbot-specs/actions/runs/46134781778).
+> - **E2E real:** [46170508677](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/actions/runs/46170508677) → 1/3; **catálogo/G6** es el bloqueo.
+>
+> Para el estado vigente, usar esta actualización y [`evidencia-hito-6.md`](evidencia-hito-6.md). Las secciones 4.1, 5, 7 y 8 conservan el estado histórico del 27/11.
 
 ## 1. Resumen
 
@@ -12,14 +36,14 @@ Este documento reúne la evidencia verificable del Hito 5. No repite los casos: 
 | CI/CD y seguridad | ✅ | Backend #210 (DAST), #212/#214/#215 (CI); frontend #152; specs #220; runs de `development` |
 | Pruebas de integración y E2E | ✅ | Backend y frontend CI; `tests/integration`, `tests/e2e` |
 | Pruebas de contrato G7/G6/G2/G5 | ✅ | `tests/contract/`, job bloqueante `contract`; backend #226–#229, run 46050322098 |
-| Evals del chatbot | ✅ | Backend #230; primera corrida real 7/9 con `gpt-6-luna`, [run 46073219673](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46073219673); #245 cerrada y los 2 fallos de elección de herramienta quedan en seguimiento (#175, #258) |
-| Performance | ✅ | [`slo-performance.md`](slo-performance.md), run 45887721116 |
+| Evals del chatbot | ✅ | **9/9, 0 skipped** con `gpt-6-luna`, [run 46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507); #175 y #258 cerradas. La corrida 7/9 de `46073219673` es histórica |
+| Performance | ✅ | [`slo-performance.md`](slo-performance.md); run [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505) con checkout paralelo (2 VUs), 29,55 compras/s, 7 098 eventos |
 | Lighthouse y accesibilidad | ✅ | Frontend #180, job `lighthouse`, run 46048924659 |
 | API Management | ✅ | ADR-0031; backend #211/#214 y frontend #152; Kong desplegado en Railway (backend #178/#179, frontend #142 cerrados), verificado el 2026-11-27 |
 | Mecanismo asíncrono | ✅ | [`evidencia-mecanismo-asincrono.md`](evidencia-mecanismo-asincrono.md); #215 mergeado |
 | Casos de prueba y DoD | ✅ | [`casos-prueba-hito-5.md`](casos-prueba-hito-5.md) |
-| Evaluación integral del frontend (H5-F1) | 🟡 | [Informe](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/development/docs/evaluacion-integral-frontend.md); 8/8 en frontend PR #198 (abierto); P1 abiertos frontend #182/#184/#186/#188/#189/#190; ver §4.1 |
-| Producción | ✅ | Backend `/health` 200; backend, consumer y gateway en Railway con deploy `SUCCESS` (verificado el 2026-11-27); H5-X1 cerrado (backend #183) |
+| Evaluación integral del frontend (H5-F1) | ✅ | [Informe](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/development/docs/evaluacion-integral-frontend.md); PR #198 mergeado (`cad0d6e`); #145 y P1 #182/#184/#186/#188/#189/#190 cerrados; quedan P2 #209/#210/#211; ver §4.1 |
+| Producción | 🟡 | `/health` y `/health/ready` 200; Kong 3.9.5; **catálogo 404/503 por G6**; gateway bypass #283; H5-X1 **parcial**, no vigente al HEAD. Ver [`estado-produccion.md`](operacion/estado-produccion.md) |
 
 ## 2. CI/CD y seguridad
 

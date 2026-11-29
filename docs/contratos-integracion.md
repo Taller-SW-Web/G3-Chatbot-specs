@@ -1,5 +1,7 @@
 # Contratos de integración — Canal Chatbot
 
+> **Estado 2026-11-29:** A5 se considera cerrado por el contrato real; A17 (homologación G6) sigue pendiente y el host de G6 estaba caído al corte. No usar este documento como prueba de integración viva; la evidencia está en [`evidencia-integracion-g5.md`](evidencia-integracion-g5.md), [`evidencia-integracion-g7.md`](evidencia-integracion-g7.md) y [`estado-produccion.md`](operacion/estado-produccion.md).
+
 > Documento transversal migrado desde `specs-chatbot/`. Las referencias `SPEC-NN` corresponden a las capacidades de [`openspec/specs/`](../openspec/specs/) (ver el índice en el [README](../README.md#3-índice-de-especificaciones)). Las referencias a secciones numeradas de una spec (por ejemplo, "§4 Requisito 1") remiten a la línea *Trazabilidad* de cada requisito en su `spec.md`.
 
 Este documento reúne en un solo lugar lo que el chatbot **expone** a su frontend, lo que **consume** de los demás módulos y los acuerdos que siguen pendientes. Cada endpoint externo lleva uno de dos estados:

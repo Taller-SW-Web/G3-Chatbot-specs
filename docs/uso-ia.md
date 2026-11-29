@@ -32,7 +32,7 @@ Cambiar de proveedor o de modelo es configuración, no código: el motor de conv
 
 | Riesgo | Control | Dónde |
 |---|---|---|
-| El modelo inventa precios, stock o descuentos | Los datos comerciales salen siempre de las herramientas y se muestran en bloques estructurados, no en el texto del LLM. `OutputValidator` compara los montos, porcentajes y descuentos del texto con los resultados; está implementado y entra al turno con la integración de herramientas de SPEC-05 (PR #45 del backend, sin mergear al 2026-10-17) | ADR-0005; `src/domain/services/output_validator.py` (backend) |
+| El modelo inventa precios, stock o descuentos | Los datos comerciales salen siempre de las herramientas y se muestran en bloques estructurados, no en el texto del LLM. `OutputValidator` compara los montos, porcentajes y descuentos del texto con los resultados; está implementado y cableado en el turno (`src/modules/mod_chat/domain/output_validator.py`; PR #45 mergeado) | ADR-0005; `src/modules/mod_chat/domain/output_validator.py` (backend) |
 | El modelo ejecuta acciones no deseadas | Argumentos validados, identidad tomada siempre del token (nunca de los argumentos del modelo) y confirmación en pantalla para acciones con efecto económico o irreversible | ADR-0005; SPEC-05 |
 | *Prompt injection* desde los datos | Los resultados de las herramientas se envuelven en `<datos_herramienta>` y el system prompt indica tratarlos como datos, no como instrucciones | `src/application/prompts/system_prompt.py` (backend) |
 | Datos sensibles hacia el proveedor | `SensitiveDataFilter` redacta contraseñas, tarjetas y documentos de identidad antes de enviar el texto al LLM | `src/domain/services/sensitive_data_filter.py` (backend); [`privacidad.md`](conversacion/privacidad.md) |
@@ -49,7 +49,7 @@ El 2026-10-16 se probó por primera vez contra la API real de OpenAI ([ADR-0005]
 
 Resultado medido: turnos de 3 a 5 s; en el navegador, primer token a 1,19 s.
 
-Pendiente: el conjunto de evaluación de intenciones (`evals/intenciones.jsonl`, al menos 120 frases con 90 % de acierto en CI, según ADR-0005) todavía no existe; `tests/evals/` está vacío.
+Estado 2026-11-29: la suite de evals existe (`tests/evals/`) y la corrida real [46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507) dio **9/9, 0 skipped** con `gpt-6-luna`. Sigue pendiente el conjunto ampliado `evals/intenciones.jsonl` (120 frases, 90 % de acierto, ADR-0005); los 9 casos no equivalen a esa cobertura.
 
 ## 2. IA en el desarrollo: cómo se especificó y programó
 
@@ -59,9 +59,9 @@ El equipo trabaja con desarrollo guiado por especificaciones (*Spec-Driven Devel
 
 1. **Specs base:** 24 capacidades en `openspec/specs/<capacidad>/`, cada una con `spec.md` (requisitos con escenarios Dado, Cuando y Entonces) y `design.md` (integraciones, frontend, backend y desglose en tareas).
 2. **Cambios:** todo cambio de comportamiento se propone en `openspec/changes/<cambio>/` con propuesta, specs delta, diseño y tareas. Ningún requisito se edita a mano en la spec base.
-3. **Validación:** `npx @fission-ai/openspec validate --strict` revisa el formato antes de integrar.
+3. **Validación:** `npx @fission-ai/openspec@2.2.0 validate --specs` revisa el formato antes de integrar. No se usa `--strict`: el Gherkin está en español y el validador estricto exige `WHEN`/`THEN` en inglés.
 4. **Archivo:** al aprobarse, el cambio se fusiona en la spec base y queda en `openspec/changes/archive/` con su fecha. Ejemplo: `2026-10-16-ajustar-calificacion-compra-y-entrega`, que separó la calificación de la entrega y la valoración de la compra (SPEC-24).
-5. **Trazabilidad:** cada requisito lleva su línea *Trazabilidad*. `docs/producto/trazabilidad.md` enlaza requisito, historia de usuario, regla de negocio y endpoint, y el [documento de casos de prueba](casos-prueba-hito-3.md) tiene un caso por escenario (126 casos).
+5. **Trazabilidad:** cada requisito lleva su línea *Trazabilidad*. `docs/producto/trazabilidad.md` enlaza requisito, historia de usuario, regla de negocio y endpoint. Al corte hay **124 requisitos y 467 escenarios**; los casos por escenario están en el [documento de casos de prueba](casos-prueba-hito-3.md).
 
 Con esto, la IA genera código a partir de requisitos escritos, versionados y revisados, no a partir de pedidos sueltos.
 
@@ -100,7 +100,7 @@ Ningún código generado entra sin pasar por los mismos controles que el código
 | Control | Cómo se aplica | Evidencia |
 |---|---|---|
 | Specs como contrato | El código implementa requisitos y escenarios ya escritos; las pruebas citan el escenario que cubren | [Casos de prueba](casos-prueba-hito-3.md) |
-| Pruebas | Backend: más de 420 pruebas unitarias y más de 30 de integración contra PostgreSQL 18. Frontend: pruebas unitarias con Vitest y E2E con Playwright; las E2E de humo corren en CI | `tests/` de cada repo |
+| Pruebas | Backend: **2013 unitarias y 87 de integración** (run `46191208312`). Frontend: **978 unitarias y 26 E2E** (run `46139308487`). | `tests/` de cada repo |
 | CI obligatorio | `pytest` en el backend; `lint`, `typecheck`, `test` y `build` en el frontend | `.github/workflows/` de cada repo |
 | Revisión humana | `development` (producción) y `main` (placeholder) protegidas: PR obligatorio con una aprobación, y se descartan aprobaciones si llegan commits nuevos | Protección de ramas en GitHub (backend y frontend) |
 | Prueba manual | Los tramos con riesgo se verifican por HTTP o en el navegador contra una base migrada y, desde el 2026-10-16, contra el modelo real | ADR-0005 (enmienda del 2026-10-16) |
@@ -116,6 +116,6 @@ La revisión humana encontró y corrigió fallas reales en código asistido por 
 
 ## 3. Límites y riesgos aceptados
 
-- La salida del LLM no es determinista; cualquier cambio de prompt o de modelo debería pasar por la evaluación de intenciones, que aún no existe (sección 1.4).
-- Costo y latencia por turno (riesgo R9 de `docs/producto/alcance.md`): se acotan con contexto limitado y un timeout de 15 s por llamada al modelo (`LLM_TIMEOUT_SECONDS`). El límite de mensajes por minuto (SPEC-05, límites de uso) está especificado, pero aún no está implementado en el backend.
+- La salida del LLM no es determinista; la suite de 9 evals existe y está en verde, pero el conjunto ampliado de intenciones (`evals/intenciones.jsonl`, 120 frases/90 %) aún no existe (sección 1.4).
+- Costo y latencia por turno (riesgo R9 de `docs/producto/alcance.md`): se acotan con contexto limitado y un timeout de 15 s por llamada al modelo (`LLM_TIMEOUT_SECONDS`). El límite de mensajes por minuto está implementado en auth/carrito y en Kong (rate limiting perimetral).
 - El código asistido por IA puede verse correcto y fallar en casos borde; por eso cada tramo se cierra con pruebas, CI y una aprobación humana, y los hallazgos se registran en los planes de trabajo (`odd/tasks/`).

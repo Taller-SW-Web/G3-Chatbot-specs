@@ -15,6 +15,9 @@ Este documento reúne la evidencia de que las tareas del outbox salen de la API,
 
 Hallazgo de la prueba: tras reiniciar el broker, el consumidor no volvía a consumir mientras `/health` decía `ok`. La corrección está en el PR [#215](https://github.com/Taller-SW-Web/G3-Chatbot-backend/pull/215), mergeado en `development` (`7443120`); producción la recibe al redesplegar el consumidor (§5.3).
 
+> [!NOTE] Actualización 2026-11-29
+> El PR #215 está **mergeado** (`7443120`); la fila de §2 que lo describe como “abierto” quedó obsoleta. La evidencia de producción del 2026-11-27 es posterior a la corrección y el consumidor figura desplegado; la re-verificación al HEAD `ef195cb` sigue pendiente y se declara en §5.3.
+
 ## 2. Arquitectura y código
 
 ![Flujo asíncrono: outbox, RabbitMQ y consumidor](diagrams/flujo-asincrono-outbox.svg)
@@ -27,7 +30,7 @@ Los casos de uso de checkout y sugerencias escriben la fila de negocio y la fila
 |---|---|
 | Relay del outbox | PR [#196](https://github.com/Taller-SW-Web/G3-Chatbot-backend/pull/196), squash `bd57e30`, issue [#176](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/176) |
 | Consumidor | PR [#197](https://github.com/Taller-SW-Web/G3-Chatbot-backend/pull/197), `cd1e13d`, issues [#177](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/177) y [#168](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/168) (H5-P5) |
-| Reconexión del consumidor | PR [#215](https://github.com/Taller-SW-Web/G3-Chatbot-backend/pull/215), commit `d5a08f4` (abierto, pendiente de revisión al escribir este documento) |
+| Reconexión del consumidor | PR [#215](https://github.com/Taller-SW-Web/G3-Chatbot-backend/pull/215), mergeado `7443120`; producción recibe el fix al redesplegar el consumidor (§5.3) |
 | Topología y rutas | `src/shared/infrastructure/broker/topology.py` y `declare.py` del backend |
 
 Topología declarada en el código:

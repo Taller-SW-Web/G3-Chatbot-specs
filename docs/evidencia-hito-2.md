@@ -1,8 +1,13 @@
 # Evidencia del Hito 2
 
 > Registro histórico de autoría; no representa ownership vigente.
+>
+> **Actualización 2026-11-29:** este documento se escribió cuando `main` contenía el código. Hoy `main` es un placeholder de un commit con solo `README.md` en los tres repos y `development` es la rama por defecto y de producción. Los hashes del Hito 2 siguen siendo ancestros de `development`; para la evidencia vigente usar esta nota y [`evidencia-github-miembros.md`](evidencia-github-miembros.md).
 
 > Tarea H2-09 de [`odd/tasks/hito-2.md`](../odd/tasks/hito-2.md): checklist de evidencia del hito, casos de prueba iniciales y verificación de commits por integrante.
+
+> [!NOTE] Vigencia 2026-11-29
+> Este documento es un **registro histórico** del 2026-10-16. Hoy `main` es un placeholder de un commit con solo `README.md` en los tres repos y la rama viva es `development`; todos los hashes del Hito 2 son ancestros de `development`. La base tiene 4 migraciones (`0001` + auth/chat/checkout), no solo `0001`. Para el estado actual, usar [`evidencia-hito-6.md`](evidencia-hito-6.md) y [`evidencia-github-miembros.md`](evidencia-github-miembros.md).
 
 Verificado el 2026-10-16 contra los remotos, después de `git fetch` de los tres repositorios:
 

@@ -2,6 +2,13 @@
 
 > Tarea **H5-Q1** de [`odd/tasks/hito-5.md`](../odd/tasks/hito-5.md), issue [#60](https://github.com/Taller-SW-Web/G3-Chatbot-specs/issues/60).
 > Fecha de corte: **2026-11-27**. Entorno de referencia: CI de `development` con módulos externos en `fake` (ADR-0022) y producción sobre `development`.
+>
+> **Actualización 2026-11-29:** H5-E1 pasó a **9/9**, H5-P3 y H5-F1 están cerradas y el catálogo de producción está 404/503 por G6. El DoD de abajo conserva el corte del 27/11; usar [`evidencia-hito-5.md`](evidencia-hito-5.md).
+>
+> **Actualización 2026-11-29:** H5-E1 pasó a **9/9**; H5-P3 y H5-F1 están cerradas; el catálogo de producción está 404/503 por G6 y el gateway directo no exige secreto (#283). Ver [`evidencia-hito-5.md`](evidencia-hito-5.md) y [`estado-produccion.md`](operacion/estado-produccion.md).
+
+> [!IMPORTANT] Actualización 2026-11-29
+> H5-E1 está en **9/9** ([run 46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507)); H5-P3 está cerrada (run [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505), checkout 2 VUs, 29,55/s); H5-F1 está cerrada (PR #198 mergeado y P1 #182–#191 cerrados). El DoD de $4 y los pendientes de $5 conservan el corte del 27/11; el estado vigente está en [`evidencia-hito-5.md`](evidencia-hito-5.md).
 
 Este documento no reescribe las specs: fija los casos operativos que se ejecutan o se justifican para cerrar el Hito 5. Cada caso tiene precondición, pasos, resultado esperado, tipo y evidencia. Los escenarios completos siguen viviendo en `openspec/specs/<capacidad>/spec.md`.
 

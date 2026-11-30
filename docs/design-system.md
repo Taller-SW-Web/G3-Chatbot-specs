@@ -1,9 +1,10 @@
 # Design System — Inka Athletics (Mockups)
 
-> Fuente de verdad del frontend en `Mockups-Wireframes/app`.
-> Tokens definidos en `app/globals.css` (`@theme` de Tailwind CSS v4), fuentes en
-> `app/layout.tsx` (`next/font/google`), componentes en `app/page.tsx` y
-> `app/components/`.
+> Fuente de verdad del frontend en el código de `G3-Chatbot-frontend`:
+> tokens en `src/app/globals.css` (`@theme` de Tailwind CSS v4), fuentes en
+> `src/app/layout.tsx` (`next/font/google`) y componentes en `src/shared/ui/`.
+> Los wireframes del Hito 1 están inventariados en [`wireframes/README.md`](wireframes/README.md);
+> no hay exports versionados y se declara la ausencia.
 > Stack real: **Next.js 16.3.6 App Router + React 19.2.8 + TypeScript 5 + Tailwind CSS v4**
 > (`@tailwindcss/postcss ^4`, sin `tailwind.config`, todo por CSS variables).
 > Logos en `public/logos/inka-volt-sinfondo.png` y `inka-negro-sinfondo.png`.

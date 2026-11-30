@@ -3,12 +3,7 @@
 > Tarea **H5-Q1** de [`odd/tasks/hito-5.md`](../odd/tasks/hito-5.md), issue [#60](https://github.com/Taller-SW-Web/G3-Chatbot-specs/issues/60).
 > Fecha de corte: **2026-11-27**. Entorno de referencia: CI de `development` con módulos externos en `fake` (ADR-0022) y producción sobre `development`.
 >
-> **Actualización 2026-11-29:** H5-E1 pasó a **9/9**, H5-P3 y H5-F1 están cerradas y el catálogo de producción está 404/503 por G6. El DoD de abajo conserva el corte del 27/11; usar [`evidencia-hito-5.md`](evidencia-hito-5.md).
->
-> **Actualización 2026-11-29:** H5-E1 pasó a **9/9**; H5-P3 y H5-F1 están cerradas; el catálogo de producción está 404/503 por G6 y el gateway directo no exige secreto (#283). Ver [`evidencia-hito-5.md`](evidencia-hito-5.md) y [`estado-produccion.md`](operacion/estado-produccion.md).
-
-> [!IMPORTANT] Actualización 2026-11-29
-> H5-E1 está en **9/9** ([run 46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507)); H5-P3 está cerrada (run [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505), checkout 2 VUs, 29,55/s); H5-F1 está cerrada (PR #198 mergeado y P1 #182–#191 cerrados). El DoD de $4 y los pendientes de $5 conservan el corte del 27/11; el estado vigente está en [`evidencia-hito-5.md`](evidencia-hito-5.md).
+> **Actualización 2026-11-30:** H5-E1 está en **9/9** ([run 46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507), backend #175/#258 cerradas); H5-P3 está **cerrada** ([run 46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505), 2 VUs, 29,55 compras/s, 7 098 eventos); H5-F1 está **cerrada** (PR frontend [#198](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/pull/198) mergeado y P1 #182/#184/#186/#188/#189/#190 cerrados; los P2 #209/#210/#211 cerraron con #212/#213/#216). El DoD de §4 refleja ese estado y conserva el corte del 27/11 como histórico. Producción sigue **parcial**: catálogo 503 por G6 y E2E real 1/3. Ver [`evidencia-hito-5.md`](evidencia-hito-5.md) y [`estado-produccion.md`](operacion/estado-produccion.md).
 
 Este documento no reescribe las specs: fija los casos operativos que se ejecutan o se justifican para cerrar el Hito 5. Cada caso tiene precondición, pasos, resultado esperado, tipo y evidencia. Los escenarios completos siguen viviendo en `openspec/specs/<capacidad>/spec.md`.
 
@@ -51,10 +46,12 @@ Este documento no reescribe las specs: fija los casos operativos que se ejecutan
 
 | Evidencia | Enlace |
 |---|---|
-| CI backend `development` (unitarias, integración, gateway, DAST, Sonar) | [run 45932607534](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/45932607534) |
-| CI frontend `development` (unitarias, E2E, build, modules) | [run 45925602758](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/actions/runs/45925602758) |
-| CI specs `development` | [run 45918803842](https://github.com/Taller-SW-Web/G3-Chatbot-specs/actions/runs/45918803842) |
-| Performance con broker (H5-P5) | [run 45887721116](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/45887721116) |
+| CI backend `development` (unitarias, integración, gateway, DAST, Sonar) | [run 45932607534](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/45932607534) (corte 2026-11-27) |
+| CI frontend `development` (unitarias, E2E, build, modules) | [run 45925602758](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/actions/runs/45925602758) (corte 2026-11-27) |
+| CI specs `development` | [run 45918803842](https://github.com/Taller-SW-Web/G3-Chatbot-specs/actions/runs/45918803842) (corte 2026-11-27) |
+| Evals del chatbot (H5-E1), vigente | [run 46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507): 9/9, 0 skipped |
+| Performance con broker y checkout paralelo (H5-P3/P5), vigente | [run 46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505): 2 VUs, 29,55 compras/s, 7 098 eventos |
+| Performance con broker, histórico 2026-11-26 | [run 45887721116](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/45887721116): 1 533 eventos, 12,77 compras/s en serie |
 | Evidencia del flujo asíncrono (H5-M4) | [`evidencia-mecanismo-asincrono.md`](evidencia-mecanismo-asincrono.md) |
 
 Los casos de tipo E2E se ejecutan en el job `e2e` del frontend con los módulos en `fake`; los de API, en `pytest`; los unitarios, en Vitest/pytest. Las pruebas con G5/G6/G7 reales se registran en `docs/contratos-integracion.md` y en las issues de integración.
@@ -70,31 +67,32 @@ Los casos de tipo E2E se ejecutan en el job `e2e` del frontend con los módulos 
 | H5-C5 | ✅ | Revisión de seguridad del pipeline; ADR-0024 |
 | H5-I1 | ✅ | Pruebas de contrato G7/G6/G2/G5; job bloqueante `contract`; backend #174 cerrada, #226–#229, run 46050322098 |
 | H5-I2 | ✅ | E2E sin `test.fixme`; CI frontend |
-| H5-E1 | ✅ | Suite y workflow en `development` (backend #230); corrida real 7/9 documentada ([run 46073219673](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46073219673)); #245 cerrada; los 2 fallos de elección de herramienta quedan en backend #175 y #258 |
-| H5-I3 | ✅ | Este documento + [`evidencia-hito-5.md`](evidencia-hito-5.md); sincronizado con specs #117 (H5-F1 enlazada en §4.1) |
-| H5-P1/P2/P5 | ✅ | `docs/slo-performance.md`, run 45887721116 |
-| H5-P3 | 🟡 | Workflow de k6 hecho; la medición del checkout en paralelo sigue abierta en backend #190 (asignada a Lume03) |
+| H5-E1 | ✅ | Suite y workflow en `development` (backend #230); corrida vigente **9/9, 0 skipped** ([run 46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507)); backend #175 y #258 cerradas. Histórico: 7/9 en [run 46073219673](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46073219673) |
+| H5-I3 | ✅ | Este documento + [`evidencia-hito-5.md`](evidencia-hito-5.md); sincronizado con specs #117 y #141 |
+| H5-P1/P2/P5 | ✅ | `docs/slo-performance.md`; corrida vigente [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505) (7 098 eventos); histórico 2026-11-26: run 45887721116 (1 533 eventos) |
+| H5-P3 | ✅ | Checkout en paralelo con **2 VUs**: **29,55 compras/s** y 0 errores en [run 46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505); backend #190 cerrada |
 | H5-P4 | ✅ | Lighthouse CI en el gate `check`; frontend #180, #144 cerrada, run 46048924659 |
 | H5-G1 | ✅ | ADR-0031; specs #81 |
 | H5-G2 | ✅ | Backend #211 y frontend #152 mergeados; backend #178 y frontend #142 cerradas; gateway verificado en producción el 2026-11-27 ([`evidencia-hito-5.md` §8](evidencia-hito-5.md)) |
 | H5-G3 | ✅ | Backend #214 mergeado; backend #179 cerrada |
 | H5-M1/M2/M3 | ✅ | Código en `development`; consumidor desplegado; backend #177 cerrada |
 | H5-M4 | ✅ | [`evidencia-mecanismo-asincrono.md`](evidencia-mecanismo-asincrono.md) |
-| H5-F1 | 🟡 | Informe [`evaluacion-integral-frontend.md`](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/development/docs/evaluacion-integral-frontend.md); consolidación 8/8 en frontend PR #198 (abierto); frontend #145 abierta |
-| H5-X1 | ✅ | Verificación de producción sobre `development`; backend #183 cerrada |
+| H5-F1 | ✅ | Informe [`evaluacion-integral-frontend.md`](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/development/docs/evaluacion-integral-frontend.md); consolidación 8/8 en PR [#198](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/pull/198) mergeado (`cad0d6e`); frontend #145 y P1 #182/#184/#186/#188/#189/#190 cerrados; P2 #209/#210/#211 cerrados con #212/#213/#216 |
+| H5-X1 | 🟡 | Verificación de producción **parcial** al 2026-11-30: catálogo 503 por G6 y E2E real 1/3; guardia de gateway activa (403 directo). backend #183 cerró la verificación inicial; seguimiento en [`estado-produccion.md`](operacion/estado-produccion.md) y backend #306 |
 | H5-Q1 | ✅ | Este documento |
 
 ## 5. Casos fallidos, limitaciones y seguimiento
 
 - **Contratos G7/G6/G2/G5:** el job `contract` es bloqueante y está en verde (backend #174 cerrada; #226–#229).
-- **Evals del chatbot:** corrida real 7/9 documentada (run 46073219673); #245 cerrada; los 2 fallos de elección de herramienta quedan en backend #175 y el modelo por defecto y los casos degradados en backend #258.
+- **Evals del chatbot:** cerradas con **9/9, 0 skipped** en la corrida [46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507); backend #175 y #258 cerradas. La corrida 7/9 de 46073219673 queda como histórico.
 - **Lighthouse:** cerrado con frontend #180 (job `lighthouse` en el gate `check`); la deuda de LCP/TBT en CI sigue en frontend #164.
-- **Gateway Kong:** desplegado y verificado en producción el 2026-11-27 (backend #178/#179 y frontend #142 cerradas).
+- **Gateway Kong:** desplegado; guardia activa al 2026-11-30 (acceso directo 403 `GATEWAY_REQUIRED`, #283/#308 cerrados).
 - **H5-C3 (deploy por Actions):** abandonada por decisión del owner (Ankarmin, 2026-11-27); quedó sin implementar: frontend #139 se cerró como `NOT_PLANNED` al moverse a specs y specs #50 está cerrada. Hoy producción se despliega desde `development` por Vercel y Railway.
-- **Checkout en paralelo (H5-P3):** pendiente en backend #190, asignada a Lume03.
-- **Evaluación integral del frontend (H5-F1):** 8/8 módulos en frontend PR #198 (abierto); hallazgos P1 abiertos en frontend #182, #184, #186, #188, #189 y #190 (ver [`evidencia-hito-5.md` §4.1](evidencia-hito-5.md#41-evaluación-integral-del-frontend-h5-f1)). Al cerrar #183, #187 y #189 pueden cambiar los casos de catálogo, pedidos y chat; al cerrar #185, los de checkout; #190 afecta a los modales de varios flujos.
-- **Adjuntos:** producción usa `ATTACHMENT_STORAGE=local` sobre volumen; el cierre operativo y el checklist están en el [runbook §13](operacion/adjuntos-supabase.md#13-estado-de-cierre-2026-11-27).
+- **Checkout en paralelo (H5-P3):** cerrado con 2 VUs y 29,55 compras/s ([run 46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505)); backend #190 cerrada.
+- **Evaluación integral del frontend (H5-F1):** cerrada; informe consolidado en el PR #198 mergeado y P1 #182/#184/#186/#188/#189/#190 corregidos. Los P2 #209/#210/#211 se cerraron con #212/#213/#216 (ver [`evidencia-hito-5.md` §4.1](evidencia-hito-5.md#41-evaluación-integral-del-frontend-h5-f1)).
+- **Producción (H5-X1):** parcial al 2026-11-30: catálogo 503 por G6 (APIM `NXDOMAIN`/Container App detenida) y E2E real 1/3; alerta en backend #306. Ver [`estado-produccion.md`](operacion/estado-produccion.md).
+- **Adjuntos:** producción usa `ATTACHMENT_STORAGE` en `supabase`/`local`; revisar volumen y bucket antes de la demo. El cierre operativo y el checklist están en el [runbook §13](operacion/adjuntos-supabase.md#13-estado-de-cierre-2026-11-27).
 - **Administración:** el canal no tiene backoffice; se justifica fuera de alcance y se cubre en los módulos dueños.
 - Los casos que dependen de G5/G6/G7 reales se ejecutan de forma manual/controlada; el CI usa fakes para no depender de servicios externos.
 
-Cualquier caso que falle debe quedar enlazado a una issue concreta; los pendientes anteriores son los únicos conocidos al 2026-11-27.
+Cualquier caso que falle debe quedar enlazado a una issue concreta. Al 2026-11-30 el único pendiente funcional conocido es el catálogo real de producción por G6 (backend #306); el histórico de pendientes al 2026-11-27 se conserva arriba.

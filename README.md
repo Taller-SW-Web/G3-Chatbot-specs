@@ -159,7 +159,7 @@ El frontend guarda el `accessToken` en **`chatStore` respaldado por LocalStorage
 | Imágenes del chat (SPEC-23) | Puerto `AttachmentStorage` con `SupabaseAttachmentStorage` (adaptador implementado; bucket/variables pendientes) y `LocalAttachmentStorage`; producción usa `ATTACHMENT_STORAGE=local` como excepción documentada, no como cierre. El LLM (`gpt-6-luna`, visión sin verificar) recibe las imágenes en base64 |
 | Correo | SMTP (Mailtrap en desarrollo) |
 | Pruebas | pytest, respx (mocks HTTP), Prism para el mock de Seguridad, Vitest + Testing Library, Playwright (E2E) |
-| Diseño | [Figma](https://www.figma.com/design/RjFXUJR82LQ2vSd6UP2xEj/Chatbot?node-id=1116-2&p=f&t=o8r5m6UtTPqXuxOn-0) · [sistema de diseño](docs/design-system.md) · [propuestas de UX](docs/propuestas-ux.md) |
+| Diseño | [Figma](https://www.figma.com/design/RjFXUJR82LQ2vSd6UP2xEj/Chatbot?node-id=1116-2&p=f&t=o8r5m6UtTPqXuxOn-0) · [wireframes (inventario)](docs/wireframes/README.md) · [sistema de diseño](docs/design-system.md) · [propuestas de UX](docs/propuestas-ux.md) |
 
 > ✅ **Aprobado por el profesor:** los lineamientos del curso listan Java Spring Boot, .NET Core o Node.js como backend; el equipo optó por Python/FastAPI y el profesor lo aceptó.
 

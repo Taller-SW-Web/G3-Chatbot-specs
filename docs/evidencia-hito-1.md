@@ -11,7 +11,7 @@
 | Arquitectura del módulo preliminar | **Cumple** | `README.md` §1 (vista fase 0), `docs/arquitectura/c4.md`, ADR-0001…0018, commit `d7a65c1`; el corte vigente es ADR-0025 | Falta decidir el estado de ADR-0018 y empaquetar la evidencia en este documento |
 | Funcionalidades identificadas y distribuidas | **Parcial** | 24 specs con `## Responsables` (23 completas), `docs/producto/epicas.md`, `trazabilidad.md`, planes `hito-2/3/4/5.md` | SPEC-24 conserva tres `[completar]`; no hay matriz H1 “funcionalidad → integrante” |
 | Especificaciones SDD | **Cumple en contenido / Parcial en evidencia** | 24 specs, **124 requisitos**, **467 escenarios**; `openspec validate --specs` 24/24; 24 `design.md` | `README` y `trazabilidad` dicen 123/449; `uso-ia.md` usaba `--strict`, que falla 24/24 |
-| Diseño de wireframes | **No verificable** | Enlace a Figma en `README.md`; design system y 3 propuestas UX (Hito 2); 9 pantallas descritas | No hay PNG/PDF de wireframes en el repo; Figma no es verificable sin cuenta; `design-system.md` apunta a una carpeta inexistente |
+| Diseño de wireframes | **Parcial (inventario + ausencia declarada)** | [`docs/wireframes/README.md`](wireframes/README.md): 9 pantallas, enlace a Figma y declaración de ausencia con responsables; `README.md` ya enlaza el inventario | No hay PNG/PDF versionados; el archivo Figma requiere cuenta del equipo |
 
 ## 2. Arquitectura preliminar
 
@@ -54,9 +54,8 @@ Regla: esta tabla es un resumen de presentación; la fuente de verdad es el `## 
 - `README.md` enlaza Figma y describe 9 pantallas: Inicio, Sidebar, Buscar chats, Mi cuenta, Conversación, Carrito, Checkout, Historial y Detalle de pedido.
 - `docs/design-system.md`: tokens, tipografía, espaciado, componentes y patrones; es del 2026-10-05 (Hito 2), no un wireframe del Hito 1.
 - `docs/propuestas-ux.md`: 3 mecanismos de retroalimentación (reacción, CSAT de entrega, valoración de compra); implementados en frontend.
-- **No hay export de wireframes en el repo.** El enlace a Figma se agregó el 2026-10-16. No se puede verificar el contenido de los frames sin cuenta.
-
-**Acción pendiente:** crear `docs/wireframes/README.md` con una tabla pantalla → nodo de Figma → captura/export y enlazarlo desde `README.md`. Si los wireframes originales ya no existen, declararlo con honestidad; no presentar el design system de octubre como wireframe de septiembre.
+- **No hay export de wireframes en el repo.** El enlace a Figma se agregó el 2026-10-16 y requiere una cuenta del equipo.
+- [`docs/wireframes/README.md`](wireframes/README.md) deja el **inventario de las 9 pantallas** y una **declaración de ausencia** con responsables (`@MathiasTL` y `@Ankarmin`). No se presenta el design system de octubre como wireframe de septiembre.
 
 ## 6. Qué falta para cerrar el Hito 1
 
@@ -64,7 +63,7 @@ Regla: esta tabla es un resumen de presentación; la fuente de verdad es el `## 
 - [ ] Actualizar `README.md` y `docs/producto/trazabilidad.md` a **124 requisitos / 467 escenarios**.
 - [ ] Corregir `docs/uso-ia.md` para usar `validate --specs` sin `--strict`.
 - [ ] Actualizar `docs/arquitectura/README.md` al conteo real de ADR y decidir el estado de ADR-0018.
-- [ ] Versionar o declarar la ausencia de wireframes (Figma + exports).
+- [x] Versionar o declarar la ausencia de wireframes (Figma + exports): [`docs/wireframes/README.md`](wireframes/README.md).
 - [ ] Añadir la matriz funcionalidad → integrante a este documento o a `docs/producto/`.
 
 ## 7. Evidencia reproducible

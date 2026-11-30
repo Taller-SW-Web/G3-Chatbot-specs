@@ -2,45 +2,31 @@
   "pantalla": "chat-error",
   "viewport": "390x844",
   "url": "https://g3-chatbot-frontend.vercel.app/chat/00000000-0000-7000-8000-000000000000",
-  "fecha": "2026-11-30T02:19:26.016Z",
-  "commit": "6109b47",
+  "fecha": "2026-11-30T03:08:55.034Z",
+  "commit": "d979c6f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "herramientas": {
+    "axeCore": "4.11.4",
+    "atAxeCorePlaywright": "4.11.0",
+    "playwright": "1.65.1"
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
   "totals": {
     "critical": 0,
-    "serious": 1,
+    "serious": 0,
     "moderate": 1,
     "minor": 0,
     "passes": 30,
     "incomplete": 0
   },
   "violations": [
-    {
-      "id": "color-contrast",
-      "impact": "serious",
-      "help": "Elements must meet minimum color contrast ratio thresholds",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
-      "tags": [
-        "cat.color",
-        "wcag2aa",
-        "wcag143",
-        "TTv5",
-        "TT13.c",
-        "EN-301-549",
-        "EN-9.1.4.3",
-        "ACT",
-        "RGAAv4",
-        "RGAA-3.2.1"
-      ],
-      "nodes": [
-        {
-          "target": [
-            ".text-\\[14px\\]"
-          ],
-          "html": "<p class=\"text-[14px] font-bold text-error-default\">No pudimos cargar la conversación.</p>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.21 (foreground color: #e03131, background color: #fff5f5, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
-        }
-      ]
-    },
     {
       "id": "page-has-heading-one",
       "impact": "moderate",
@@ -61,18 +47,5 @@
       ]
     }
   ],
-  "incomplete": [],
-  "herramientas": {
-    "axeCore": "4.11.4",
-    "atAxeCorePlaywright": "4.11.0",
-    "playwright": "1.65.1"
-  },
-  "tags": [
-    "wcag2a",
-    "wcag2aa",
-    "wcag21a",
-    "wcag21aa",
-    "wcag22aa",
-    "best-practice"
-  ]
+  "incomplete": []
 }

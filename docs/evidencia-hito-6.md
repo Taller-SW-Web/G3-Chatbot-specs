@@ -3,7 +3,7 @@
 > **Fecha de corte:** 2026-11-29 (UTC).
 > **Commits de referencia:** specs `7f45b33`, backend `ef195cb`, frontend `0c24277`.
 > **Regla:** este documento no maquilla el estado. Si un criterio no tiene evidencia verificable, se marca **No verificable** y se enlaza la issue o el documento que debe producirlo.
-> **Actualización 2026-11-30:** la sección 7 (UI/UX) se refrescó con el frontend desplegado en `6109b47` y la evidencia de #214; el resto del documento mantiene el corte del 2026-11-29.
+> **Actualización 2026-11-30 (final):** la sección 7 (UI/UX) se refrescó con el frontend desplegado en `d979c6f` (fixes AA del PR #223) y la evidencia de #214. axe queda en 0 critical / 0 serious; el resto del documento mantiene el corte del 2026-11-29.
 
 ## 1. Resumen
 
@@ -14,7 +14,7 @@
 | OWASP / seguridad (≥2) | 15 % | Parcial | [`seguridad/informe-pruebas-seguridad.md`](seguridad/informe-pruebas-seguridad.md) |
 | Demo funcional final | 25 % | No cumple | [`demo/guion-demo-final.md`](demo/guion-demo-final.md); G6 caído; E2E real 1/3 |
 | Funcionalidades integradas | 15 % | Parcial | G5 certificado; G7 real; G6 caído; SMTP `fake`; adjuntos `local` |
-| UI/UX mejorada | 10 % | Parcial | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas antes/después (2026-11-30, `6109b47`), 18 corridas axe y checklist WCAG 2.2 AA; 3 defectos AA abiertos |
+| UI/UX mejorada | 10 % | Cumple | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas antes/después (`d979c6f`), 18 corridas axe con **0 critical / 0 serious** y checklist WCAG 2.2 AA. Límites: G6 caído, pantallas con sesión, carrito con ítems, lector real y 1.4.11/2.4.11 sin medir |
 | Observabilidad y alertas | 10 % | Parcial | [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md); `/metrics`, `/health/dependencies`, `verify-production` e issue `monitoreo-produccion` |
 | GitHub / integrantes | — | Cumple con reserva | [`evidencia-github-miembros.md`](evidencia-github-miembros.md) |
 
@@ -81,13 +81,14 @@ El guion está en [`demo/guion-demo-final.md`](demo/guion-demo-final.md). Estado
 
 ## 7. UI/UX
 
-Evidencia al 2026-11-30 sobre el frontend desplegado en `6109b47` ([`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md)):
+Evidencia al 2026-11-30 sobre el frontend desplegado en `d979c6f` ([`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md)):
 
 - **Capturas:** 18 PNG (Home, Chat, Chat con error, Buscar, Carrito, Login, Registro, Checkout y Pedidos sin sesión) en 390×844 y 1440×900, más 1 captura de foco por teclado; comparadas con las 5 `docs/visual-*.png` del frontend.
-- **axe (18 corridas):** 0 critical, **2 serious** de contraste en el estado de error del chat (4,21:1), 10 moderate de `page-has-heading-one`. A mano se confirmó además el placeholder del login en 3,4:1 y un `div` con `aria-label` sin rol en el feedback del chat.
-- **WCAG 2.2 AA verificado en navegador:** teclado (12 paradas, todas con foco visible de 3 px), trampa de foco del modal con Escape, `role="log"` + `aria-live="polite"` + `role="status"` “Escribiendo.” (fix de #211), reflow a 320 px y targets ≥ 24 px por espaciado. Pendiente: `.tdot` sigue animándose con `prefers-reduced-motion`, y no se midieron 1.4.11 ni 2.4.11.
-- **Issues:** #209, #210 y #211 cerradas; PRs #212, #213 y #216 mergeados entre el 2026-11-29 y el 2026-11-30.
-- **Límites:** G6 caído (catálogo 503) → Home en estado de error, carrito vacío y chat degradado; Checkout/Pedidos exigen sesión y solo se captura el login; sin lector de pantalla real.
+- **axe (18 corridas):** **0 critical, 0 serious**; quedan 10 moderate de `page-has-heading-one` (best-practice preexistente: la app usa `h2` y no tiene `h1`).
+- **Defectos AA corregidos y desplegados** (PR #223, `d979c6f`): título del error del chat 4,21:1 → **5,10:1**; placeholder del login 3,4:1 → **5,39:1**; `div[aria-label]` del feedback → `role="group"`; `.tdot` deja de animarse con `prefers-reduced-motion`.
+- **WCAG 2.2 AA verificado en navegador:** teclado (12 paradas interactivas con foco visible de 3 px), trampa de foco del modal con Escape, `role="log"` + `aria-live="polite"` + `role="status"` “Escribiendo.”, reflow a 320 px y targets AA (con excepción *inline*/espaciado en 3 objetivos de texto). Sin medir: 1.4.11 y 2.4.11.
+- **Issues:** #209, #210 y #211 cerradas; PRs #212, #213, #216 y #223 mergeados entre el 2026-11-29 y el 2026-11-30.
+- **Límites:** G6 caído (catálogo 503) → Home en estado de error, carrito vacío y chat degradado; Checkout/Pedidos exigen sesión y solo se captura el login; carrito con ítems sin auditar; sin lector de pantalla real.
 - **Performance (corte previo):** LCP de carrito 4206 → 1758 ms; JS home 400,2 → 295,1 KB; TBT 783 → 109 ms.
 
 ## 8. Observabilidad y alertas
@@ -107,7 +108,7 @@ Ver [`evidencia-github-miembros.md`](evidencia-github-miembros.md).
 ## 10. Issues abiertas y dependencias
 
 - **P0 demo:** catálogo/G6; #283 gateway; #284 devoluciones; #288 PII en logs.
-- **P1 cierre:** #285 readiness; #286 idempotencia; #287 cookies; #289 uploads. (#209, #210 y #211 quedaron cerradas y verificadas en la sección 7.)
+- **P1 cierre:** #285 readiness; #286 idempotencia; #287 cookies; #289 uploads. (#209, #210 y #211 cerradas; #214 se cierra al mergear el PR de specs #149, con la evidencia de la sección 7.)
 - **Documentación:** plan Hito 6, evidencia H1–H6, OWASP, observabilidad, guion, resumen final.
 - **Dependencias:** #285 depende de #283; #286 depende de #284; la demo depende de G6 y #283/#284.
 

@@ -2,9 +2,22 @@
   "pantalla": "checkout-sin-sesion",
   "viewport": "1440x900",
   "url": "https://g3-chatbot-frontend.vercel.app/",
-  "fecha": "2026-11-30T02:21:00.513Z",
-  "commit": "6109b47",
+  "fecha": "2026-11-30T03:11:53.785Z",
+  "commit": "d979c6f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "herramientas": {
+    "axeCore": "4.11.4",
+    "atAxeCorePlaywright": "4.11.0",
+    "playwright": "1.65.1"
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
   "totals": {
     "critical": 0,
     "serious": 0,
@@ -46,18 +59,5 @@
         }
       ]
     }
-  ],
-  "herramientas": {
-    "axeCore": "4.11.4",
-    "atAxeCorePlaywright": "4.11.0",
-    "playwright": "1.65.1"
-  },
-  "tags": [
-    "wcag2a",
-    "wcag2aa",
-    "wcag21a",
-    "wcag21aa",
-    "wcag22aa",
-    "best-practice"
   ]
 }

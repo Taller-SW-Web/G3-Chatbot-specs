@@ -1,12 +1,12 @@
 {
   "login": {
     "placeholderCorreo": {
-      "etiqueta": "placeholder correo",
-      "color": "oklab(0.210364 0.00118222 0.01225 / 0.5)",
+      "etiqueta": "placeholder correo (compuesto sobre el fondo del input)",
+      "declarado": "rgb(111, 106, 94)",
       "fondo": "rgb(255, 255, 255)",
-      "ratio": 20.99,
-      "tamano": "14px",
-      "peso": "400"
+      "compuesto": "rgb(111, 106, 94)",
+      "ratio": 5.39,
+      "tamano": "14px"
     },
     "textoCorreo": {
       "etiqueta": "texto correo",
@@ -49,9 +49,12 @@
       "peso": "700"
     }
   },
-  "errorChat": {
+  "chatError": {
     "texto": "No pudimos cargar la conversación.",
-    "color": "rgb(224, 49, 49)",
-    "fondo": "rgb(255, 245, 245)"
+    "color": "rgb(201, 42, 42)",
+    "fondo": "rgb(255, 245, 245)",
+    "ratio": 5.1,
+    "tamano": "14px",
+    "peso": "700"
   }
 }

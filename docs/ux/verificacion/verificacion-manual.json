@@ -1,90 +1,79 @@
 {
-  "fecha": "2026-11-30T02:10:37.838Z",
-  "commit": "6109b47",
+  "fecha": "2026-11-30T03:12:38.092Z",
+  "commit": "d979c6f",
+  "deploy": "https://g3-chatbot-frontend.vercel.app",
   "checks": {
     "teclado_home": [
       {
         "tag": "button",
         "label": "Abrir menú",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "Ir a inicio",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "INICIAR SESIÓN",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "Ver carrito",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "Ver todo",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "select",
         "label": "RelevanciaMenor precioMayor precioNombre",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "Reintentar",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "a",
         "label": "Política de privacidad",
         "outline": "solid 3px rgb(73, 80, 87)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "Ver ofertas",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "Rastrear pedido",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "Ayuda con devolución",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
         "tag": "input",
         "label": "Mensaje",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       },
       {
@@ -94,7 +83,6 @@
         "tag": "button",
         "label": "Abrir menú",
         "outline": "solid 3px rgb(67, 97, 238)",
-        "boxShadow": "none",
         "visibleFocus": true
       }
     ],
@@ -132,24 +120,34 @@
         "busy": null,
         "status": [
           "Escribiendo…"
-        ]
+        ],
+        "tdot": "typing-dot"
       },
       "feedback": {
         "existe": true,
-        "rol": null,
-        "etiqueta": "Calificar respuesta"
+        "rol": "group",
+        "etiqueta": "Calificar respuesta",
+        "botones": 3
       },
-      "ariaProhibidoConfirmado": true
+      "ariaProhibidoConfirmado": false
     },
     "reduced_motion_no-preference": {
       "shimmer": "shimmer",
       "msgIn": "sin-elemento",
-      "screenEnter": "screen-enter"
+      "screenEnter": "screen-enter",
+      "tdot": {
+        "animationName": "typing-dot",
+        "duration": "1.2s"
+      }
     },
     "reduced_motion_reduce": {
       "shimmer": "none",
       "msgIn": "sin-elemento",
-      "screenEnter": "none"
+      "screenEnter": "none",
+      "tdot": {
+        "animationName": "none",
+        "duration": "0s"
+      }
     },
     "tap_targets": {
       "home": [
@@ -369,16 +367,33 @@
         }
       ]
     },
+    "localstorage": {
+      "nota": "Estado persistido por zustand en un contexto anónimo del despliegue (clave g3-chat-storage).",
+      "claves": [
+        "accessToken",
+        "expiraEn",
+        "chatSid",
+        "carrito",
+        "accionPendiente",
+        "authOpen",
+        "ultimaConversacionId"
+      ],
+      "ausentes": [
+        "cliente",
+        "ultimoPedido"
+      ],
+      "version": 2
+    },
     "contraste_manual": {
-      "nota": "Medido sobre el DOM real; axe marcó estos nodos como incomplete por usar color oklab con alfa.",
+      "nota": "Medido sobre el DOM real; axe marca como incomplete los contrastes del modal por el fondo translúcido.",
       "login": {
         "placeholderCorreo": {
-          "etiqueta": "placeholder correo",
-          "color": "oklab(0.210364 0.00118222 0.01225 / 0.5)",
+          "etiqueta": "placeholder correo (compuesto sobre el fondo del input)",
+          "declarado": "rgb(111, 106, 94)",
           "fondo": "rgb(255, 255, 255)",
-          "ratio": 20.99,
-          "tamano": "14px",
-          "peso": "400"
+          "compuesto": "rgb(111, 106, 94)",
+          "ratio": 5.39,
+          "tamano": "14px"
         },
         "textoCorreo": {
           "etiqueta": "texto correo",
@@ -421,44 +436,14 @@
           "peso": "700"
         }
       },
-      "placeholderCorreoResuelto": {
-        "colorDeclarado": "oklab(0.210364 0.00118222 0.01225 / 0.5)",
-        "compuesto": "rgb(141,139,136)",
-        "ratioSobreBlanco": 3.4,
-        "criterio": "WCAG 1.4.3 texto normal exige 4.5:1",
-        "resultado": "FALLA"
-      },
       "chatError": {
         "texto": "No pudimos cargar la conversación.",
-        "color": "rgb(224, 49, 49)",
+        "color": "rgb(201, 42, 42)",
         "fondo": "rgb(255, 245, 245)",
-        "ratio": 4.21,
-        "criterio": "WCAG 1.4.3 texto normal (14 px bold < 18.66 px) exige 4.5:1",
-        "resultado": "FALLA"
+        "ratio": 5.1,
+        "tamano": "14px",
+        "peso": "700"
       }
-    },
-    "reduced_motion_typing": {
-      "existe": true,
-      "animationName": "typing-dot",
-      "duration": "1.2s",
-      "iteration": "infinite"
-    },
-    "localstorage": {
-      "nota": "Estado persistido por zustand en un contexto anónimo del despliegue (clave g3-chat-storage, version 2).",
-      "claves": [
-        "accessToken",
-        "expiraEn",
-        "chatSid",
-        "carrito",
-        "accionPendiente",
-        "authOpen",
-        "ultimaConversacionId"
-      ],
-      "ausentes": [
-        "cliente",
-        "ultimoPedido"
-      ],
-      "evidencia": "{\"state\":{\"accessToken\":null,\"expiraEn\":null,\"chatSid\":null,\"carrito\":{\"lineas\":[],\"subtotal\":0,\"count\":0},\"accionPendiente\":null,\"authOpen\":false,\"ultimaConversacionId\":null},\"version\":2}"
     }
   }
 }

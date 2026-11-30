@@ -13,10 +13,10 @@
       "moderate:page-has-heading-one"
     ],
     "red": [
-      "503 /api/v1/catalogo/productos",
-      "503 /api/v1/catalogo/promociones",
       "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh"
+      "401 /api/v1/sesion/refresh",
+      "503 /api/v1/catalogo/promociones",
+      "503 /api/v1/catalogo/productos"
     ]
   },
   {
@@ -27,7 +27,7 @@
       "moderate": 1,
       "minor": 0,
       "passes": 33,
-      "incomplete": 1
+      "incomplete": 0
     },
     "ids": [
       "moderate:page-has-heading-one"
@@ -41,25 +41,38 @@
     "archivo": "chat-error-390x844",
     "totals": {
       "critical": 0,
-      "serious": 1,
+      "serious": 0,
       "moderate": 1,
       "minor": 0,
       "passes": 30,
       "incomplete": 0
     },
     "ids": [
-      "serious:color-contrast",
       "moderate:page-has-heading-one"
     ],
     "red": [
-      "404 /api/v1/carrito",
       "401 /api/v1/sesion/refresh",
+      "404 /api/v1/carrito",
       "404 /api/v1/chat/conversaciones/00000000-0000-7000-8000-000000000000/mensajes"
     ]
   },
   {
     "archivo": "buscar-390x844",
-    "error": "pantalla is not defined"
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 1,
+      "minor": 0,
+      "passes": 32,
+      "incomplete": 0
+    },
+    "ids": [
+      "moderate:page-has-heading-one"
+    ],
+    "red": [
+      "404 /api/v1/carrito",
+      "401 /api/v1/sesion/refresh"
+    ]
   },
   {
     "archivo": "carrito-390x844",
@@ -91,8 +104,8 @@
     },
     "ids": [],
     "red": [
-      "404 /api/v1/carrito",
       "401 /api/v1/sesion/refresh",
+      "404 /api/v1/carrito",
       "503 /api/v1/catalogo/productos",
       "503 /api/v1/catalogo/promociones"
     ]
@@ -109,8 +122,8 @@
     },
     "ids": [],
     "red": [
-      "401 /api/v1/sesion/refresh",
       "404 /api/v1/carrito",
+      "401 /api/v1/sesion/refresh",
       "503 /api/v1/catalogo/productos",
       "503 /api/v1/catalogo/promociones"
     ]
@@ -129,8 +142,8 @@
     "red": [
       "404 /api/v1/carrito",
       "401 /api/v1/sesion/refresh",
-      "503 /api/v1/catalogo/promociones",
-      "503 /api/v1/catalogo/productos"
+      "503 /api/v1/catalogo/productos",
+      "503 /api/v1/catalogo/promociones"
     ]
   },
   {
@@ -147,8 +160,8 @@
     "red": [
       "401 /api/v1/sesion/refresh",
       "404 /api/v1/carrito",
-      "503 /api/v1/catalogo/promociones",
-      "503 /api/v1/catalogo/productos"
+      "503 /api/v1/catalogo/productos",
+      "503 /api/v1/catalogo/promociones"
     ]
   },
   {
@@ -165,10 +178,10 @@
       "moderate:page-has-heading-one"
     ],
     "red": [
+      "401 /api/v1/sesion/refresh",
       "503 /api/v1/catalogo/promociones",
       "503 /api/v1/catalogo/productos",
-      "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh"
+      "404 /api/v1/carrito"
     ]
   },
   {
@@ -179,7 +192,7 @@
       "moderate": 1,
       "minor": 0,
       "passes": 33,
-      "incomplete": 1
+      "incomplete": 0
     },
     "ids": [
       "moderate:page-has-heading-one"
@@ -193,14 +206,13 @@
     "archivo": "chat-error-1440x900",
     "totals": {
       "critical": 0,
-      "serious": 1,
+      "serious": 0,
       "moderate": 1,
       "minor": 0,
       "passes": 30,
       "incomplete": 0
     },
     "ids": [
-      "serious:color-contrast",
       "moderate:page-has-heading-one"
     ],
     "red": [
@@ -211,7 +223,21 @@
   },
   {
     "archivo": "buscar-1440x900",
-    "error": "pantalla is not defined"
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 1,
+      "minor": 0,
+      "passes": 32,
+      "incomplete": 0
+    },
+    "ids": [
+      "moderate:page-has-heading-one"
+    ],
+    "red": [
+      "401 /api/v1/sesion/refresh",
+      "404 /api/v1/carrito"
+    ]
   },
   {
     "archivo": "carrito-1440x900",
@@ -227,12 +253,48 @@
       "moderate:page-has-heading-one"
     ],
     "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito"
+      "404 /api/v1/carrito",
+      "401 /api/v1/sesion/refresh"
     ]
   },
   {
     "archivo": "login-1440x900",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 37,
+      "incomplete": 1
+    },
+    "ids": [],
+    "red": [
+      "401 /api/v1/sesion/refresh",
+      "404 /api/v1/carrito",
+      "503 /api/v1/catalogo/productos",
+      "503 /api/v1/catalogo/promociones"
+    ]
+  },
+  {
+    "archivo": "registro-1440x900",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 41,
+      "incomplete": 1
+    },
+    "ids": [],
+    "red": [
+      "404 /api/v1/carrito",
+      "401 /api/v1/sesion/refresh",
+      "503 /api/v1/catalogo/promociones",
+      "503 /api/v1/catalogo/productos"
+    ]
+  },
+  {
+    "archivo": "checkout-sin-sesion-1440x900",
     "totals": {
       "critical": 0,
       "serious": 0,
@@ -250,42 +312,6 @@
     ]
   },
   {
-    "archivo": "registro-1440x900",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 0,
-      "minor": 0,
-      "passes": 41,
-      "incomplete": 1
-    },
-    "ids": [],
-    "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito",
-      "503 /api/v1/catalogo/promociones",
-      "503 /api/v1/catalogo/productos"
-    ]
-  },
-  {
-    "archivo": "checkout-sin-sesion-1440x900",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 0,
-      "minor": 0,
-      "passes": 37,
-      "incomplete": 1
-    },
-    "ids": [],
-    "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito",
-      "503 /api/v1/catalogo/promociones",
-      "503 /api/v1/catalogo/productos"
-    ]
-  },
-  {
     "archivo": "pedidos-sin-sesion-1440x900",
     "totals": {
       "critical": 0,
@@ -299,8 +325,8 @@
     "red": [
       "401 /api/v1/sesion/refresh",
       "404 /api/v1/carrito",
-      "503 /api/v1/catalogo/promociones",
-      "503 /api/v1/catalogo/productos"
+      "503 /api/v1/catalogo/productos",
+      "503 /api/v1/catalogo/promociones"
     ]
   }
 ]

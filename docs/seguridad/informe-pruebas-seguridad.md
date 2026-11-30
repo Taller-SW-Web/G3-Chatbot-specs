@@ -15,21 +15,21 @@
 | Secret scanning | GitHub secret scanning + push protection | Ambos repos | 0 alertas abiertas |
 | Pruebas de auth | JWT/JWKS, `require_customer`, guards, 401 | `tests/unit`, `tests/integration`, E2E | Implementadas; falta prueba adversarial de dos clientes/IDOR |
 
-**Conclusión:** hay al menos **dos evidencias** (ZAP y CodeQL/SCA). No se puede declarar OWASP cerrado mientras #283, #284 y #288 estén abiertas; además ZAP es pasivo y la CSP está en `Report-Only`.
+**Conclusión:** hay al menos **dos evidencias** (ZAP y CodeQL/SCA). Los P1 #283, #284 y #288 están cerrados y desplegados; quedan como límites el ZAP pasivo, la CSP en `Report-Only` y la prueba IDOR autenticada.
 
 ## 2. Mapeo OWASP Top 10:2025
 
 | Categoría | Control / evidencia | Estado | Riesgo residual |
 |---|---|---|---|
-| **A01 Broken Access Control** | `require_customer`, ownership por recurso, guards de 8 pantallas, tests de 401/404; `chat_sid` anónimo separado | 🟡 Parcial | #283 bypass del gateway; #284 devoluciones sin doble barrera; #286 idempotencia cross-cliente |
-| **A02 Security Misconfiguration** | Cookies `httpOnly/Secure/SameSite`, HSTS, X-Frame-Options, CSP, Kong, `problem+json` | 🟡 Parcial | #283 `GATEWAY_SHARED_SECRET` ausente; CSP en `Report-Only`; `EMAIL_MODE=fake` |
+| **A01 Broken Access Control** | `require_customer`, ownership por recurso, guards de 8 pantallas, tests de 401/404; `chat_sid` anónimo separado | 🟢 Mitigado | #283/#284/#286 cerrados (403 directo, doble barrera e idempotencia por cliente); falta ZAP autenticado |
+| **A02 Security Misconfiguration** | Cookies `httpOnly/Secure/SameSite`, HSTS, X-Frame-Options, CSP, Kong, `problem+json` | 🟡 Parcial | #283 cerrado (`GATEWAY_SHARED_SECRET` activo, 403 directo); CSP en `Report-Only`; `EMAIL_MODE=fake` |
 | **A03 Software Supply Chain Failures** | Dependabot, `pip-audit`/`pnpm audit` bloqueantes, Trivy, Dependency Review, GitHub Actions fijadas por SHA | 🟢 Cubierto | Sin alertas abiertas al corte |
 | **A04 Cryptographic Failures** | TLS/HSTS, JWT RS256 con JWKS, refresh en cookie httpOnly, HMAC para OTP/URLs de adjuntos | 🟢 Cubierto | Revisar rotación de secretos y longitud de claves |
 | **A05 Injection** | SQLAlchemy parametrizado, sanitización de Markdown/HTML, prompt injection delimitado, CodeQL | 🟡 Parcial | Faltan pruebas de inyección en uploads/SSRF; CodeQL no cubre lógica de negocio |
-| **A06 Insecure Design** | 24 specs, ADRs, rate limits, idempotencia, doble barrera en reclamos | 🟡 Parcial | #284/#286: la doble barrera y el scoping no están cerrados |
-| **A07 Authentication Failures** | Login/MFA, refresh single-flight, rate limit, 401 `problem+json` | 🟡 Parcial | #287: refresh inválido no limpia cookies; falta prueba de reutilización a nivel API |
+| **A06 Insecure Design** | 24 specs, ADRs, rate limits, idempotencia, doble barrera en reclamos | 🟢 Mitigado | #284/#286 cerrados; doble barrera y scoping por cliente desplegados |
+| **A07 Authentication Failures** | Login/MFA, refresh single-flight, rate limit, 401 `problem+json` | 🟢 Mitigado | #287 cerrado (401 con `Set-Cookie` de borrado); falta prueba de reutilización a nivel API |
 | **A08 Software and Data Integrity Failures** | CI bloqueante, contract tests con hash, migraciones versionadas, Trivy | 🟢 Cubierto | Sin firma de artefactos/SBOM formal (aceptado para el alcance) |
-| **A09 Security Logging and Alerting Failures** | Logs estructurados, `X-Correlation-Id`, logs de auth/outbox | 🔴 No cumple | #288 PII en logs; no hay alertas/dashboard/retención; ver `docs/operacion/observabilidad-alertas.md` |
+| **A09 Security Logging and Alerting Failures** | Logs estructurados, `X-Correlation-Id`, `/metrics`, `/health/dependencies`, alerta por issue | 🟡 Parcial | #288 cerrado (correo enmascarado); faltan dashboard, trazas y retención; ver `docs/operacion/observabilidad-alertas.md` |
 | **A10 Mishandling of Exceptional Conditions** | 500 sanitizado con `ERROR_INTERNO` (#291), `problem+json`, timeouts, fail-closed | 🟡 Parcial | El 404 de G6 se propaga como `RECURSO_NO_ENCONTRADO`; faltan pruebas de errores en cascada |
 
 ## 3. Evidencia por herramienta
@@ -57,24 +57,24 @@
 - Backend: `require_customer` en endpoints protegidos; JWT/JWKS con issuer configurable; 401 `REQUIERE_SESION`.
 - Frontend: `AuthGuard` en 8 pantallas; refresh single-flight; cookies `chat_rt`/`chat_chg`.
 - Pruebas: `tests/unit/shared/test_h4_s6_security_guards_and_limits.py`, tests de auth en frontend, E2E.
-- **Faltante:** prueba con dos clientes reales para IDOR en pedidos/reclamos/devoluciones y prueba de gateway directo 403 (hoy #283 falla).
+- **Verificado:** gateway directo 403 `GATEWAY_REQUIRED` (#283) y pertenencia por cliente en devoluciones/reclamos (#284/#286). **Limitación:** la prueba IDOR con dos clientes reales y ZAP autenticado requiere credenciales de producción y queda declarada en §4.
 
-## 4. Hallazgos abiertos
+## 4. Hallazgos y estado
 
-| ID | Hallazgo | Severidad | Evidencia | Cierre |
+| ID | Hallazgo | Severidad | Estado | Evidencia |
 |---|---|---|---|---|
-| #283 | Backend público acepta tráfico directo sin `X-Gateway-Secret` | P1 | `/api/v1/sesion/perfil` directo 401, no 403 | Configurar secreto, fail-closed y verificar 403 |
-| #284 | `POST /devoluciones` no valida titular/estado/plazo/evidencia antes de G5 | P1 | `postventa_service.create_return` | Doble barrera + tests |
-| #288 | `FakeEmailSender` registra correo completo | P1 | `fake_email_sender.py:25` | Enmascarar + test `caplog` |
-| #287 | Refresh inválido no limpia cookies | P2 | `session_router.py:416-420` | `Set-Cookie` Max-Age=0 |
-| #286 | Replays de idempotencia sin `customer_id` | P2 | `_existing_return`/`_existing_claim` | Scope por cliente |
-| #289 | Uploads leen todo antes del límite de 5 MB | P2 | `attachment_router.py:76` | Límite previo/streaming |
-| — | CSP en `Report-Only` | P2 | Headers del frontend | Activar CSP con reportes y excepciones |
-| — | ZAP pasivo | P2 | Job DAST | Añadir escaneo autenticado/IDOR o aceptar límite |
+| #283 | Backend público acepta tráfico directo sin `X-Gateway-Secret` | P1 | ✅ Cerrado | Directo `/api/v1/sesion/perfil` → 403 `GATEWAY_REQUIRED`; Kong → 401; deploy `7fee422` |
+| #284 | `POST /devoluciones` sin titular/estado/plazo/evidencia antes de G5 | P1 | ✅ Cerrado | `return_eligibility.py` + tests; merge `068148e` |
+| #288 | `FakeEmailSender` registra correo completo | P1 | ✅ Cerrado | `mask_email` + test `caplog`; merge `3906497` |
+| #287 | Refresh inválido no limpia cookies | P2 | ✅ Cerrado | 401 con `Set-Cookie` Max-Age=0; merge `30e8e55` |
+| #286 | Replays de idempotencia sin `customer_id` | P2 | ✅ Cerrado | Scope por cliente; merge `e40ffad` |
+| #289 | Uploads leen todo antes del límite de 5 MB | P2 | ✅ Cerrado | `read_upload_limited`; merge `4eff127` |
+| — | CSP en `Report-Only` | P2 | 🟡 Abierto | Headers del frontend; activar con reportes y excepciones |
+| — | ZAP pasivo / IDOR autenticado | P2 | 🟡 Limitación aceptada | Job DAST; requiere credenciales reales y sesión de producción |
 
 ## 5. Conclusión
 
 - **Evidencias válidas:** ZAP + CodeQL + SCA; se pueden presentar como “2+ pruebas” explicando su alcance.
-- **No se puede declarar OWASP cerrado:** A01, A02, A07, A09 y A10 tienen riesgos abiertos; #283/#284/#288 son P1.
-- **Acción previa a la demo:** cerrar o mitigar #283/#284/#288; actualizar este informe con el resultado; si no se cierra, declararlo como riesgo residual.
-- **Acción posterior:** alertas/métricas (A09), prueba IDOR con dos clientes y revisión manual de los 3 Low de ZAP.
+- **No se puede declarar OWASP cerrado al 100 %:** los P1 están cerrados; quedan CSP `Report-Only`, ZAP pasivo/IDOR autenticado y A09 (dashboard/trazas/retención).
+- **Acción previa a la demo:** verificado 403 directo, doble barrera e idempotencia por cliente; declarar ZAP/IDOR como límite.
+- **Acción posterior:** dashboard/trazas/retención (A09), ZAP autenticado/IDOR con dos clientes reales y revisión manual de los 3 Low.

@@ -27,7 +27,22 @@ Estado verificado el 2026-11-22 contra `development` (backend `1c9c333`, fronten
 | Producción (Railway) | Un solo entorno (`production`) y un servicio. Todos los módulos en `http` (`SALES_MODE`, `SECURITY_MODE`, `PRODUCTS_MODE`, `DISPATCH_MODE` y `MODULES_MODE`; verificado el 2026-11-24, sin fakes desplegados); `OUTBOX_WORKER_ENABLED=true`; `ATTACHMENT_STORAGE=local` sobre un volumen de Railway |
 | PRs abiertos | Backend #149 y #150, frontend #112 y #113 (SPEC-17, 19, 20 y 24), specs #36 y #30. Los PR #112 y #113 fallan solo en el preview de Vercel por falta de `API_PROXY_TARGET` en el entorno Preview |
 
-## Estado actual (2026-11-26)
+## Estado actual (2026-11-30)
+
+| Área | Estado |
+|---|---|
+| CI/CD y seguridad | H5-C1, H5-C2, H5-C4 y H5-C5 hechas; H5-C3 abandonada (decisión del owner, 2026-11-27). Producción se despliega desde `development` por Vercel y Railway; la guardia del gateway está activa (acceso directo 403 `GATEWAY_REQUIRED`, #283/#308 cerrados) |
+| Pruebas de integración | H5-I1 ✅ (contratos G7/G6/G2/G5, job `contract` bloqueante); H5-I2 ✅ (sin `test.fixme`); H5-E1 ✅ (**9/9, 0 skipped** con `gpt-6-luna`, [run 46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507); backend #175 y #258 cerradas); H5-I3 y H5-Q1 ✅ con [`docs/evidencia-hito-5.md`](../../docs/evidencia-hito-5.md) y [`docs/casos-prueba-hito-5.md`](../../docs/casos-prueba-hito-5.md) sincronizados (specs #117 y #141) |
+| Pruebas de performance | H5-P1, H5-P2, H5-P5 y H5-P4 ✅; H5-P3 ✅ con checkout en paralelo de **2 VUs**, **29,55 compras/s** y **7 098 eventos** ([run 46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505)); backend #190 cerrada. Resultado vigente en [`docs/slo-performance.md`](../../docs/slo-performance.md) |
+| API Management | H5-G1, H5-G2 y H5-G3 ✅; Kong 3.9.5 en Railway con `X-Gateway-Secret` inyectado y `/openapi.json` por el gateway (49 paths) |
+| Mecanismo asíncrono | H5-M1, H5-M2, H5-M3 y H5-M4 ✅; consumidor desplegado y eventos procesados en la corrida de H5-P3 (7 098 consumidos, 0 reintentos/DLQ/fallos) |
+| Evaluación integral del frontend (H5-F1) | ✅ **Cerrada**. PR frontend [#198](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/pull/198) mergeado (`cad0d6e`); frontend #145 y los P1 #182/#184/#186/#188/#189/#190 cerrados; P2 #183/#185/#187/#191 cerrados y P2 del bot #209/#210/#211 cerrados con #212/#213/#216 |
+| Producción (H5-X1) | 🟡 **Parcial** al 2026-11-30: catálogo **503** por G6 (APIM `NXDOMAIN`/Container App detenida) y E2E real **1/3**; `/health` 200 y guardia de gateway activa. Ver [`estado-produccion.md`](../../docs/operacion/estado-produccion.md) y backend #306 |
+| Specs y documentación | S2, L4 y S4 cerrados; M5 (#64) supersedido (#96, frontend #162, backend #219); H5-Q1 e H5-I3 cerradas; SPEC-23 sigue 🟡 por el cierre operativo de adjuntos (specs #53 cerrada como tracking documental, ver runbook §13), con fail-closed implementado (backend #198); `inicio-sesion` y `consulta-estado-pedido` sin pendientes P1 abiertos de este hito |
+
+## Estado actual (2026-11-26) — histórico
+
+> Se conserva como corte histórico. El estado vigente es el de la sección anterior.
 
 | Área | Estado |
 |---|---|
@@ -196,9 +211,9 @@ Ruta de cada tarea: delegada al responsable indicado, en su propia rama. Priorid
 
 - 2026-11-27: **Sincronización de documentos (specs #117).** H5-C3 queda abandonada por decisión del owner (Ankarmin, 2026-11-27); quedó sin implementar: frontend #139 se cerró como `NOT_PLANNED` al moverse a specs y specs #50 está cerrada. Hoy producción se despliega desde `development` por Vercel y Railway; no es un paso pendiente. Verificados como cerrados: backend #174, #177, #178, #179 y #183; frontend #142 y #144. H5-E1: primera corrida real 7/9 (run 46073219673); backend #245 cerrada y los 2 fallos de elección de herramienta quedan en seguimiento (backend #175 y #258). H5-P3: backend #190 abierta y asignada a Lume03. H5-F1: informe `docs/evaluacion-integral-frontend.md` en el frontend, consolidación 8/8 en el PR #198 (abierto); issues por módulo frontend #182 a #191, todos abiertos (P1: #182, #184, #186, #188, #189, #190).
 
+- 2026-11-30: **Cierre documental del Hito 5 (specs #141).** Estado vigente verificado: H5-E1 **9/9, 0 skipped** ([run 46166152507](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46166152507), backend #175/#258 cerradas); H5-P3 **cerrada** con checkout de 2 VUs a **29,55 compras/s** y **7 098 eventos** ([run 46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505), backend #190 cerrada); H5-F1 **cerrada** con el PR frontend [#198](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/pull/198) mergeado (`cad0d6e`), frontend #145 y P1 #182/#184/#186/#188/#189/#190 cerrados y P2 #183/#185/#187/#191 y #209/#210/#211 resueltos. H5-X1 queda **parcial** por catálogo 503 de G6 y E2E real 1/3. Se actualizaron `evidencia-hito-5.md`, `casos-prueba-hito-5.md` y `slo-performance.md` conservando el corte del 2026-11-27 como histórico.
+
 ## Siguiente paso
 
-1. H5-E1 (evals): la corrida real 7/9 está documentada (run 46073219673) y [#245](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/245) está cerrada; quedan los 2 casos fallidos en [backend#175](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/175) y el modelo por defecto y los casos degradados en [#258](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/258).
-2. H5-P3: medir el checkout en paralelo ([backend#190](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/190), asignada a Lume03).
-3. H5-F1 (evaluación integral): mergear el PR [#198](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/pull/198) y cerrar [frontend#145](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/issues/145); los P1 abiertos están en frontend #182, #184, #186, #188, #189 y #190.
-4. SPEC-23/L2: bucket y variables (specs#53 cerrada como tracking documental; el cierre operativo sigue en el runbook de adjuntos); fail-closed ya implementado en backend #198.
+1. **H5-X1 / producción:** el catálogo sigue en 503 porque G6 no resuelve (APIM `NXDOMAIN`; Container App detenida). Seguir backend [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306) y G6 #27; cuando G6 restaure, repetir el E2E real (hoy 1/3) y actualizar [`estado-produccion.md`](../../docs/operacion/estado-produccion.md).
+2. **SPEC-23/L2:** bucket y variables (specs #53 cerrada como tracking documental; el cierre operativo sigue en el runbook de adjuntos); fail-closed ya implementado en backend #198.

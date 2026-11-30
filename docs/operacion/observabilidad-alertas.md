@@ -60,8 +60,9 @@
 
 ## 5. Evidencia
 
-- Verificación post-despliegue manual: run [46329467799](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329467799) — readiness `ok`, catálogo `failed` (solo warning), guardia `warn` (#283), run verde.
-- Warm-up en modo monitor: run [46329496672](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329496672) — verde.
+- Verificación post-despliegue automática (`e40ffad`): run [46331452799](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46331452799) — liveness/OpenAPI/readiness/frontend `ok`, catálogo `failed` (solo warning), guardia `warn` (#283), run verde.
+- Verificación manual del mismo flujo: run [46329467799](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329467799) — verde.
+- Warm-up en modo monitor: run [46331468341](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46331468341) — verde.
 - Alerta real: issue [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306) abierta por el catálogo 503.
 - `GET /metrics` en producción devuelve `text/plain; version=0.0.4` con `chatbot_http_requests_total` y `chatbot_http_request_duration_seconds`.
 - `GET /health/dependencies` devuelve `{"status":"degraded"}` con `security: up`, `products: unreachable`, `sales: up`, `postventa: timeout` (2026-11-30 00:32 UTC).

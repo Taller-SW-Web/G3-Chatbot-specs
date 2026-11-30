@@ -60,16 +60,17 @@
 
 ## 5. Evidencia
 
-- Verificación post-despliegue automática (`e40ffad`): run [46331452799](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46331452799) — liveness/OpenAPI/readiness/frontend `ok`, catálogo `failed` (solo warning), guardia `warn` (#283), run verde.
+- Verificación post-despliegue automática (`7fee422`): run [46337363514](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46337363514) — liveness/OpenAPI (49 paths por Kong)/readiness/frontend `ok`, catálogo `failed` (solo warning), guardia `ok` (403), run verde.
 - Verificación manual del mismo flujo: run [46329467799](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329467799) — verde.
-- Warm-up en modo monitor: run [46331468341](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46331468341) — verde.
+- Warm-up en modo monitor: run [46337394026](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46337394026) — verde.
+- Guardia del gateway (`#283`, `#308`): directo `/api/v1/sesion/perfil` y `/openapi.json` → 403; por Kong → 401/200. `gateway_guard` pasó de `warn` a `ok`.
 - Alerta real: issue [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306) abierta por el catálogo 503.
 - `GET /metrics` en producción devuelve `text/plain; version=0.0.4` con `chatbot_http_requests_total` y `chatbot_http_request_duration_seconds`.
 - `GET /health/dependencies` devuelve `{"status":"degraded"}` con `security: up`, `products: unreachable`, `sales: up`, `postventa: timeout` (2026-11-30 00:32 UTC).
 
 ## 6. Runbook mínimo — catálogo/G6
 
-1. Confirmar `GET /health` y `/health/ready`; no confiar solo en `/health`.
+1. Confirmar `GET /health` directo (exento) y `/health/ready` por Kong; el directo responde 403 desde #283.
 2. Consultar `GET /health/dependencies` y `GET /metrics` para separar caída de G6 de un fallo del backend.
 3. Probar `GET /api/v1/catalogo/productos?pagina=1&tamanio=10` directo, por Kong y por Vercel.
 4. Verificar el host de G6 (`PRODUCTS_BASE_URL`); si responde “Container App is stopped/unavailable” o 404 HTML, escalar a G6.

@@ -116,7 +116,7 @@ Verificación con Playwright sobre el despliegue (no solo lectura de código). D
 | 2.3.3 / `prefers-reduced-motion` | `reducedMotion: "reduce"` y `animation-name` calculado en el CSS servido | ✅ Pasa: `.shimmer` y `.screen-enter` en `none`, y **`.tdot` en `none`** (antes seguía animándose) |
 | 3.1.1 Idioma | `html lang="es"` | ✅ Pasa |
 
-**Firmado por:** agente de evidencia (#214), con datos reproducibles en este directorio. La revisión humana del PR sigue pendiente.
+**Firmado por:** agente de evidencia (#214); revisado y aprobado por @Ankarmin (owner) el 2026-11-30. Datos reproducibles en este directorio.
 
 ## 7. Limitaciones
 

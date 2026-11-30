@@ -1,0 +1,449 @@
+{
+  "fecha": "2026-11-30T03:12:38.092Z",
+  "commit": "d979c6f",
+  "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "checks": {
+    "teclado_home": [
+      {
+        "tag": "button",
+        "label": "Abrir menú",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Ir a inicio",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "INICIAR SESIÓN",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Ver carrito",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Ver todo",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "select",
+        "label": "RelevanciaMenor precioMayor precioNombre",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Reintentar",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "a",
+        "label": "Política de privacidad",
+        "outline": "solid 3px rgb(73, 80, 87)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Ver ofertas",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Rastrear pedido",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Ayuda con devolución",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "input",
+        "label": "Mensaje",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "BODY"
+      },
+      {
+        "tag": "button",
+        "label": "Abrir menú",
+        "outline": "solid 3px rgb(67, 97, 238)",
+        "visibleFocus": true
+      }
+    ],
+    "reflow_320": {
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "desborda": false
+    },
+    "modal_login": {
+      "inicial": {
+        "tag": "button",
+        "label": "Cerrar",
+        "dentroDelDialogo": true,
+        "role": "dialog",
+        "ariaModal": "true",
+        "labelledby": "auth-modal-titulo"
+      },
+      "focoEscapa": [],
+      "trasEscape": {
+        "dialogos": 0,
+        "foco": "BODY"
+      }
+    },
+    "chat_vivo": {
+      "region": {
+        "existe": true,
+        "ariaLive": "polite",
+        "ariaRelevant": "additions",
+        "ariaAtomic": null,
+        "ariaLabel": "Historial de la conversación",
+        "ariaBusy": null
+      },
+      "crecioElLog": true,
+      "mientras": {
+        "busy": null,
+        "status": [
+          "Escribiendo…"
+        ],
+        "tdot": "typing-dot"
+      },
+      "feedback": {
+        "existe": true,
+        "rol": "group",
+        "etiqueta": "Calificar respuesta",
+        "botones": 3
+      },
+      "ariaProhibidoConfirmado": false
+    },
+    "reduced_motion_no-preference": {
+      "shimmer": "shimmer",
+      "msgIn": "sin-elemento",
+      "screenEnter": "screen-enter",
+      "tdot": {
+        "animationName": "typing-dot",
+        "duration": "1.2s"
+      }
+    },
+    "reduced_motion_reduce": {
+      "shimmer": "none",
+      "msgIn": "sin-elemento",
+      "screenEnter": "none",
+      "tdot": {
+        "animationName": "none",
+        "duration": "0s"
+      }
+    },
+    "tap_targets": {
+      "home": [
+        {
+          "label": "Abrir menú",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "Ver carrito",
+          "w": 34,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "Ver todo",
+          "w": 49,
+          "h": 18,
+          "bajoAA": true
+        },
+        {
+          "label": "RelevanciaMenor precioMayor pr",
+          "w": 114,
+          "h": 31,
+          "bajoAA": false
+        },
+        {
+          "label": "Reintentar",
+          "w": 86,
+          "h": 32,
+          "bajoAA": false
+        },
+        {
+          "label": "Política de privacidad",
+          "w": 121,
+          "h": 15,
+          "bajoAA": true
+        },
+        {
+          "label": "Ver ofertas",
+          "w": 91,
+          "h": 32,
+          "bajoAA": false
+        },
+        {
+          "label": "Rastrear pedido",
+          "w": 118,
+          "h": 32,
+          "bajoAA": false
+        },
+        {
+          "label": "Ayuda con devolución",
+          "w": 155,
+          "h": 32,
+          "bajoAA": false
+        },
+        {
+          "label": "Agregar imagen (próximamente)",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "Mensaje",
+          "w": 242,
+          "h": 42,
+          "bajoAA": false
+        },
+        {
+          "label": "Enviar",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        }
+      ],
+      "carrito": [
+        {
+          "label": "Volver",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "INICIAR SESIÓN",
+          "w": 132,
+          "h": 34,
+          "bajoAA": false
+        },
+        {
+          "label": "Ver carrito",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        }
+      ],
+      "login": [
+        {
+          "label": "Abrir menú",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "Ver carrito",
+          "w": 34,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "Ver todo",
+          "w": 49,
+          "h": 18,
+          "bajoAA": true
+        },
+        {
+          "label": "RelevanciaMenor precioMayor pr",
+          "w": 114,
+          "h": 31,
+          "bajoAA": false
+        },
+        {
+          "label": "Reintentar",
+          "w": 86,
+          "h": 32,
+          "bajoAA": false
+        },
+        {
+          "label": "Política de privacidad",
+          "w": 121,
+          "h": 15,
+          "bajoAA": true
+        },
+        {
+          "label": "Ver ofertas",
+          "w": 91,
+          "h": 32,
+          "bajoAA": false
+        },
+        {
+          "label": "Rastrear pedido",
+          "w": 118,
+          "h": 32,
+          "bajoAA": false
+        },
+        {
+          "label": "Ayuda con devolución",
+          "w": 155,
+          "h": 32,
+          "bajoAA": false
+        },
+        {
+          "label": "Agregar imagen (próximamente)",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "Mensaje",
+          "w": 242,
+          "h": 42,
+          "bajoAA": false
+        },
+        {
+          "label": "Enviar",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "Cerrar",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "INICIAR SESIÓN",
+          "w": 136,
+          "h": 38,
+          "bajoAA": false
+        },
+        {
+          "label": "CREAR CUENTA",
+          "w": 136,
+          "h": 38,
+          "bajoAA": false
+        },
+        {
+          "label": "Correo",
+          "w": 288,
+          "h": 42,
+          "bajoAA": false
+        },
+        {
+          "label": "Contraseña",
+          "w": 288,
+          "h": 42,
+          "bajoAA": false
+        },
+        {
+          "label": "Mostrar contraseña",
+          "w": 40,
+          "h": 40,
+          "bajoAA": false
+        },
+        {
+          "label": "ENTRAR",
+          "w": 288,
+          "h": 42,
+          "bajoAA": false
+        },
+        {
+          "label": "¿No verificaste tu correo? Ree",
+          "w": 288,
+          "h": 18,
+          "bajoAA": true
+        }
+      ]
+    },
+    "localstorage": {
+      "nota": "Estado persistido por zustand en un contexto anónimo del despliegue (clave g3-chat-storage).",
+      "claves": [
+        "accessToken",
+        "expiraEn",
+        "chatSid",
+        "carrito",
+        "accionPendiente",
+        "authOpen",
+        "ultimaConversacionId"
+      ],
+      "ausentes": [
+        "cliente",
+        "ultimoPedido"
+      ],
+      "version": 2
+    },
+    "contraste_manual": {
+      "nota": "Medido sobre el DOM real; axe marca como incomplete los contrastes del modal por el fondo translúcido.",
+      "login": {
+        "placeholderCorreo": {
+          "etiqueta": "placeholder correo (compuesto sobre el fondo del input)",
+          "declarado": "rgb(111, 106, 94)",
+          "fondo": "rgb(255, 255, 255)",
+          "compuesto": "rgb(111, 106, 94)",
+          "ratio": 5.39,
+          "tamano": "14px"
+        },
+        "textoCorreo": {
+          "etiqueta": "texto correo",
+          "color": "rgb(27, 24, 18)",
+          "fondo": "rgb(255, 255, 255)",
+          "ratio": 17.71,
+          "tamano": "14px",
+          "peso": "400"
+        },
+        "botonEntrar": {
+          "etiqueta": "botón ENTRAR",
+          "color": "rgb(27, 24, 18)",
+          "fondo": "rgb(247, 103, 7)",
+          "ratio": 5.82,
+          "tamano": "12px",
+          "peso": "700"
+        },
+        "enlaceReenviar": {
+          "etiqueta": "enlace reenviar",
+          "color": "rgb(73, 80, 87)",
+          "fondo": "rgb(255, 255, 255)",
+          "ratio": 8.18,
+          "tamano": "12px",
+          "peso": "600"
+        },
+        "tabActivo": {
+          "etiqueta": "tab INICIAR SESIÓN (activo)",
+          "color": "rgb(247, 245, 240)",
+          "fondo": "rgb(27, 24, 18)",
+          "ratio": 16.25,
+          "tamano": "12px",
+          "peso": "700"
+        },
+        "tabInactivo": {
+          "etiqueta": "tab CREAR CUENTA (inactivo)",
+          "color": "rgb(73, 80, 87)",
+          "fondo": "rgb(237, 234, 226)",
+          "ratio": 6.8,
+          "tamano": "12px",
+          "peso": "700"
+        }
+      },
+      "chatError": {
+        "texto": "No pudimos cargar la conversación.",
+        "color": "rgb(201, 42, 42)",
+        "fondo": "rgb(255, 245, 245)",
+        "ratio": 5.1,
+        "tamano": "14px",
+        "peso": "700"
+      }
+    }
+  }
+}

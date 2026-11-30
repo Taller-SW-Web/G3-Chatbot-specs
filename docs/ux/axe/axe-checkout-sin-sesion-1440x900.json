@@ -1,0 +1,63 @@
+{
+  "pantalla": "checkout-sin-sesion",
+  "viewport": "1440x900",
+  "url": "https://g3-chatbot-frontend.vercel.app/",
+  "fecha": "2026-11-30T03:11:53.785Z",
+  "commit": "d979c6f",
+  "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "herramientas": {
+    "axeCore": "4.11.4",
+    "atAxeCorePlaywright": "4.11.0",
+    "playwright": "1.65.1"
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "totals": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "passes": 37,
+    "incomplete": 1
+  },
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            "input[placeholder=\"tucorreo@ejemplo.com\"]"
+          ],
+          "html": "<input placeholder=\"tucorreo@ejemplo.com\" aria-label=\"Correo\" autocomplete=\"email\" aria-invalid=\"false\" class=\"wf-input px-3 py-2.5...\" name=\"correo\" style=\"\">"
+        },
+        {
+          "target": [
+            ".pr-12"
+          ],
+          "html": "<input placeholder=\"********\" aria-label=\"Contraseña\" autocomplete=\"current-password\" class=\"wf-input w-full px-3...\" type=\"password\" name=\"password\" style=\"\">"
+        },
+        {
+          "target": [
+            ".hover\\:bg-action-primary-hover"
+          ],
+          "html": "<button type=\"submit\" class=\"wf-btn py-3 text-[12px] font-bold bg-action-primary text-surface-ink hover:bg-action-primary-hover active:scale-[0.98] transition-all duration-150 shadow-sm disabled:opacity-60\">ENTRAR</button>"
+        },
+        {
+          "target": [
+            ".text-left.underline[type=\"button\"]"
+          ],
+          "html": "<button type=\"button\" class=\"text-[12px] font-semibold underline text-text-secondary text-left\">¿No verificaste tu correo? Reenviar verificación</button>"
+        }
+      ]
+    }
+  ]
+}

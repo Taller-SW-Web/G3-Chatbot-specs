@@ -1,7 +1,7 @@
 # Estado de producción — Canal Chatbot G3
 
-> **Snapshot:** 2026-11-30 02:00 UTC. No es un monitoreo continuo; re-verificar antes de la demo.
-> **Commits:** backend `7fee422`, frontend `6109b47`; specs `74f62cb`.
+> **Snapshot:** 2026-11-30 02:00 UTC; frontend UI/UX re-verificado a las 03:30 UTC tras el deploy `d979c6f`. No es un monitoreo continuo; re-verificar antes de la demo.
+> **Commits:** backend `7fee422`, frontend `d979c6f`; specs `74f62cb`.
 > **Regla:** este documento declara el estado real, incluido lo que está degradado. No reemplaza los runbooks.
 
 ## 1. Checks de solo lectura
@@ -31,7 +31,7 @@
 
 | Componente | Estado | Nota |
 |---|---|---|
-| Frontend Vercel | ✅ 200 | Producción desde `development`; proxy a Kong verificado (`x-gateway: kong`) |
+| Frontend Vercel | ✅ 200 | Producción desde `development` en `d979c6f`, que incluye los fixes de accesibilidad de #223 (contraste del error y del placeholder, `role="group"` del feedback y `reduced motion`); proxy a Kong verificado (`x-gateway: kong`). Evidencia AA en [`ux/evidencia-ui-ux.md`](../ux/evidencia-ui-ux.md) |
 | Backend Railway | ✅ health 200; directo 403 | Deployment `7fee422` en `SUCCESS`; `emailMode=fake` |
 | Kong | ✅ 3.9.5 | Rate limit, OpenAPI y `X-Gateway-Secret` inyectado |
 | PostgreSQL/Supabase | ✅ ready | `database: up` |
@@ -83,4 +83,4 @@ El último comando debe devolver **403**; el mismo path por Kong o por Vercel de
 
 ## 6. Enlaces
 
-[`operacion/observabilidad-alertas.md`](observabilidad-alertas.md), [`operacion/despliegues-railway.md`](despliegues-railway.md), [`evidencia-hito-6.md`](../evidencia-hito-6.md), [`seguridad/informe-pruebas-seguridad.md`](../seguridad/informe-pruebas-seguridad.md).
+[`operacion/observabilidad-alertas.md`](observabilidad-alertas.md), [`operacion/despliegues-railway.md`](despliegues-railway.md), [`evidencia-hito-6.md`](../evidencia-hito-6.md), [`ux/evidencia-ui-ux.md`](../ux/evidencia-ui-ux.md), [`seguridad/informe-pruebas-seguridad.md`](../seguridad/informe-pruebas-seguridad.md).

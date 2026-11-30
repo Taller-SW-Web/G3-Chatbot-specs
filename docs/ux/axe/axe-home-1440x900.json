@@ -1,0 +1,51 @@
+{
+  "pantalla": "home",
+  "viewport": "1440x900",
+  "url": "https://g3-chatbot-frontend.vercel.app/",
+  "fecha": "2026-11-30T03:10:20.997Z",
+  "commit": "d979c6f",
+  "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "herramientas": {
+    "axeCore": "4.11.4",
+    "atAxeCorePlaywright": "4.11.0",
+    "playwright": "1.65.1"
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "totals": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 1,
+    "minor": 0,
+    "passes": 41,
+    "incomplete": 0
+  },
+  "violations": [
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright",
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "html"
+          ],
+          "html": "<html lang=\"es\" class=\"h-full giF-bG_variable REcmnW_variable\">",
+          "failureSummary": "Fix all of the following:\n  Page must have a level-one heading"
+        }
+      ]
+    }
+  ],
+  "incomplete": []
+}

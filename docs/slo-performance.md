@@ -9,8 +9,8 @@ carga: **catálogo**, **chat** y **checkout**. No crea comportamiento nuevo. Las
 los requisitos no funcionales que ya están en las specs, y este documento solo agrega lo que las
 specs no dicen: la tasa de error, el throughput y las condiciones de la medición.
 
-> [!IMPORTANT] Actualización 2026-11-29
-> La corrida vigente es [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505) (`dd07137`): **checkout en paralelo con 2 VUs**, **29,55 compras/s**, 7 098 eventos consumidos, 0 reintentos/DLQ/fallos. Las secciones que dicen “checkout en serie” o citan solo `45887721116` son históricas. #190 está cerrada.
+> [!IMPORTANT] Actualización 2026-11-30
+> La corrida vigente es [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505) (`dd07137`): **checkout en paralelo con 2 VUs**, **29,55 compras/s**, **7 098 eventos consumidos**, 0 reintentos/DLQ/fallos. Está en la sección §4 «2026-11-28 · corrida vigente». La corrida [45887721116](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/45887721116) con **1 533 eventos** y **12,77 compras/s** queda marcada como **histórica** (checkout en serie); no debe citarse como el resultado vigente. Backend #190 está cerrada.
 
 ## 1. Condiciones de la medición
 
@@ -22,7 +22,7 @@ Los SLO se miden contra el **stack local o de CI**, nunca contra producción:
 | Base de datos | PostgreSQL 18 en Docker, con las migraciones al día |
 | Módulos externos | `MODULES_MODE=fake`: Seguridad, Productos, Ventas y Despacho en memoria ([ADR-0022](arquitectura/adr/ADR-0022-modulos-simulados-en-proceso-para-los-entornos-desplegados.md)) |
 | LLM | `LLM_PROVIDER=fake`: un modelo con guion fijo que pide `buscar_productos` y cierra con texto, sin red |
-| Broker | RabbitMQ 4.1 en Docker, nunca CloudAMQP ([ADR-0030](arquitectura/adr/ADR-0030-rabbitmq-como-mecanismo-asincrono-del-outbox.md)); relay y consumidor activos desde H5-P5 (corrida del 2026-11-26) |
+| Broker | RabbitMQ 4.1 en Docker, nunca CloudAMQP ([ADR-0030](arquitectura/adr/ADR-0030-rabbitmq-como-mecanismo-asincrono-del-outbox.md)); relay y consumidor activos desde H5-P5, con la corrida vigente del 2026-11-28 |
 
 Por qué no se mide contra producción (restricción de `hito-5.md`):
 
@@ -79,7 +79,7 @@ la latencia de OpenAI, que el SLO no controla.
 |---|---|---|---|
 | Catálogo | < 1 % de respuestas 5xx o de red; 100 % de checks | 20 solicitudes/s durante 2 min | ≥ 19 solicitudes/s |
 | Chat | < 1 %; ningún `429` | 10 clientes, cada uno envía un mensaje cada 3 a 5 s, durante 2 min | ≥ 1,5 mensajes/s (turnos y acciones directas) |
-| Checkout | < 1 %; todos los pagos `APROBADO` | 1 cliente que compra en bucle durante 2 min | ≥ 0,3 compras/s |
+| Checkout | < 1 %; todos los pagos `APROBADO` | 2 clientes (2 VUs) que compran en paralelo durante 2 min | ≥ 0,3 compras/s |
 
 Criterios de la tabla:
 
@@ -103,7 +103,19 @@ Criterios de la tabla:
 
 ## 4. Resultados
 
-### 2026-11-26 · corrida en GitHub Actions con broker (H5-P5)
+### 2026-11-28 · corrida vigente en GitHub Actions (H5-P3 + H5-P5)
+
+Run [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505) (`dd07137`, `workflow_dispatch`), con PostgreSQL 18 y RabbitMQ 4.1 en Docker, módulos y LLM en fake, `OUTBOX_DISPATCH_MODE=broker` y el consumidor como proceso aparte. El escenario de checkout usa `constant-vus` con **2 VUs** (`CHECKOUT_VUS=2`) y **los tres flujos cumplen todos los SLO**, con 100 % de checks y 0 % de `http_req_failed`.
+
+| Flujo | VUs | p95 más alto | Throughput medido | SLO de throughput |
+|---|---|---|---|---|
+| Checkout | 2 | 31 ms (pago) | **29,55 compras/s** | ≥ 0,3 compras/s |
+
+Consumidor: **`consumed=7098`**, `retried=0`, `deadLettered=0`, `failed=0`; 7 098 eventos procesados sin pérdidas. El detalle de catálogo (20,01 solicitudes/s) y chat (p95 máximo 51 ms en el turno) está en el reporte del run. Esta es la cifra que debe citarse como vigente.
+
+### 2026-11-26 · corrida en GitHub Actions con broker (H5-P5) — histórica
+
+> **Histórico:** esta corrida midió el checkout **en serie** (1 cliente). Sus cifras no son el estado vigente.
 
 Run [45887721116](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/45887721116), sobre
 la rama de H5-M3/H5-P5: PostgreSQL 18 y RabbitMQ 4.1 en Docker, módulos y LLM en fake,
@@ -117,7 +129,7 @@ SLO**, con 100 % de checks y 0 % de errores.
 Consumidor: `consumed=1533`, `retried=0`, `deadLettered=0`, `failed=0`; 1533 pagos aprobados y
 notificados a Ventas a través del broker. El detalle de los tres flujos está en el reporte del run.
 
-### 2026-11-25 · corrida local sobre `development` `cf75beb`
+### 2026-11-25 · corrida local sobre `development` `cf75beb` — histórica
 
 Repetida después de los cambios del 2026-11-25 (contacto verificado en el checkout, backend #163, y
 catálogo M5 de herramientas del chat, backend #166), con las mismas condiciones que la del 2026-11-24.
@@ -129,7 +141,7 @@ catálogo M5 de herramientas del chat, backend #166), con las mismas condiciones
 | Chat | 358 ms (turno completo; primer evento SSE 131 ms) | 2,30 mensajes/s | ≥ 1,5 mensajes/s |
 | Checkout | 341 ms (pago) | 1,90 compras/s | ≥ 0,3 compras/s |
 
-### 2026-11-24 · corrida local
+### 2026-11-24 · corrida local — histórica
 
 Backend en la rama `feat/h5-p2-k6-performance` (sobre `development` `4fe2558`), PostgreSQL 18 en
 Docker, módulos en fake, `LLM_PROVIDER=fake` y k6 2.4.0 en Docker. Ventana de 2 min por flujo,
@@ -159,10 +171,10 @@ corridos en serie. **Los tres flujos cumplen todos los SLO.**
 
 Lectura: con los módulos y el LLM en fake, el backend queda uno o dos órdenes de magnitud por debajo
 de los techos. El margen es el presupuesto que queda para la latencia de los módulos reales y de
-OpenAI. El workflow manual `performance.yml` ya registra una corrida en GitHub Actions (H5-P3) y la
-corrida con RabbitMQ en Docker quedó cubierta por H5-P5 (2026-11-26). El checkout ya se mide en
-paralelo con 2 VUs en la corrida [46146016505](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46146016505)
-(29,55 compras/s, 7 098 eventos, 0 fallos); backend#190 está cerrada.
+OpenAI. El workflow manual `performance.yml` registra las corridas en GitHub Actions (H5-P3) y la
+corrida con RabbitMQ en Docker quedó cubierta por H5-P5. El resultado **vigente** es la corrida del
+2026-11-28 (2 VUs, 29,55 compras/s, 7 098 eventos); las cifras del 2026-11-24 al 2026-11-26 quedan
+como histórico y no deben mezclarse con ella.
 
 ## 5. Fuera de alcance
 

@@ -86,9 +86,9 @@ repite, revisa la cola de runners y la duración de `test`/CodeQL antes de tocar
 | Check | Comando | Esperado |
 |---|---|---|
 | Liveness | `curl -fsS .../health` | 200 `status=ok` |
-| Readiness | `curl -fsS .../health/ready` | 200 `database=up` |
-| Catálogo | `curl -fsS ".../api/v1/catalogo/productos?pagina=1&tamanio=1"` | 200 con productos; 503 = G6 caído |
-| Gateway directo | `curl -o /dev/null -w "%{http_code}" .../api/v1/sesion/perfil` | 403 `GATEWAY_REQUIRED` cuando #283 esté cerrado; hoy 401 |
+| Readiness | `curl -fsS https://g3-chatbot-gateway-production.up.railway.app/health/ready` | 200 `database=up` (directo da 403 desde #283) |
+| Catálogo | `curl -fsS "https://g3-chatbot-gateway-production.up.railway.app/api/v1/catalogo/productos?pagina=1&tamanio=1"` | 200 con productos; 503 = G6 caído |
+| Gateway directo | `curl -o /dev/null -w "%{http_code}" .../api/v1/sesion/perfil` | 403 `GATEWAY_REQUIRED` (activo desde 2026-11-30) |
 | Gateway health | `curl -fsS https://g3-chatbot-gateway-production.up.railway.app/health` | 200 |
 | Frontend | `curl -o /dev/null -w "%{http_code}" https://g3-chatbot-frontend.vercel.app/` | 200 |
 

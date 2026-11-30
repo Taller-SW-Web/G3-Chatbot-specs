@@ -1,0 +1,123 @@
+{
+  "pantalla": "registro",
+  "viewport": "390x844",
+  "url": "https://g3-chatbot-frontend.vercel.app/",
+  "fecha": "2026-11-30T02:19:53.855Z",
+  "commit": "6109b47",
+  "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "totals": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "passes": 41,
+    "incomplete": 1
+  },
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            "label[for=\"reg-nombres\"]"
+          ],
+          "html": "<label for=\"reg-nombres\" class=\"text-[12px] font-semibold text-text-primary\">Nombres</label>"
+        },
+        {
+          "target": [
+            "#reg-nombres"
+          ],
+          "html": "<input id=\"reg-nombres\" placeholder=\"Ej. Juan Carlos\" autocomplete=\"given-name\" aria-invalid=\"false\" class=\"wf-input px-3 py-2.5...\" name=\"nombres\" style=\"\">"
+        },
+        {
+          "target": [
+            "label[for=\"reg-apellidos\"]"
+          ],
+          "html": "<label for=\"reg-apellidos\" class=\"text-[12px] font-semibold text-text-primary\">Apellidos</label>"
+        },
+        {
+          "target": [
+            "#reg-apellidos"
+          ],
+          "html": "<input id=\"reg-apellidos\" placeholder=\"Ej. Pérez Quispe\" autocomplete=\"family-name\" aria-invalid=\"false\" class=\"wf-input px-3 py-2.5...\" name=\"apellidos\" style=\"\">"
+        },
+        {
+          "target": [
+            "label[for=\"reg-correo\"]"
+          ],
+          "html": "<label for=\"reg-correo\" class=\"text-[12px] font-semibold text-text-primary\">Correo</label>"
+        },
+        {
+          "target": [
+            "#reg-correo"
+          ],
+          "html": "<input id=\"reg-correo\" placeholder=\"tucorreo@ejemplo.com\" autocomplete=\"email\" aria-invalid=\"false\" class=\"wf-input px-3 py-2.5...\" type=\"email\" name=\"correo\" style=\"\">"
+        },
+        {
+          "target": [
+            "label[for=\"reg-celular\"]"
+          ],
+          "html": "<label for=\"reg-celular\" class=\"text-[12px] font-semibold text-text-primary\">Celular</label>"
+        },
+        {
+          "target": [
+            "#reg-celular"
+          ],
+          "html": "<input id=\"reg-celular\" placeholder=\"987654321\" inputmode=\"tel\" autocomplete=\"tel\" aria-invalid=\"false\" aria-describedby=\"reg-celular-ayuda\" class=\"wf-input px-3 py-2.5...\" name=\"celular\" style=\"\">"
+        },
+        {
+          "target": [
+            "#reg-celular-ayuda"
+          ],
+          "html": "<span id=\"reg-celular-ayuda\" class=\"text-[11px] text-text-secondary\">Formato: 987654321 o +51987654321</span>"
+        },
+        {
+          "target": [
+            "label[for=\"reg-contrasena\"]"
+          ],
+          "html": "<label for=\"reg-contrasena\" class=\"text-[12px] font-semibold text-text-primary\">Contraseña</label>"
+        },
+        {
+          "target": [
+            "#reg-contrasena"
+          ],
+          "html": "<input id=\"reg-contrasena\" placeholder=\"********\" autocomplete=\"new-password\" aria-invalid=\"false\" aria-describedby=\"reg-politica\" class=\"wf-input px-3 py-2.5...\" type=\"password\" name=\"contrasena\" style=\"\">"
+        },
+        {
+          "target": [
+            "li:nth-child(1) > .transition-colors"
+          ],
+          "html": "<span class=\"transition-colors duration-150 text-text-secondary\">Al menos 10 caracteres</span>"
+        },
+        {
+          "target": [
+            "li:nth-child(2) > .transition-colors"
+          ],
+          "html": "<span class=\"transition-colors duration-150 text-text-secondary\">Una mayúscula</span>"
+        },
+        {
+          "target": [
+            "li:nth-child(3) > .transition-colors"
+          ],
+          "html": "<span class=\"transition-colors duration-150 text-text-secondary\">Una minúscula</span>"
+        }
+      ]
+    }
+  ],
+  "herramientas": {
+    "axeCore": "4.11.4",
+    "atAxeCorePlaywright": "4.11.0",
+    "playwright": "1.65.1"
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "pantalla": "chat",
+  "viewport": "1440x900",
+  "url": "https://g3-chatbot-frontend.vercel.app/chat/c81ea7c9-4475-7e40-8665-d4c5aa54b975",
+  "fecha": "2026-11-30T02:20:26.627Z",
+  "commit": "6109b47",
+  "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "totals": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 1,
+    "minor": 0,
+    "passes": 33,
+    "incomplete": 1
+  },
+  "violations": [
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright",
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "html"
+          ],
+          "html": "<html lang=\"es\" class=\"h-full giF-bG_variable REcmnW_variable\">",
+          "failureSummary": "Fix all of the following:\n  Page must have a level-one heading"
+        }
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "help": "Elements must only use permitted ARIA attributes",
+      "nodes": [
+        {
+          "target": [
+            "div[aria-label=\"Calificar respuesta\"]"
+          ],
+          "html": "<div class=\"flex items-center gap-1.5\" aria-label=\"Calificar respuesta\">"
+        }
+      ]
+    }
+  ],
+  "herramientas": {
+    "axeCore": "4.11.4",
+    "atAxeCorePlaywright": "4.11.0",
+    "playwright": "1.65.1"
+  },
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ]
+}

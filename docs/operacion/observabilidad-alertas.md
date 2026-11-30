@@ -1,8 +1,8 @@
 # Observabilidad y alertas — estado y mínimo para Hito 6
 
-> **Fecha de corte:** 2026-11-29.
-> **Estado:** **No cumple** el criterio de observabilidad/alertas del Hito 6. Este documento describe lo que existe, lo que falta y el mínimo defendible.
-> **Decisión propuesta:** [`ADR-0034`](../arquitectura/adr/ADR-0034-observabilidad-y-alertas.md) (Propuesta).
+> **Fecha de corte:** 2026-11-30 00:35 UTC.
+> **Estado:** **Parcial**: métricas RED, salud de dependencias, verificación post-despliegue y alerta por issue. Faltan trazas, dashboard, RUM, métricas de outbox/DLQ y un canal externo (Slack/correo).
+> **Decisión:** [`ADR-0034`](../arquitectura/adr/ADR-0034-observabilidad-y-alertas.md) (Propuesta). Se implementó la parte sin costo externo; Sentry/OTel queda pendiente.
 
 ## 1. Lo que existe hoy
 
@@ -10,72 +10,80 @@
 |---|---|---|---|
 | Liveness | `GET /health` | Proceso vivo; publica `emailMode` y fakes | No toca la base ni G6; puede decir `ok` con catálogo caído |
 | Readiness | `GET /health/ready` | `SELECT 1`; 503 si la DB falla | No cubre G6/G5/LLM/Kong |
+| Dependencias | `GET /health/dependencies` | G7/G6/G5 y G5-M2 con timeout de 1,5 s; 404 HTML del edge = `degraded`; siempre 200 | Probe de disponibilidad, no de contrato; G5-M2 puede dar timeout por cold start |
+| Métricas | `GET /metrics` | Prometheus 0.0.4: requests por método/ruta/estado y histograma de latencia; tope de 500 series | Por proceso (se reinicia al desplegar); sin outbox/DLQ, pool, CPU ni memoria; no hay scrape/dashboard configurado |
 | Correlación | `X-Correlation-Id` | Todas las respuestas; logs de acceso | No se propaga a todos los módulos externos |
-| Logs | Railway/stdout | Acceso, outbox, auth, worker | Sin retención/consulta centralizada; #288 PII |
-| Warm-up | `.github/workflows/warmup.yml` | Ping al catálogo cada 5 min | Falla en rojo; no hay alerta al equipo |
-| Smoke | `smoke.yml` / `verify-production.yml` | `/health`, catálogo, OpenAPI | No cubre readiness/403/catálogo con datos |
+| Logs | Railway/stdout | Acceso, outbox, auth, worker | Sin retención/consulta centralizada; #288 corregido (correo enmascarado) |
+| Warm-up | `warmup.yml` | Ping al catálogo cada 5 min, modo monitor | Solo catálogo; no cierra la issue al recuperarse |
+| Smoke | `smoke.yml` | Diario, modo monitor | No cubre outbox/DLQ |
+| Verificación post-despliegue | `verify-production.yml` | Liveness, OpenAPI, readiness, catálogo, guardia del gateway y frontend | Catálogo y frontend solo alertan; guardia es `warn` mientras #283 no esté configurado |
+| Alertas | Issue `monitoreo-produccion` | Idempotente, con `correlationId`, hora, commit y run | Solo GitHub; sin Slack/correo |
 | CI | GitHub Actions | Gates de calidad/seguridad | No es observabilidad de runtime |
 
-**Incidente de referencia:** el 2026-11-29 G6 dejó de responder; `/health` siguió en 200 y el único indicador fue el warm-up rojo. No hay evidencia de que alguien recibiera una alerta.
+**Incidente de referencia:** el 2026-11-29 G6 dejó de responder; `/health` siguió en 200. El warm-up pasó a modo monitor y abrió la issue [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306); la verificación post-despliegue reportó `degradado` sin bloquear el deployment.
 
 ## 2. Lo que falta
 
-- Métricas de aplicación (RED/USE): tasa de error, latencia p50/p95/p99, throughput, saturación.
 - Trazas distribuidas (frontend → Kong → API → G5/G6/G7 → DB/RabbitMQ).
 - Dashboard operativo y de negocio (checkout, pagos, outbox, errores).
-- Alertas con umbral, dueño y canal: 5xx, p95, readiness, catálogo/G6, outbox FAILED/DLQ, auth 401/429 anómalos.
+- Reglas A1 (5xx), A2 (p95), A5 (outbox) y A6 (auth) sobre las métricas ya expuestas.
+- Métricas de outbox/DLQ, pool de conexiones, CPU y memoria.
 - RUM / web-vitals (LCP, INP, CLS) por ruta.
-- Retención y redacción de PII en logs.
+- Canal externo (Slack/correo) y prueba de alerta notificada.
+- Retención y redacción de PII en logs/trazas.
 - Runbook de incidente y postmortem.
 
-## 3. Mínimo defendible para el Hito 6
+## 3. Alertas mínimas
 
-| # | Alerta | Umbral propuesto | Dueño | Canal |
+| # | Alerta | Estado | Dónde / umbral | Dueño |
 |---|---|---|---|---|
-| A1 | Tasa de 5xx | > 1 % en 5 min | Backend on-call | Slack/email |
-| A2 | Latencia p95 | > SLO del flujo (catálogo 800 ms, chat 6 s, checkout 1,5 s) | Backend on-call | Slack/email |
-| A3 | Readiness | `/health/ready` != 200 durante 2 min | Plataforma | Slack/email |
-| A4 | Catálogo / G6 | warm-up falla 2 veces seguidas o catálogo != 200 | Catálogo/plataforma | Slack/email |
-| A5 | Outbox | FAILED > 0 o DLQ > 0; consumer sin heartbeat 5 min | Backend on-call | Slack/email |
-| A6 | Auth | 401/429 > 3× baseline en 10 min | Seguridad/backend | Slack/email |
+| A1 | Tasa de 5xx > 1 % en 5 min | ❌ Pendiente | Métrica `chatbot_http_requests_total{status=~"5.."}` disponible; falta regla | Backend on-call |
+| A2 | Latencia p95 > SLO | ❌ Pendiente | Histograma `chatbot_http_request_duration_seconds` disponible; falta regla | Backend on-call |
+| A3 | Readiness != 200 durante 2 min | ✅ Implementada | `verify-production` (gate) y `smoke` (issue) | Plataforma |
+| A4 | Catálogo/G6 != 200 | ✅ Implementada | `warmup` cada 5 min + `smoke` + `verify-production` → issue #306 | Catálogo/plataforma |
+| A5 | Outbox FAILED/DLQ o consumer sin heartbeat | ❌ Pendiente | Requiere métrica/consulta nueva | Backend on-call |
+| A6 | 401/429 > 3× baseline | ❌ Pendiente | Métrica de requests disponible; falta regla | Seguridad/backend |
 
 **Dashboard mínimo:** requests/errores/p95 por endpoint; checkout/pagos; outbox (pendientes, reintentos, FAILED, DLQ); salud de G5/G6/G7; errores frontend.
 
-## 4. Implementación propuesta
+## 4. Implementación
 
-1. **Errores:** Sentry en backend y frontend (o equivalente), con `environment`, release/commit y `correlationId`; scrubbing de PII.
-2. **Trazas/métricas:** SDK OpenTelemetry en FastAPI/Next.js, export a Sentry/OTel compatible o al backend elegido; instrumentar httpx, SQLAlchemy, RabbitMQ.
-3. **Infra:** usar métricas/logs nativos de Railway/Vercel como primera capa; no desplegar Prometheus/Grafana propio en el alcance del curso salvo decisión del owner.
-4. **Alertas:** configurar A1–A6 en Sentry/Railway/GitHub Actions con dueño y canal; probar una alerta de prueba.
-5. **RUM:** web-vitals en frontend, al menos LCP/INP/CLS por ruta.
-6. **Runbook:** catálogo/G6, DB/readiness, outbox/DLQ, auth, rollback.
-7. **Retención/privacidad:** 30 días para logs de aplicación; redactar correo/teléfono/token; no enviar PII a Sentry.
+**Hecho (2026-11-30):**
 
-**Decisión pendiente:** aceptar el costo de Sentry/OTel o limitarse a Railway/Vercel + alertas de CI. Ver ADR-0034.
+1. `GET /metrics` en proceso, sin exporter ni dependencias nuevas; etiqueta `route` con la plantilla resuelta (`/api/v1/pedidos/{pedido_id}`), `<unmatched>` y `<overflow>`.
+2. `GET /health/dependencies` read-only, en paralelo y con timeout corto; no expone URLs, tokens ni mensajes de driver.
+3. `scripts/ci/production_checks.py` con modos `gate` y `monitor`; `verify-production` valida readiness/catálogo/guardia/frontend y `smoke`/`warmup` solo alertan.
+4. Alerta idempotente en la issue `monitoreo-produccion`, con `GITHUB_TOKEN` y sin secretos nuevos.
+5. Runbook de catálogo/G6 y checklists en [`operacion/observabilidad.md`](https://github.com/Taller-SW-Web/G3-Chatbot-backend/blob/development/docs/operacion/observabilidad.md) del backend.
 
-## 5. Evidencia que debe producirse
+**Pendiente (decisión ADR-0034):** Sentry/OTel, dashboard, RUM, A1/A2/A5/A6 y canal externo. No se despliega Prometheus/Grafana propio en el alcance del curso.
 
-- Captura del dashboard con los paneles mínimos.
-- Captura de una alerta disparada y notificada (prueba controlada).
-- Enlace al run/consulta de métricas/trazas de un checkout.
-- Runbook publicado y enlazado desde `docs/operacion/`.
-- Documento de retención/redacción aprobado.
+## 5. Evidencia
+
+- Verificación post-despliegue manual: run [46329467799](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329467799) — readiness `ok`, catálogo `failed` (solo warning), guardia `warn` (#283), run verde.
+- Warm-up en modo monitor: run [46329496672](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329496672) — verde.
+- Alerta real: issue [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306) abierta por el catálogo 503.
+- `GET /metrics` en producción devuelve `text/plain; version=0.0.4` con `chatbot_http_requests_total` y `chatbot_http_request_duration_seconds`.
+- `GET /health/dependencies` devuelve `{"status":"degraded"}` con `security: up`, `products: unreachable`, `sales: up`, `postventa: timeout` (2026-11-30 00:32 UTC).
 
 ## 6. Runbook mínimo — catálogo/G6
 
 1. Confirmar `GET /health` y `/health/ready`; no confiar solo en `/health`.
-2. Probar `GET /api/v1/catalogo/productos?pagina=1&tamanio=10` directo, por Kong y por Vercel.
-3. Verificar el host de G6 (`PRODUCTS_BASE_URL`); si responde “Container App is stopped/unavailable”, escalar a G6.
-4. Si G6 no responde: activar el fallback acordado (`PRODUCTS_MODE=fake` solo en entorno controlado) o pausar la demo; no inventar datos.
-5. Revisar `X-Correlation-Id`, logs de `mod_catalog` y latencia de Kong.
-6. Registrar incidente, impacto y hora; abrir/actualizar la issue de G6.
-7. Reintentar warm-up y confirmar 200 antes de reanudar la demo.
+2. Consultar `GET /health/dependencies` y `GET /metrics` para separar caída de G6 de un fallo del backend.
+3. Probar `GET /api/v1/catalogo/productos?pagina=1&tamanio=10` directo, por Kong y por Vercel.
+4. Verificar el host de G6 (`PRODUCTS_BASE_URL`); si responde “Container App is stopped/unavailable” o 404 HTML, escalar a G6.
+5. Si G6 no responde: activar el fallback acordado (`PRODUCTS_MODE=fake` solo en entorno controlado) o pausar la demo; no inventar datos.
+6. Revisar `X-Correlation-Id`, logs de `mod_catalog` y latencia de Kong.
+7. Registrar incidente, impacto y hora; abrir/actualizar la issue de G6 y la issue `monitoreo-produccion`.
+8. Reintentar warm-up y confirmar 200 antes de reanudar la demo.
 
 ## 7. Criterio de cierre
 
-- [ ] A1–A6 configuradas con dueño y canal.
+- [x] A3 y A4 con dueño y canal (issue de GitHub).
+- [ ] A1, A2, A5 y A6 con umbral, dueño y canal.
 - [ ] Dashboard con los paneles mínimos.
-- [ ] Una alerta de prueba notificada y registrada.
-- [ ] Runbook de catálogo/readiness/outbox publicado.
+- [ ] Canal externo y una alerta de prueba notificada.
+- [x] Runbook de catálogo/readiness publicado.
+- [x] `/metrics` y `/health/dependencies` en producción.
 - [ ] Retención/redacción de PII definida.
 - [ ] `docs/evidencia-hito-6.md` enlaza la evidencia.

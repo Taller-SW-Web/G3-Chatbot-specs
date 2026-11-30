@@ -14,10 +14,10 @@
 | Demo funcional final | 25 % | No cumple | [`demo/guion-demo-final.md`](demo/guion-demo-final.md); G6 caído; E2E real 1/3 |
 | Funcionalidades integradas | 15 % | Parcial | G5 certificado; G7 real; G6 caído; SMTP `fake`; adjuntos `local` |
 | UI/UX mejorada | 10 % | Parcial | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md) |
-| Observabilidad y alertas | 10 % | No cumple | [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md) |
+| Observabilidad y alertas | 10 % | Parcial | [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md); `/metrics`, `/health/dependencies`, `verify-production` e issue `monitoreo-produccion` |
 | GitHub / integrantes | — | Cumple con reserva | [`evidencia-github-miembros.md`](evidencia-github-miembros.md) |
 
-**Veredicto:** el Hito 6 **no está listo para presentarse**. La materia prima existe, pero faltan evidencia, demo ensayada y observabilidad. El bloqueo más urgente es G6 Productos, que rompe el catálogo en producción.
+**Veredicto:** el Hito 6 **no está listo para presentarse**. La materia prima existe, pero faltan evidencia, demo ensayada y completar observabilidad. El bloqueo más urgente es G6 Productos, que rompe el catálogo en producción.
 
 ## 2. Resumen funcional final
 
@@ -87,7 +87,9 @@ El guion está en [`demo/guion-demo-final.md`](demo/guion-demo-final.md). Estado
 
 ## 8. Observabilidad y alertas
 
-Estado actual: `/health`, `/health/ready`, `X-Correlation-Id`, logs de acceso/outbox y workflows `Catalog warm-up`/smoke. **No hay** métricas de aplicación, dashboard, alertas con umbral/owner/canal, trazas ni RUM. El fallo de G6 solo se detecta por el warm-up rojo y no hay evidencia de notificación.
+Estado actual (2026-11-30): `/health`, `/health/ready`, `X-Correlation-Id`, `/metrics` (Prometheus 0.0.4 con requests y latencia por ruta/estado) y `/health/dependencies` (G7/G6/G5 con timeout corto). `verify-production` comprueba readiness, catálogo, guardia del gateway y frontend; `smoke`/`warmup` corren en modo monitor y abren/actualizan la issue `monitoreo-produccion` (evidencia: [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306)).
+
+Pendiente: dashboard, trazas, RUM, reglas A1/A2/A5/A6 y canal externo (Slack/correo). Evidencia de ejecución: verificación post-despliegue [46329467799](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329467799) y warm-up [46329496672](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329496672).
 
 Ver [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md).
 

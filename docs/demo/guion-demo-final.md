@@ -3,6 +3,7 @@
 > **Duración objetivo:** 8–10 minutos.
 > **Objetivo:** demostrar el recorrido funcional, la integración con otros módulos, la seguridad, la arquitectura y la observabilidad, con un plan B si un servicio externo falla.
 > **Regla:** no se presentan datos fake como reales. Si se usa un fallback, se dice en voz alta y se muestra la evidencia real disponible.
+> **Estado 2026-12-05:** G6 responde (catálogo y promociones 200), #283 cerrado (directo 403), backend `e73ba39` y frontend `d979c6f`. Falta una cuenta de prueba verificada para grabar el recorrido completo; el APIM de G7 espera la clave de suscripción (#313). `/metrics` es interno (403 directo, sin ruta Kong).
 
 ## 1. Reparto sugerido
 
@@ -39,7 +40,7 @@
 | 6:00 | Postventa | Reclamo/devolución sobre pedido ENTREGADO | “G5 es la autoridad; el BFF valida titular y elegibilidad” | Captura 6 / acta G5 |
 | 7:00 | Seguridad | Mostrar 401 sin token, gateway 403 directo, guards, ZAP/CodeQL | “Auth en pantallas y APIs; OWASP con evidencia y riesgos” | `seguridad/informe-pruebas-seguridad` |
 | 8:00 | CI/CD | Mostrar run con contract, DAST, Trivy, Sonar, E2E | “Nada entra sin gates” | Run `46191208312` / `46139308487` |
-| 9:00 | Observabilidad | Mostrar `/health`, `/health/ready`, logs, alerta de catálogo | “Hoy hay health/logs; las alertas son el siguiente cierre” | `operacion/observabilidad-alertas` |
+| 9:00 | Observabilidad | Mostrar `/health`, `/health/dependencies`, la alerta #306 y las métricas internas | “Hay health/dependencies, alerta por issue y métricas internas; faltan dashboard y trazas” | `operacion/observabilidad-alertas` |
 | 9:30 | Cierre | Estado real, límites y próximos pasos | “Demo funcional, integraciones reales y deuda declarada” | `evidencia-hito-6` |
 
 ## 4. Datos de demo
@@ -56,11 +57,11 @@ No incluir tokens, contraseñas ni correos reales en capturas o diapositivas.
 
 | Falla | Plan B | Qué se dice |
 |---|---|---|
-| G6 Productos | `PRODUCTS_MODE=fake` en entorno controlado o video de la corrida certificada | “G6 está caído; mostramos el fallback y la evidencia real del 27/11” |
+| G6 Productos | Mantener `PRODUCTS_MODE=fake` solo en entorno controlado o el video de la corrida certificada | “G6 responde; si vuelve a caer, mostramos el fallback y la evidencia real” |
 | G5 Ventas/Postventa | Acta G5 + grabación de `PED-2026-00095`/`REC-2026-0015` | “La integración está certificada; hoy G5 no responde en vivo” |
 | G7 Seguridad | Usuario ya autenticado o `SECURITY_MODE=fake` local | “Auth real certificada; usamos sesión preparada por disponibilidad” |
 | LLM | Modo degradado y acciones rápidas | “El flujo de compra sigue; el LLM tiene fallback” |
-| Kong | Mostrar backend directo solo como contingencia y declarar el riesgo | “Kong es el camino normal; el acceso directo es #283” |
+| Kong | Mostrar backend directo solo como contingencia y declarar el riesgo | “Kong es el camino normal; el acceso directo responde 403 (#283 cerrado)” |
 | SMTP | Mostrar `emailMode=fake` y la respuesta del flujo | “No enviamos correo real; es una limitación declarada” |
 | Adjuntos | Usar adjunto ya cargado o evidencia grabada | “El almacenamiento local es efímero; Supabase es el cierre pendiente” |
 
@@ -68,9 +69,9 @@ No incluir tokens, contraseñas ni correos reales en capturas o diapositivas.
 
 - **¿Qué pasa si G6 falla?** Fallback documentado + issue de restauración; no se oculta.
 - **¿Por qué `emailMode=fake`?** Decisión de no fingir SMTP; se declara y se propone SMTP real.
-- **¿Cómo se protege el gateway?** Kong + `X-Gateway-Secret`; #283 es la brecha abierta.
+- **¿Cómo se protege el gateway?** Kong + `X-Gateway-Secret`; el backend directo responde 403 (#283 cerrado).
 - **¿Qué cubre OWASP?** ZAP/CodeQL/Trivy/SCA + auth; limitaciones de ZAP pasivo y P1 abiertas.
-- **¿Qué falta para producción?** Observabilidad, SMTP, Storage, cerrar P1 y re-ensayar.
+- **¿Qué falta para producción?** SMTP real, observabilidad completa (dashboard/trazas/RUM), APIM de G7 con clave y el ensayo/grabación de la demo.
 
 ## 7. Criterio de cierre
 

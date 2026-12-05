@@ -1,6 +1,6 @@
 # Arquitectura final — Canal Chatbot G3
 
-> **Corte:** 2026-11-29.
+> **Corte:** 2026-12-05.
 > **Estado:** vista final vigente para el Hito 6. Complementa (no reemplaza) [`c4.md`](c4.md), que conserva los niveles C4 y la historia de decisiones.
 > **Decisión:** monolito modular por capacidad ([ADR-0025](adr/ADR-0025-monolito-modular-por-capacidad.md)) con arquitectura hexagonal dentro de cada módulo.
 
@@ -51,7 +51,7 @@ flowchart LR
 ## 4. Flujos
 
 - **Compra:** frontend → Kong → `mod-cart`/`mod-checkout` → G6 (productos/stock), G2 (envío), G7 (auth), G5 (pedido/pago) → outbox → RabbitMQ → consumidor → G5/SMTP.
-- **Postventa:** frontend → Kong → `mod-postventa` → G5 M2; doble barrera de titular/estado/plazo/evidencia (SPEC-21; #284 abierta).
+- **Postventa:** frontend → Kong → `mod-postventa` → G5 M2; doble barrera de titular/estado/plazo/evidencia (SPEC-21; #284 cerrada).
 - **Chat:** frontend → Kong → `mod-chat` → LLM/tool registry → G6/G5/G7; SSE en la misma respuesta.
 - **Async:** pago aprobado → outbox → RabbitMQ → consumidor; reintentos/DLQ; outbox retiene si el broker cae.
 
@@ -59,14 +59,14 @@ flowchart LR
 
 | Elemento | Real hoy | Objetivo / brecha |
 |---|---|---|
-| Kong | Desplegado y verificado | Fail-closed del backend (#283) |
+| Kong | Desplegado y verificado | Fail-closed verificado (#283 cerrado) |
 | Consumidor | Desplegado; evidencia 2026-11-27 | Re-verificar al HEAD y documentar redeploy |
-| G6 | Caído (“Container App - Unavailable”) | Restaurar o fallback declarado |
+| G6 | Operativo (catálogo y promociones 200) | APIM configurado sigue en NXDOMAIN; mantener la URL operativa |
 | G5 | Certificado | Cold start; precalentar antes de demo |
-| G7 | Real | Introspección/IDOR con dos clientes pendiente |
+| G7 | Real | APIM con clave de suscripción pendiente (#313); IDOR/ZAP autenticado como limitación |
 | SMTP | `fake` | SMTP real o excepción ratificada |
-| Storage | `local` | Supabase Storage o excepción ratificada |
-| Observabilidad | Health/logs | Métricas, dashboard, alertas (ADR-0034) |
+| Storage | `supabase` | Bucket y variables configurados; verificar en la demo |
+| Observabilidad | Métricas/dependencias/alertas | Dashboard, trazas y RUM (ADR-0034) |
 
 ## 6. ADR relacionados
 

@@ -22,7 +22,7 @@ Reglas:
 | [ADR-0006](ADR-0006-datos-sensibles-fuera-del-llm.md) | Datos sensibles fuera del LLM: formularios dedicados y redacción previa | Aceptada | 2026-09-24 |
 | [ADR-0007](ADR-0007-rest-para-acciones-y-websocket-para-streaming.md) | REST para acciones y WebSocket solo para el streaming, con *fallback* y modo degradado | Reemplazada por ADR-0021 | 2026-09-24 |
 | [ADR-0008](ADR-0008-access-token-en-localstorage-y-refresh-en-cookie.md) | Access token en LocalStorage y refresh token en cookie `httpOnly` | Aceptada | 2026-09-24 |
-| [ADR-0009](ADR-0009-token-de-servicio-con-servicetokenprovider.md) | Token de servicio `client_credentials` con `ServiceTokenProvider` desde el Hito 4 | Aceptada | 2026-09-24 |
+| [ADR-0009](ADR-0009-token-de-servicio-con-servicetokenprovider.md) | Token de servicio `client_credentials` con `ServiceTokenProvider` desde el Hito 4 | Aceptada; enmendada 2026-12-05 | 2026-09-24 |
 | [ADR-0010](ADR-0010-integracion-sincrona-por-api-sin-eventos.md) | Integración síncrona por API, sin consumo ni publicación de eventos | Aceptada; modificada por ADR-0030 | 2026-09-24 |
 | [ADR-0011](ADR-0011-outbox-transaccional.md) | Outbox transaccional para notificaciones a Ventas y correos | Aceptada; modificada por ADR-0030 | 2026-09-24 |
 | [ADR-0012](ADR-0012-claves-de-idempotencia.md) | `Idempotency-Key` en toda operación que crea algo en otro módulo o mueve dinero | Aceptada | 2026-09-24 |
@@ -30,12 +30,12 @@ Reglas:
 | [ADR-0014](ADR-0014-pago-simulado-detras-de-paymentgateway.md) | Pago simulado con tarjeta detrás de `PaymentGateway` | Aceptada | 2026-09-24 |
 | [ADR-0015](ADR-0015-verificacion-propia-del-celular-por-otp.md) | Verificación propia del celular por OTP con SMS simulado | Aceptada | 2026-09-23 |
 | [ADR-0016](ADR-0016-direccion-en-checkoutpage-fuera-del-chat.md) | Dirección y documento solo en `CheckoutPage`, nunca por el chat ni el LLM | Aceptada | 2026-09-24 |
-| [ADR-0017](ADR-0017-mocks-y-urls-base-parametrizadas.md) | Integración contra mocks con URLs base parametrizadas | Aceptada | 2026-09-24 |
+| [ADR-0017](ADR-0017-mocks-y-urls-base-parametrizadas.md) | Integración contra mocks con URLs base parametrizadas | Aceptada; enmendada 2026-12-05 | 2026-09-24 |
 | [ADR-0018](ADR-0018-agrupacion-del-nucleo-en-ocho-casos-de-uso.md) | Agrupación del núcleo del backend en 8 casos de uso | Propuesta | 2026-09-24 |
 | [ADR-0019](ADR-0019-imagenes-como-entrada-del-llm.md) | Imágenes como entrada del LLM, con almacenamiento propio privado detrás de `AttachmentStorage` | Aceptada | 2026-09-26 |
 | [ADR-0020](ADR-0020-despliegue-en-railway-vercel-y-supabase.md) | Despliegue en Railway, Vercel y Supabase, con el worker como servicio único (provisional) | Aceptada | 2026-10-10 |
 | [ADR-0021](ADR-0021-streaming-por-sse-en-la-respuesta-del-post.md) | Streaming de la respuesta por SSE en la respuesta del `POST`, sin WebSocket | Aceptada | 2026-10-11 |
-| [ADR-0022](ADR-0022-modulos-simulados-en-proceso-para-los-entornos-desplegados.md) | Módulos simulados en proceso para los entornos desplegados | Aceptada | 2026-10-16 |
+| [ADR-0022](ADR-0022-modulos-simulados-en-proceso-para-los-entornos-desplegados.md) | Módulos simulados en proceso para los entornos desplegados | Aceptada; enmendada 2026-12-05 | 2026-10-16 |
 | [ADR-0023](ADR-0023-proxy-del-frontend-hacia-la-api-mismo-origen.md) | Proxy del frontend hacia la API (mismo origen) | Aceptada | 2026-10-16 |
 | [ADR-0024](ADR-0024-calidad-y-seguridad-en-el-pipeline.md) | Pipeline de CI/CD con gate de calidad, seguridad y pruebas | Aceptada | 2026-11-25 |
 | [ADR-0025](ADR-0025-monolito-modular-por-capacidad.md) | Monolito modular por capacidad en backend y frontend (homologa el ADR-0024 del backend) | Aceptada | 2026-11-21 |

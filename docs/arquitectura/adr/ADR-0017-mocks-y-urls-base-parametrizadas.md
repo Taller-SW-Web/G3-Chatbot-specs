@@ -55,3 +55,7 @@ Aceptada
 ## Enmienda (2026-10-16): los entornos desplegados usan adaptadores falsos en proceso
 
 Sin cambiar la decisión original, el [ADR-0022](ADR-0022-modulos-simulados-en-proceso-para-los-entornos-desplegados.md) precisa que en los entornos desplegados (Railway) los módulos se simulan con adaptadores falsos en memoria, seleccionados con `MODULES_MODE`, porque Prism y respx no están disponibles allí. Prism queda solo para las pruebas `[INT]` locales.
+
+## Enmienda (2026-12-05): G7 por API Management y respaldo directo
+
+La URL base de G7 deja de ser una sola: `SECURITY_BASE_URL` apunta a API Management (`https://g7-seguridad-apim.azure-api.net/seguridad/v1`, con `Ocp-Apim-Subscription-Key`) y `SECURITY_FALLBACK_BASE_URL` conserva la URL directa de Render. El cambio sigue siendo de configuración, no de código: con la clave vacía el comportamiento es el anterior, y el respaldo solo se usa ante error de transporte o 5xx, una vez. El `iss` esperado no cambia. Ver [ADR-0009](ADR-0009-token-de-servicio-con-servicetokenprovider.md#enmienda-2026-12-05-g7-detrás-de-api-management).

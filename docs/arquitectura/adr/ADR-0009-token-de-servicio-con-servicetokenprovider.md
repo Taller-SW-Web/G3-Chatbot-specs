@@ -52,3 +52,7 @@ Aceptada
 - `openspec/specs/checkout-pago/design.md` (`IntrospeccionClient`, línea 32) y `spec.md` RNF *Seguridad (autorización)* (línea 176)
 - `openspec/specs/grabacion-pedido/design.md` (Integraciones)
 - `docs/producto/alcance.md` pregunta 3 (líneas 254-255), riesgos R3 y R8
+
+## Enmienda (2026-12-05): G7 detrás de API Management
+
+G7 publicó su módulo en `https://g7-seguridad-apim.azure-api.net/seguridad/v1` y exige `Ocp-Apim-Subscription-Key` en cada petición. El `ServiceTokenProvider` y el resto de clientes de G7 (JWKS, salud) envían la cabecera solo cuando `SECURITY_SUBSCRIPTION_KEY` está definida; G5, G6 y G2 nunca la reciben. `SECURITY_FALLBACK_BASE_URL` conserva la URL directa de Render y se reintenta una vez ante error de transporte o 5xx (no en 4xx/429). Un 429 de APIM (300 req/min por módulo) se traduce a 503 con `Retry-After`. El `iss` de los tokens no cambia: `SECURITY_EXPECTED_ISSUER` sigue apuntando al host directo.

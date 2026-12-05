@@ -52,3 +52,7 @@ Mathias (líder del equipo) decidió el 2026-10-16 que **los entornos desplegado
 - [ADR-0002](ADR-0002-arquitectura-hexagonal.md) (puertos y adaptadores)
 - `odd/tasks/hito-3.md` (tareas H3-03, H3-07, H3-09 y H3-18)
 - [`c4.md`](../c4.md#vista-de-despliegue) (vista de despliegue)
+
+## Enmienda (2026-12-05): el modo `http` puede usar APIM con respaldo
+
+Con `MODULES_MODE=http`, G7 se consume por su API Management (`SECURITY_BASE_URL`) y envía `Ocp-Apim-Subscription-Key` cuando `SECURITY_SUBSCRIPTION_KEY` está definida; `SECURITY_FALLBACK_BASE_URL` conserva la URL directa como respaldo ante error de transporte o 5xx. En `MODULES_MODE=fake` no se usa ninguna de las dos: el adaptador falso sigue siendo el de siempre y la clave se ignora. El cambio es de configuración y no altera la decisión original de simular módulos en proceso cuando no hay servicios reales.

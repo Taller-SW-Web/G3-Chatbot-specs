@@ -1,6 +1,6 @@
 # Contratos de integración — Canal Chatbot
 
-> **Estado 2026-11-29:** A5 se considera cerrado por el contrato real; A17 (homologación G6) sigue pendiente y el host de G6 estaba caído al corte. No usar este documento como prueba de integración viva; la evidencia está en [`evidencia-integracion-g5.md`](evidencia-integracion-g5.md), [`evidencia-integracion-g7.md`](evidencia-integracion-g7.md) y [`estado-produccion.md`](operacion/estado-produccion.md).
+> **Estado 2026-12-05:** G6 volvió a responder (catálogo 200 por el gateway) y G7 se consume por API Management con `Ocp-Apim-Subscription-Key`, manteniendo la URL directa como respaldo. A17 (homologación G6) sigue pendiente de cierre formal. No usar este documento como prueba de integración viva; la evidencia está en [`evidencia-integracion-g5.md`](evidencia-integracion-g5.md), [`evidencia-integracion-g7.md`](evidencia-integracion-g7.md) y [`estado-produccion.md`](operacion/estado-produccion.md).
 
 > Documento transversal migrado desde `specs-chatbot/`. Las referencias `SPEC-NN` corresponden a las capacidades de [`openspec/specs/`](../openspec/specs/) (ver el índice en el [README](../README.md#3-índice-de-especificaciones)). Las referencias a secciones numeradas de una spec (por ejemplo, "§4 Requisito 1") remiten a la línea *Trazabilidad* de cada requisito en su `spec.md`.
 
@@ -27,6 +27,7 @@ Revisión basada en los repos al 22/09/2026:
 | Backend del chatbot → otros módulos (a nombre del sistema) | Token de servicio `client_credentials` con `client_id=modulo-chatbot` (`POST /auth/token`), cacheado hasta 60 s antes de su `exp`. |
 | Backend del chatbot → Ventas (a nombre del cliente) | Se reenvía el token del cliente (`Authorization: Bearer`, rol `CLIENTE` en el claim `roles`; no es un scope) en `GET /api/v1/pedidos/me`, `GET /api/v2/devoluciones/me`, `GET /api/v2/reclamos/me` y `POST /api/v2/csat`. Ventas filtra por el `sub` del JWT y no acepta `clienteId` en esos endpoints. Es la única excepción a «el canal usa su propio token» (confirmado por Ventas, G3-Chatbot-specs #9, 12/10). |
 | Backend del chatbot → Seguridad (a nombre del cliente) | Se reenvía el token del cliente cuando el recurso es del titular (por ejemplo, `/usuarios/{id}/direcciones`). |
+| Backend del chatbot → Seguridad por API Management | Base `https://g7-seguridad-apim.azure-api.net/seguridad/v1`; cabecera `Ocp-Apim-Subscription-Key` en **todas** las llamadas a G7 (cliente de seguridad, token de servicio, JWKS y sonda de salud). La URL directa `https://g7-auth-service.onrender.com/api/v1` se usa como respaldo ante error de transporte o 5xx, una sola vez y sin reintento en 4xx/429. Un 429 (300 req/min por módulo) se devuelve como 503 con `Retry-After`. `SECURITY_EXPECTED_ISSUER` no cambia: el `iss` sigue siendo el del host directo. |
 | Backend del chatbot → Supabase Storage (imágenes del chat, SPEC-23) | Credencial de servicio de Supabase en variables de entorno del backend, nunca en el frontend; bucket **privado**. El frontend solo recibe URLs firmadas de corta vida emitidas por el backend. **Estado (2026-11-27):** el adaptador `SupabaseAttachmentStorage` y el selector `ATTACHMENT_STORAGE=local\|supabase` están en `development` (backend #144); producción aún conserva `local` hasta configurar el bucket y las variables. El checklist de cierre está en el [runbook §13](operacion/adjuntos-supabase.md#13-estado-de-cierre-2026-11-27). El disco local no es aceptable en producción (sistema de archivos efímero de Railway). |
 | Refresh token | Nunca llega al JavaScript. El BFF lo guarda en una cookie `httpOnly; Secure; SameSite=Strict; Path=/api/v1/sesion`. |
 
@@ -486,7 +487,10 @@ Cuentas usadas: cuenta principal (`sub be1f271e-...`, dueña de 90101/90102) y c
 
 ## 3. Endpoints consumidos
 
-### 3.1 Seguridad y Usuarios — base `{SEG}/api/v1` (mock: Prism en `:4010`, sin prefijo)
+### 3.1 Seguridad y Usuarios — base `{SEG}/api/v1` (APIM `https://g7-seguridad-apim.azure-api.net/seguridad/v1`; directo como respaldo)
+
+> Con `SECURITY_SUBSCRIPTION_KEY` definida, todas las llamadas a G7 llevan `Ocp-Apim-Subscription-Key`; las llamadas a G5, G6 y G2 nunca la llevan. Si la clave está vacía el comportamiento no cambia. El mock local sigue siendo Prism en `:4010`, sin prefijo.
+
 | Endpoint | Uso | Spec | Estado |
 |---|---|---|---|
 | `GET /auth/.well-known/jwks.json` | Validar tokens en local | Todas | ✅ |

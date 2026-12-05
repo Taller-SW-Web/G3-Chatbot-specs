@@ -1,9 +1,10 @@
 # Evidencia del Hito 6 — Presentación final
 
-> **Fecha de corte:** 2026-11-29 (UTC).
-> **Commits de referencia:** specs `7f45b33`, backend `ef195cb`, frontend `0c24277`.
+> **Fecha de corte:** 2026-12-05 (UTC).
+> **Commits de referencia:** specs `9d97d2d`, backend `e73ba39`, frontend `d979c6f`.
 > **Regla:** este documento no maquilla el estado. Si un criterio no tiene evidencia verificable, se marca **No verificable** y se enlaza la issue o el documento que debe producirlo.
-> **Actualización 2026-11-30 (final):** la sección 7 (UI/UX) se refrescó con el frontend desplegado en `d979c6f` (fixes AA del PR #223) y la evidencia de #214. axe queda en 0 critical / 0 serious; el resto del documento mantiene el corte del 2026-11-29.
+> **Actualización 2026-11-30:** la sección 7 (UI/UX) se refrescó con el frontend desplegado en `d979c6f` (fixes AA del PR #223) y la evidencia de #214. axe queda en 0 critical / 0 serious.
+> **Actualización 2026-12-05:** G6 volvió a responder (catálogo y promociones 200 por el gateway; `/health/dependencies` con G6 `up`) y la alerta #306 se cerró. La demo sigue sin ensayo/grabación y el APIM de G7 espera la clave de suscripción (#313).
 
 ## 1. Resumen
 
@@ -11,14 +12,14 @@
 |---|---:|---|---|
 | Resumen funcional final | 10 % | Parcial | [`producto/resumen-funcional-final.md`](producto/resumen-funcional-final.md) |
 | Arquitectura final | 10 % | Parcial | [`arquitectura/final.md`](arquitectura/final.md) + [`arquitectura/c4.md`](arquitectura/c4.md) |
-| OWASP / seguridad (≥2) | 15 % | Parcial | [`seguridad/informe-pruebas-seguridad.md`](seguridad/informe-pruebas-seguridad.md) |
-| Demo funcional final | 25 % | No cumple | [`demo/guion-demo-final.md`](demo/guion-demo-final.md); G6 caído; E2E real 1/3 |
-| Funcionalidades integradas | 15 % | Parcial | G5 certificado; G7 real; G6 caído; SMTP `fake`; adjuntos `local` |
-| UI/UX mejorada | 10 % | Cumple | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas antes/después (`d979c6f`), 18 corridas axe con **0 critical / 0 serious** y checklist WCAG 2.2 AA. Límites: G6 caído, pantallas con sesión, carrito con ítems, lector real y 1.4.11/2.4.11 sin medir |
-| Observabilidad y alertas | 10 % | Parcial | [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md); `/metrics`, `/health/dependencies`, `verify-production` e issue `monitoreo-produccion` |
+| OWASP / seguridad (≥2) | 15 % | Parcial | [`seguridad/informe-pruebas-seguridad.md`](seguridad/informe-pruebas-seguridad.md): P1 #283/#284/#288 cerrados; ZAP pasivo e IDOR autenticado declarados como limitación |
+| Demo funcional final | 25 % | No cumple | [`demo/guion-demo-final.md`](demo/guion-demo-final.md); G6 ya responde, pero falta ensayo/grabación y una cuenta de prueba verificada |
+| Funcionalidades integradas | 15 % | Parcial | G5 certificado; G7 real; G6 operativo (catálogo 200); SMTP `fake`; adjuntos `supabase` |
+| UI/UX mejorada | 10 % | Cumple | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas antes/después (`d979c6f`), 18 corridas axe con **0 critical / 0 serious** y checklist WCAG 2.2 AA. Límites: capturas tomadas con G6 caído, pantallas con sesión, carrito con ítems, lector real y 1.4.11/2.4.11 sin medir |
+| Observabilidad y alertas | 10 % | Parcial | [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md); `/metrics` interno, `/health/dependencies`, `verify-production` e issue `monitoreo-produccion` (abierta y cerrada con G6) |
 | GitHub / integrantes | — | Cumple con reserva | [`evidencia-github-miembros.md`](evidencia-github-miembros.md) |
 
-**Veredicto:** el Hito 6 **no está listo para presentarse**. La materia prima existe, pero faltan evidencia, demo ensayada y completar observabilidad. El bloqueo más urgente es G6 Productos, que rompe el catálogo en producción.
+**Veredicto:** el Hito 6 **no está listo para presentarse**. G6 ya responde y el catálogo funciona; faltan la demo ensayada/grabada, una cuenta de prueba verificada y completar observabilidad.
 
 ## 2. Resumen funcional final
 

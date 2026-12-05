@@ -52,3 +52,7 @@ Aceptada
 - `openspec/specs/checkout-pago/design.md` (`IntrospeccionClient`, línea 32) y `spec.md` RNF *Seguridad (autorización)* (línea 176)
 - `openspec/specs/grabacion-pedido/design.md` (Integraciones)
 - `docs/producto/alcance.md` pregunta 3 (líneas 254-255), riesgos R3 y R8
+
+## Enmienda (2026-12-04): la solicitud del token pasa por el gateway APIM de Seguridad
+
+Sin cambiar la decisión, `POST /auth/token` se envía ahora a `https://g7-seguridad-apim.azure-api.net/seguridad/v1` con la cabecera `Ocp-Apim-Subscription-Key` (secreto `SECURITY_SUBSCRIPTION_KEY`), también para el token de servicio que usa mod-catalog hacia G6. El claim `iss` no cambia (`https://g7-auth-service.onrender.com/api/v1/auth`) y `SECURITY_EXPECTED_ISSUER` sigue configurado con ese valor, no con el host de APIM. Ante error de transporte o HTTP 5xx del gateway, se reintenta una vez contra la URL directa `https://g7-auth-service.onrender.com/api/v1` (`SECURITY_FALLBACK_BASE_URL`). Detalle en [`contratos-integracion.md`](../../contratos-integracion.md) §1.

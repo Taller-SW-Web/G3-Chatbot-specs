@@ -52,3 +52,7 @@ Mathias (líder del equipo) decidió el 2026-10-16 que **los entornos desplegado
 - [ADR-0002](ADR-0002-arquitectura-hexagonal.md) (puertos y adaptadores)
 - `odd/tasks/hito-3.md` (tareas H3-03, H3-07, H3-09 y H3-18)
 - [`c4.md`](../c4.md#vista-de-despliegue) (vista de despliegue)
+
+## Nota (2026-12-04): paso de G7 a modo real vía APIM
+
+Pasar Seguridad (G7) a modo real a través de APIM es solo un cambio de configuración, con una salvedad: además de las URLs base, requiere definir el secreto `SECURITY_SUBSCRIPTION_KEY` (cabecera `Ocp-Apim-Subscription-Key`); sin él, el gateway responde `401`. Detalle en [`contratos-integracion.md`](../../contratos-integracion.md) §1.

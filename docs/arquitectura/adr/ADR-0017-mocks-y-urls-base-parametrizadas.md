@@ -55,3 +55,7 @@ Aceptada
 ## Enmienda (2026-10-16): los entornos desplegados usan adaptadores falsos en proceso
 
 Sin cambiar la decisión original, el [ADR-0022](ADR-0022-modulos-simulados-en-proceso-para-los-entornos-desplegados.md) precisa que en los entornos desplegados (Railway) los módulos se simulan con adaptadores falsos en memoria, seleccionados con `MODULES_MODE`, porque Prism y respx no están disponibles allí. Prism queda solo para las pruebas `[INT]` locales.
+
+## Enmienda (2026-12-04): G7 añade URL de respaldo y clave de suscripción
+
+Sin cambiar la decisión original, la configuración de Seguridad (G7) incorpora `SECURITY_FALLBACK_BASE_URL` (URL directa de respaldo) y el secreto `SECURITY_SUBSCRIPTION_KEY`, que viaja en la cabecera `Ocp-Apim-Subscription-Key`. Las cabeceras adicionales por módulo se inyectan solo en el cliente del módulo que las exige: esta cabecera no se envía a G5, G6 ni G2. Detalle en [`contratos-integracion.md`](../../contratos-integracion.md) §1.

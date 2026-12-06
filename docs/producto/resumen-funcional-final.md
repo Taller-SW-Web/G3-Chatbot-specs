@@ -17,24 +17,24 @@ Canal Chatbot es una aplicación web mobile-first de compra asistida por IA para
 | Grupo | Capacidades | Estado |
 |---|---|---|
 | Identidad | Registro, verificación de correo, login, MFA, sesión, celular | Operativo; G7 real |
-| Descubrimiento | Home, búsqueda, filtros, detalle, recomendación, ofertas | Operativo; G6 caído al corte |
-| Compra | Carrito, stock, cupones, envío, checkout, pago simulado | Implementado; catálogo y G5 condicionan la demo |
+| Descubrimiento | Home, búsqueda, filtros, detalle, recomendación, ofertas | Operativo; G6 real (catálogo 200) |
+| Compra | Carrito, stock, cupones, envío, checkout, pago simulado | Implementado; G6/G5 reales; el checkout exige cuenta |
 | Pedido | Grabación, estados, seguimiento, confirmación | Implementado; G5 real |
-| Postventa | Reclamos, devoluciones, CSAT, evidencias | Implementado; #284 abierta |
+| Postventa | Reclamos, devoluciones, CSAT, evidencias | Implementado; #284 cerrada |
 | Conversación | Chat SSE, tool calling, acciones, modo degradado, adjuntos | Implementado |
 | Retroalimentación | Reacciones, sugerencias, CSAT, valoración | Implementado |
 
 ## 3. Estado operativo al corte
 
 - **Frontend:** 200 en Vercel.
-- **Backend:** `/health` 200, `/health/ready` 200; OpenAPI 47 rutas.
-- **Gateway:** Kong 3.9.5; rate limit perimetral.
-- **Catálogo:** 404/503 por G6 caído (“Azure Container App - Unavailable”).
-- **Integraciones:** G7 real; G5 certificado; G2 por contrato; G6 caído.
+- **Backend:** `/health` 200; `/health/ready` por Kong 200; OpenAPI 49 rutas.
+- **Gateway:** Kong 3.9.5; rate limit perimetral; backend directo 403 (`GATEWAY_REQUIRED`).
+- **Catálogo:** 200 con productos y promociones reales; el host APIM configurado sigue en NXDOMAIN y se usa una URL operativa.
+- **Integraciones:** G7 real; G5 certificado; G2 por contrato; G6 operativo.
 - **Correo:** `EMAIL_MODE=fake` (no envía correo real).
-- **Adjuntos:** `ATTACHMENT_STORAGE=local` sobre volumen efímero.
-- **Seguridad:** guards/JWT/401; #283/#284/#288 abiertas; CSP en `Report-Only`.
-- **Observabilidad:** health/ready, correlation y logs; sin métricas/dashboard/alertas.
+- **Adjuntos:** `ATTACHMENT_STORAGE=supabase`.
+- **Seguridad:** guards/JWT/401; #283/#284/#288 cerradas; CSP en `Report-Only`; ZAP/IDOR autenticado declarado como limitación.
+- **Observabilidad:** health/ready, dependencias, correlación, alerta por issue y `/metrics` interno; sin dashboard/trazas/RUM.
 
 ## 4. URLs y datos de demo
 
@@ -45,18 +45,18 @@ Canal Chatbot es una aplicación web mobile-first de compra asistida por IA para
 | Gateway | `https://g3-chatbot-gateway-production.up.railway.app` |
 | Health | `/health`, `/health/ready` |
 | OpenAPI | `/openapi.json`, `/docs` |
-| Usuario demo | Cuenta de prueba con correo verificado (no datos reales) |
+| Usuario demo | Cuenta de prueba con correo verificado (pendiente de credencial en producción) |
 | Pago | Tarjeta simulada `4111 1111 1111 1111`, `12/30`, CVV `123` |
 
 ## 5. Límites que se deben declarar
 
-1. **G6 Productos caído**: sin catálogo no hay búsqueda/carrito real; la demo usa fallback declarado o evidencia grabada.
+1. **G6/APIM**: el catálogo responde 200, pero el host APIM configurado sigue en NXDOMAIN; el backend usa una URL operativa y hay que confirmar la definitiva con G6.
 2. **SMTP fake**: el correo de confirmación no se envía realmente.
-3. **Adjuntos locales**: se pierden al recrear el servicio; Supabase Storage está pendiente de configuración.
-4. **Gateway bypass #283**: el backend público no exige el secreto de Kong.
-5. **Devoluciones #284**: falta la doble barrera antes de G5.
-6. **PII en logs #288**: `FakeEmailSender` registra el correo completo.
-7. **Observabilidad**: no hay alertas/dashboard; el warm-up es el único detector del catálogo.
+3. **Observabilidad parcial**: `/metrics` es interno (403 directo), hay alertas por issue y dependencias, pero faltan dashboard, trazas y RUM.
+4. **APIM de G7 (#313)**: el código está mergeado, pero falta la clave `SECURITY_SUBSCRIPTION_KEY` y la configuración en Railway; producción sigue usando G7 directo.
+5. **Demo**: falta una cuenta de prueba verificada y el ensayo/grabación del recorrido completo.
+6. **ZAP/IDOR autenticado**: el ZAP es pasivo y la prueba con dos clientes reales queda declarada como limitación en el informe de seguridad.
+7. **`checkSuites`**: el owner debe decidir si desactiva Wait for CI o mueve el deploy a GitHub Actions; el monitoreo ya no falla sobre el commit.
 8. **Roster**: el repositorio documenta 7 cuentas; el brief habla de 6. Aclarar antes de la presentación.
 
 ## 6. Evidencia
@@ -68,4 +68,4 @@ Canal Chatbot es una aplicación web mobile-first de compra asistida por IA para
 
 ## 7. Mensaje de cierre
 
-“Construimos un canal de compra conversacional completo, con arquitectura modular, integraciones reales G5/G7, CI/CD con seguridad y evidencia de performance. Lo que queda es cierre operativo: G6, observabilidad, SMTP/Storage y los P1 de seguridad. No ocultamos los límites: los declaramos y mostramos el plan.”
+“Construimos un canal de compra conversacional completo, con arquitectura modular, integraciones reales G5/G6/G7, CI/CD con seguridad y evidencia de performance. G6 ya responde; lo que queda es cierre operativo: observabilidad completa, SMTP real, APIM de G7 y el ensayo/grabación de la demo. No ocultamos los límites: los declaramos y mostramos el plan.”

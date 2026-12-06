@@ -3,7 +3,8 @@
 > **Fecha de corte:** 2026-12-05 (UTC).
 > **Commits de referencia:** specs `9d97d2d`, backend `e73ba39`, frontend `d979c6f`.
 > **Regla:** este documento no maquilla el estado. Si un criterio no tiene evidencia verificable, se marca **No verificable** y se enlaza la issue o el documento que debe producirlo.
-> **Actualización 2026-11-30:** la sección 7 (UI/UX) se refrescó con el frontend desplegado en `d979c6f` (fixes AA del PR #223) y la evidencia de #214. axe queda en 0 critical / 0 serious.
+> **Actualización 2026-11-30:** la sección 7 (UI/UX) se refrescó con el frontend desplegado en `d979c6f` (fixes AA del PR #223) y la evidencia de #214. axe quedó en 0 critical / 0 serious con G6 caído.
+> **Actualización 2026-12-06:** UI/UX se re-capturó con G6 operativo y volvió a **Parcial**: aparecen 3 `serious` de `target-size` y 2 defectos funcionales (carrito y búsqueda). Ver sección 7.
 > **Actualización 2026-12-05:** G6 volvió a responder (catálogo y promociones 200 por el gateway; `/health/dependencies` con G6 `up`) y la alerta #306 se cerró. La demo sigue sin ensayo/grabación y el APIM de G7 espera la clave de suscripción (#313).
 
 ## 1. Resumen
@@ -15,7 +16,7 @@
 | OWASP / seguridad (≥2) | 15 % | Parcial | [`seguridad/informe-pruebas-seguridad.md`](seguridad/informe-pruebas-seguridad.md): P1 #283/#284/#288 cerrados; ZAP pasivo e IDOR autenticado declarados como limitación |
 | Demo funcional final | 25 % | No cumple | [`demo/guion-demo-final.md`](demo/guion-demo-final.md); G6 ya responde, pero falta ensayo/grabación y una cuenta de prueba verificada |
 | Funcionalidades integradas | 15 % | Parcial | G5 certificado; G7 real; G6 operativo (catálogo 200); SMTP `fake`; adjuntos `supabase` |
-| UI/UX mejorada | 10 % | Cumple | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas antes/después (`d979c6f`), 18 corridas axe con **0 critical / 0 serious** y checklist WCAG 2.2 AA. Límites: capturas tomadas con G6 caído, pantallas con sesión, carrito con ítems, lector real y 1.4.11/2.4.11 sin medir |
+| UI/UX mejorada | 10 % | Parcial | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas con G6 operativo (`d979c6f`, 2026-12-06), 18 corridas axe con **3 serious de `target-size`** (2.5.8) y 2 defectos funcionales: `/carrito` no renderiza el ítem y `/buscar` se queda cargando |
 | Observabilidad y alertas | 10 % | Parcial | [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md); `/metrics` interno, `/health/dependencies`, `verify-production` e issue `monitoreo-produccion` (abierta y cerrada con G6) |
 | GitHub / integrantes | — | Cumple con reserva | [`evidencia-github-miembros.md`](evidencia-github-miembros.md) |
 
@@ -82,15 +83,17 @@ El guion está en [`demo/guion-demo-final.md`](demo/guion-demo-final.md). Estado
 
 ## 7. UI/UX
 
-Evidencia al 2026-11-30 sobre el frontend desplegado en `d979c6f` ([`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md)):
+Evidencia al 2026-12-06 sobre el frontend desplegado en `d979c6f` **con G6 operativo** ([`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md)):
 
-- **Capturas:** 18 PNG (Home, Chat, Chat con error, Buscar, Carrito, Login, Registro, Checkout y Pedidos sin sesión) en 390×844 y 1440×900, más 1 captura de foco por teclado; comparadas con las 5 `docs/visual-*.png` del frontend.
-- **axe (18 corridas):** **0 critical, 0 serious**; quedan 10 moderate de `page-has-heading-one` (best-practice preexistente: la app usa `h2` y no tiene `h1`).
-- **Defectos AA corregidos y desplegados** (PR #223, `d979c6f`): título del error del chat 4,21:1 → **5,10:1**; placeholder del login 3,4:1 → **5,39:1**; `div[aria-label]` del feedback → `role="group"`; `.tdot` deja de animarse con `prefers-reduced-motion`.
-- **WCAG 2.2 AA verificado en navegador:** teclado (12 paradas interactivas con foco visible de 3 px), trampa de foco del modal con Escape, `role="log"` + `aria-live="polite"` + `role="status"` “Escribiendo.”, reflow a 320 px y targets AA (con excepción *inline*/espaciado en 3 objetivos de texto). Sin medir: 1.4.11 y 2.4.11.
-- **Issues:** #209, #210 y #211 cerradas; PRs #212, #213, #216 y #223 mergeados entre el 2026-11-29 y el 2026-11-30.
-- **Límites:** G6 caído (catálogo 503) → Home en estado de error, carrito vacío y chat degradado; Checkout/Pedidos exigen sesión y solo se captura el login; carrito con ítems sin auditar; sin lector de pantalla real.
-- **Performance (corte previo):** LCP de carrito 4206 → 1758 ms; JS home 400,2 → 295,1 KB; TBT 783 → 109 ms.
+- **Capturas:** 18 PNG (Home con productos y 3 promociones, Chat con búsqueda real `adidas` y 10 tarjetas, Chat con error, Buscar, Carrito, Login, Registro, Checkout y Pedidos sin sesión) en 390×844 y 1440×900, más 1 de foco por teclado. Las capturas del 2026-11-30 con G6 caído se retiraron de esas pantallas.
+- **axe (18 corridas):** 0 critical, **3 serious de `target-size`** (WCAG 2.5.8) y 8 moderate de `page-has-heading-one` (best-practice preexistente).
+  - Home: los 3 indicadores del carrusel de banners miden 24×8 y 8×8 px.
+  - Chat a 1440: el botón “+” del carrusel queda parcialmente tapado por el compositor fijo.
+- **Defectos funcionales observados:** `/carrito` muestra “vacío” aunque el carrito anónimo tiene 1 ítem (API 200 con `lineas: 1`); `/buscar?q=` responde 200 `[]` y la UI se queda en “Buscando conversaciones…”.
+- **Fixes AA de #223 siguen correctos:** error del chat 5,10:1, placeholder 5,39:1, `role="group"` en el feedback y `.tdot` sin animación con `prefers-reduced-motion`.
+- **WCAG 2.2 AA verificado:** teclado, trampa de foco, `role="log"`/`role="status"`, reflow 320 px, 1.4.3 y 4.1.2. Falla **2.5.8**; sin medir 1.4.11 y 2.4.11.
+- **Límites:** Checkout/Pedidos requieren sesión; el carrito con ítems no se pudo revisar visualmente por el defecto anterior; sin lector de pantalla real; la búsqueda del bot devuelve tarjetas para `adidas` pero no para “zapatillas”.
+- **Rendimiento (corte previo):** LCP de carrito 4206 → 1758 ms; JS home 400,2 → 295,1 KB; TBT 783 → 109 ms.
 
 ## 8. Observabilidad y alertas
 
@@ -109,7 +112,7 @@ Ver [`evidencia-github-miembros.md`](evidencia-github-miembros.md).
 ## 10. Issues abiertas y dependencias
 
 - **P0 demo:** catálogo/G6; #283 gateway; #284 devoluciones; #288 PII en logs.
-- **P1 cierre:** #285 readiness; #286 idempotencia; #287 cookies; #289 uploads. (#209, #210 y #211 cerradas; #214 se cierra al mergear el PR de specs #149, con la evidencia de la sección 7.)
+- **P1 cierre:** #285 readiness; #286 idempotencia; #287 cookies; #289 uploads. (#209, #210 y #211 cerradas; #214 cerrada con el PR de specs #149 y su evidencia se refrescó con G6 operativo en el PR `Refs #214` de 2026-12-06.)
 - **Documentación:** plan Hito 6, evidencia H1–H6, OWASP, observabilidad, guion, resumen final.
 - **Dependencias:** #285 depende de #283; #286 depende de #284; la demo depende de G6 y #283/#284.
 

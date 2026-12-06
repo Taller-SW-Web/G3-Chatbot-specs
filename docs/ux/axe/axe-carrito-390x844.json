@@ -2,9 +2,20 @@
   "pantalla": "carrito",
   "viewport": "390x844",
   "url": "https://g3-chatbot-frontend.vercel.app/carrito",
-  "fecha": "2026-11-30T03:10:00.191Z",
+  "fecha": "2026-12-06T06:15:40.378Z",
   "commit": "d979c6f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "contexto": {
+    "g6": "operativo",
+    "itemEnStore": 1,
+    "apiCarrito": {
+      "status": 200,
+      "lineas": 1,
+      "subtotal": 229
+    },
+    "textoUI": "CARRITO |  | INICIAR SESIÓN |  | Tu carrito está vacío. Prueba con Ver ofertas o Buscar productos.",
+    "nota": "El ítem existe en el carrito anónimo (store y API), pero /carrito renderiza el estado vacío."
+  },
   "herramientas": {
     "axeCore": "4.11.4",
     "atAxeCorePlaywright": "4.11.0",

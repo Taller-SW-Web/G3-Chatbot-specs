@@ -2,9 +2,12 @@
   "pantalla": "login",
   "viewport": "390x844",
   "url": "https://g3-chatbot-frontend.vercel.app/",
-  "fecha": "2026-11-30T03:10:02.465Z",
+  "fecha": "2026-12-06T06:05:48.551Z",
   "commit": "d979c6f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "contexto": {
+    "g6": "operativo"
+  },
   "herramientas": {
     "axeCore": "4.11.4",
     "atAxeCorePlaywright": "4.11.0",

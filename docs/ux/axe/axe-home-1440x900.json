@@ -2,9 +2,14 @@
   "pantalla": "home",
   "viewport": "1440x900",
   "url": "https://g3-chatbot-frontend.vercel.app/",
-  "fecha": "2026-11-30T03:10:20.997Z",
+  "fecha": "2026-12-06T06:06:08.148Z",
   "commit": "d979c6f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "contexto": {
+    "g6": "operativo",
+    "productosEnPantalla": 1,
+    "banners": 3
+  },
   "herramientas": {
     "axeCore": "4.11.4",
     "atAxeCorePlaywright": "4.11.0",
@@ -20,11 +25,11 @@
   ],
   "totals": {
     "critical": 0,
-    "serious": 0,
+    "serious": 1,
     "moderate": 1,
     "minor": 0,
-    "passes": 41,
-    "incomplete": 0
+    "passes": 40,
+    "incomplete": 1
   },
   "violations": [
     {
@@ -45,7 +50,91 @@
           "failureSummary": "Fix all of the following:\n  Page must have a level-one heading"
         }
       ]
+    },
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/target-size?application=playwright",
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".w-6"
+          ],
+          "html": "<button aria-label=\"Banner 1: CHATBOT · Equípate para jugar\" aria-pressed=\"true\" class=\"h-2 rounded-full transition-all w-6 bg-surface-ink\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (24px by 8px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".w-2.bg-border-default.h-2:nth-child(2)"
+          ],
+          "html": "<button aria-label=\"Banner 2: CHATBOT · Corre por más\" aria-pressed=\"false\" class=\"h-2 rounded-full transition-all w-2 bg-border-default\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (8px by 8px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+        },
+        {
+          "target": [
+            ".w-2.bg-border-default.h-2:nth-child(3)"
+          ],
+          "html": "<button aria-label=\"Banner 3: CHATBOT · Completa tu entrenamiento\" aria-pressed=\"false\" class=\"h-2 rounded-full transition-all w-2 bg-border-default\"></button>",
+          "failureSummary": "Fix any of the following:\n  Target has insufficient size (8px by 8px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+        }
+      ]
     }
   ],
-  "incomplete": []
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            ".px-2\\.5"
+          ],
+          "html": "<span class=\"inline-flex w-fit items-center gap-2 rounded-full bg-accent-volt-soft px-2.5 py-1 text-[11px] font-bold text-accent-volt-ink\"><span aria-hidden=\"true\" class=\"w-1.5 h-1.5 rounded-full bg-current\"></span>OFERTAS DE LA SEMANA</span>"
+        },
+        {
+          "target": [
+            ".text-\\[28px\\]"
+          ],
+          "html": "<span class=\"font-heading text-[28px] leading-[32px]\">ENCUENTRA TU<br><span class=\"text-action-primary\">PRÓXIMA META</span></span>"
+        },
+        {
+          "target": [
+            ".text-action-primary"
+          ],
+          "html": "<span class=\"text-action-primary\">PRÓXIMA META</span>"
+        },
+        {
+          "target": [
+            "span[data-testid=\"banner-promocion\"]"
+          ],
+          "html": "<span class=\"text-[14px] font-bold text-text-inverse\" data-testid=\"banner-promocion\">CHATBOT · Equípate para jugar</span>"
+        },
+        {
+          "target": [
+            ".text-text-inverse-soft"
+          ],
+          "html": "<span class=\"text-[13px] text-text-inverse-soft\">Vigente hasta el 10/12/2026.</span>"
+        },
+        {
+          "target": [
+            ".mt-1"
+          ],
+          "html": "<span class=\"mt-1 inline-flex w-fit items-center gap-2 rounded-sm bg-action-primary px-4 py-2.5 text-[13px] font-bold tracking-wide text-surface-ink\">VER OFERTAS →</span>"
+        },
+        {
+          "target": [
+            ".bottom-2"
+          ],
+          "html": "<span class=\"absolute bottom-2 right-2 rounded-full bg-surface-ink-soft border border-border-inverse px-2 py-0.5 text-[11px] font-bold text-text-inverse\">1 / 3</span>"
+        }
+      ]
+    }
+  ]
 }

@@ -1,10 +1,17 @@
 {
   "pantalla": "chat",
   "viewport": "390x844",
-  "url": "https://g3-chatbot-frontend.vercel.app/chat/8c2eb222-6a93-7c3b-b48a-4b55acbe069d",
-  "fecha": "2026-11-30T03:08:52.001Z",
+  "url": "https://g3-chatbot-frontend.vercel.app/chat/a66b6141-ce39-7c4d-b093-698c91c45634",
+  "fecha": "2026-12-06T06:16:18.692Z",
   "commit": "d979c6f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
+  "contexto": {
+    "g6": "operativo",
+    "conversacionId": "a66b6141-ce39-7c4d-b093-698c91c45634",
+    "consulta": "adidas",
+    "carruseles": 1,
+    "productosEnCarrusel": 10
+  },
   "herramientas": {
     "axeCore": "4.11.4",
     "atAxeCorePlaywright": "4.11.0",
@@ -23,7 +30,7 @@
     "serious": 0,
     "moderate": 1,
     "minor": 0,
-    "passes": 33,
+    "passes": 34,
     "incomplete": 0
   },
   "violations": [

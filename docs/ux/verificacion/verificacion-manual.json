@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-30T03:12:38.092Z",
+  "fecha": "2026-12-06T06:19:38.491Z",
   "commit": "d979c6f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
   "checks": {
@@ -30,19 +30,31 @@
       },
       {
         "tag": "button",
-        "label": "Ver todo",
-        "outline": "solid 3px rgb(67, 97, 238)",
-        "visibleFocus": true
-      },
-      {
-        "tag": "select",
-        "label": "RelevanciaMenor precioMayor precioNombre",
+        "label": "Ver ofertas Inka Athletics",
         "outline": "solid 3px rgb(67, 97, 238)",
         "visibleFocus": true
       },
       {
         "tag": "button",
-        "label": "Reintentar",
+        "label": "Banner 1: CHATBOT · Equípate para jugar",
+        "outline": "solid 3px rgb(27, 24, 18)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Banner 2: CHATBOT · Corre por más",
+        "outline": "solid 3px rgb(27, 24, 18)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Banner 3: CHATBOT · Completa tu entrenamiento",
+        "outline": "solid 3px rgb(27, 24, 18)",
+        "visibleFocus": true
+      },
+      {
+        "tag": "button",
+        "label": "Ver todo",
         "outline": "solid 3px rgb(67, 97, 238)",
         "visibleFocus": true
       },
@@ -73,15 +85,6 @@
       {
         "tag": "input",
         "label": "Mensaje",
-        "outline": "solid 3px rgb(67, 97, 238)",
-        "visibleFocus": true
-      },
-      {
-        "tag": "BODY"
-      },
-      {
-        "tag": "button",
-        "label": "Abrir menú",
         "outline": "solid 3px rgb(67, 97, 238)",
         "visibleFocus": true
       }
@@ -164,6 +167,24 @@
           "bajoAA": false
         },
         {
+          "label": "Banner 1: CHATBOT · Equípate para jugar",
+          "w": 24,
+          "h": 8,
+          "bajoAA": true
+        },
+        {
+          "label": "Banner 2: CHATBOT · Corre por más",
+          "w": 8,
+          "h": 8,
+          "bajoAA": true
+        },
+        {
+          "label": "Banner 3: CHATBOT · Completa tu entrenamiento",
+          "w": 8,
+          "h": 8,
+          "bajoAA": true
+        },
+        {
           "label": "Ver todo",
           "w": 49,
           "h": 18,
@@ -173,12 +194,6 @@
           "label": "RelevanciaMenor precioMayor pr",
           "w": 114,
           "h": 31,
-          "bajoAA": false
-        },
-        {
-          "label": "Reintentar",
-          "w": 86,
-          "h": 32,
           "bajoAA": false
         },
         {
@@ -258,6 +273,24 @@
           "bajoAA": false
         },
         {
+          "label": "Banner 1: CHATBOT · Equípate para jugar",
+          "w": 24,
+          "h": 8,
+          "bajoAA": true
+        },
+        {
+          "label": "Banner 2: CHATBOT · Corre por más",
+          "w": 8,
+          "h": 8,
+          "bajoAA": true
+        },
+        {
+          "label": "Banner 3: CHATBOT · Completa tu entrenamiento",
+          "w": 8,
+          "h": 8,
+          "bajoAA": true
+        },
+        {
           "label": "Ver todo",
           "w": 49,
           "h": 18,
@@ -267,12 +300,6 @@
           "label": "RelevanciaMenor precioMayor pr",
           "w": 114,
           "h": 31,
-          "bajoAA": false
-        },
-        {
-          "label": "Reintentar",
-          "w": 86,
-          "h": 32,
           "bajoAA": false
         },
         {

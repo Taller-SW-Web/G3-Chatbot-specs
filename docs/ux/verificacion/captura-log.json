@@ -3,75 +3,20 @@
     "archivo": "home-390x844",
     "totals": {
       "critical": 0,
-      "serious": 0,
+      "serious": 1,
       "moderate": 1,
       "minor": 0,
-      "passes": 41,
-      "incomplete": 0
+      "passes": 40,
+      "incomplete": 1
     },
     "ids": [
-      "moderate:page-has-heading-one"
+      "moderate:page-has-heading-one",
+      "serious:target-size"
     ],
     "red": [
-      "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh",
-      "503 /api/v1/catalogo/promociones",
-      "503 /api/v1/catalogo/productos"
-    ]
-  },
-  {
-    "archivo": "chat-390x844",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 1,
-      "minor": 0,
-      "passes": 33,
-      "incomplete": 0
-    },
-    "ids": [
-      "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh"
-    ]
-  },
-  {
-    "archivo": "chat-error-390x844",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 1,
-      "minor": 0,
-      "passes": 30,
-      "incomplete": 0
-    },
-    "ids": [
-      "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito",
-      "404 /api/v1/chat/conversaciones/00000000-0000-7000-8000-000000000000/mensajes"
-    ]
-  },
-  {
-    "archivo": "buscar-390x844",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 1,
-      "minor": 0,
-      "passes": 32,
-      "incomplete": 0
-    },
-    "ids": [
-      "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh"
+      "401 POST /api/v1/sesion/refresh",
+      "401 GET /api/v1/carrito",
+      "503 GET /api/v1/catalogo/productos"
     ]
   },
   {
@@ -88,8 +33,44 @@
       "moderate:page-has-heading-one"
     ],
     "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito"
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito"
+    ]
+  },
+  {
+    "archivo": "chat-390x844",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 1,
+      "minor": 0,
+      "passes": 34,
+      "incomplete": 0
+    },
+    "ids": [
+      "moderate:page-has-heading-one"
+    ],
+    "red": [
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito"
+    ]
+  },
+  {
+    "archivo": "buscar-390x844",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 1,
+      "minor": 0,
+      "passes": 32,
+      "incomplete": 0
+    },
+    "ids": [
+      "moderate:page-has-heading-one"
+    ],
+    "red": [
+      "404 GET /api/v1/carrito",
+      "401 POST /api/v1/sesion/refresh"
     ]
   },
   {
@@ -104,10 +85,8 @@
     },
     "ids": [],
     "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito",
-      "503 /api/v1/catalogo/productos",
-      "503 /api/v1/catalogo/promociones"
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito"
     ]
   },
   {
@@ -117,15 +96,13 @@
       "serious": 0,
       "moderate": 0,
       "minor": 0,
-      "passes": 41,
+      "passes": 40,
       "incomplete": 1
     },
     "ids": [],
     "red": [
-      "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh",
-      "503 /api/v1/catalogo/productos",
-      "503 /api/v1/catalogo/promociones"
+      "404 GET /api/v1/carrito",
+      "404 GET /api/v1/sesion/politica-contrasena"
     ]
   },
   {
@@ -135,15 +112,13 @@
       "serious": 0,
       "moderate": 0,
       "minor": 0,
-      "passes": 37,
+      "passes": 36,
       "incomplete": 1
     },
     "ids": [],
     "red": [
-      "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh",
-      "503 /api/v1/catalogo/productos",
-      "503 /api/v1/catalogo/promociones"
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito"
     ]
   },
   {
@@ -153,90 +128,49 @@
       "serious": 0,
       "moderate": 0,
       "minor": 0,
-      "passes": 37,
+      "passes": 36,
       "incomplete": 1
     },
     "ids": [],
     "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito",
-      "503 /api/v1/catalogo/productos",
-      "503 /api/v1/catalogo/promociones"
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito"
+    ]
+  },
+  {
+    "archivo": "chat-error-390x844",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 35,
+      "incomplete": 1
+    },
+    "ids": [],
+    "red": [
+      "404 GET /api/v1/carrito",
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/chat/conversaciones/00000000-0000-7000-8000-000000000000/mensajes"
     ]
   },
   {
     "archivo": "home-1440x900",
     "totals": {
       "critical": 0,
-      "serious": 0,
+      "serious": 1,
       "moderate": 1,
       "minor": 0,
-      "passes": 41,
-      "incomplete": 0
+      "passes": 40,
+      "incomplete": 1
     },
     "ids": [
-      "moderate:page-has-heading-one"
+      "moderate:page-has-heading-one",
+      "serious:target-size"
     ],
     "red": [
-      "401 /api/v1/sesion/refresh",
-      "503 /api/v1/catalogo/promociones",
-      "503 /api/v1/catalogo/productos",
-      "404 /api/v1/carrito"
-    ]
-  },
-  {
-    "archivo": "chat-1440x900",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 1,
-      "minor": 0,
-      "passes": 33,
-      "incomplete": 0
-    },
-    "ids": [
-      "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito"
-    ]
-  },
-  {
-    "archivo": "chat-error-1440x900",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 1,
-      "minor": 0,
-      "passes": 30,
-      "incomplete": 0
-    },
-    "ids": [
-      "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito",
-      "404 /api/v1/chat/conversaciones/00000000-0000-7000-8000-000000000000/mensajes"
-    ]
-  },
-  {
-    "archivo": "buscar-1440x900",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 1,
-      "minor": 0,
-      "passes": 32,
-      "incomplete": 0
-    },
-    "ids": [
-      "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito"
+      "401 POST /api/v1/sesion/refresh",
+      "401 GET /api/v1/carrito"
     ]
   },
   {
@@ -253,8 +187,44 @@
       "moderate:page-has-heading-one"
     ],
     "red": [
-      "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh"
+      "404 GET /api/v1/carrito",
+      "401 POST /api/v1/sesion/refresh"
+    ]
+  },
+  {
+    "archivo": "chat-1440x900",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 1,
+      "minor": 0,
+      "passes": 34,
+      "incomplete": 0
+    },
+    "ids": [
+      "moderate:page-has-heading-one"
+    ],
+    "red": [
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito"
+    ]
+  },
+  {
+    "archivo": "buscar-1440x900",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 1,
+      "minor": 0,
+      "passes": 32,
+      "incomplete": 0
+    },
+    "ids": [
+      "moderate:page-has-heading-one"
+    ],
+    "red": [
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito"
     ]
   },
   {
@@ -269,10 +239,8 @@
     },
     "ids": [],
     "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito",
-      "503 /api/v1/catalogo/productos",
-      "503 /api/v1/catalogo/promociones"
+      "404 GET /api/v1/carrito",
+      "401 POST /api/v1/sesion/refresh"
     ]
   },
   {
@@ -282,15 +250,13 @@
       "serious": 0,
       "moderate": 0,
       "minor": 0,
-      "passes": 41,
+      "passes": 40,
       "incomplete": 1
     },
     "ids": [],
     "red": [
-      "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh",
-      "503 /api/v1/catalogo/promociones",
-      "503 /api/v1/catalogo/productos"
+      "404 GET /api/v1/carrito",
+      "404 GET /api/v1/sesion/politica-contrasena"
     ]
   },
   {
@@ -300,15 +266,13 @@
       "serious": 0,
       "moderate": 0,
       "minor": 0,
-      "passes": 37,
+      "passes": 36,
       "incomplete": 1
     },
     "ids": [],
     "red": [
-      "404 /api/v1/carrito",
-      "401 /api/v1/sesion/refresh",
-      "503 /api/v1/catalogo/productos",
-      "503 /api/v1/catalogo/promociones"
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito"
     ]
   },
   {
@@ -318,15 +282,30 @@
       "serious": 0,
       "moderate": 0,
       "minor": 0,
-      "passes": 37,
+      "passes": 36,
       "incomplete": 1
     },
     "ids": [],
     "red": [
-      "401 /api/v1/sesion/refresh",
-      "404 /api/v1/carrito",
-      "503 /api/v1/catalogo/productos",
-      "503 /api/v1/catalogo/promociones"
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito"
+    ]
+  },
+  {
+    "archivo": "chat-error-1440x900",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0,
+      "passes": 35,
+      "incomplete": 1
+    },
+    "ids": [],
+    "red": [
+      "401 POST /api/v1/sesion/refresh",
+      "404 GET /api/v1/carrito",
+      "404 GET /api/v1/chat/conversaciones/00000000-0000-7000-8000-000000000000/mensajes"
     ]
   }
 ]

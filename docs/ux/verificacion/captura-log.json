@@ -3,38 +3,29 @@
     "archivo": "home-390x844",
     "totals": {
       "critical": 0,
-      "serious": 1,
+      "serious": 0,
       "moderate": 1,
       "minor": 0,
       "passes": 40,
       "incomplete": 1
     },
     "ids": [
-      "moderate:page-has-heading-one",
-      "serious:target-size"
-    ],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "401 GET /api/v1/carrito",
-      "503 GET /api/v1/catalogo/productos"
+      "moderate:page-has-heading-one"
     ]
   },
   {
     "archivo": "carrito-390x844",
     "totals": {
       "critical": 0,
-      "serious": 0,
+      "serious": 1,
       "moderate": 1,
       "minor": 0,
-      "passes": 28,
+      "passes": 30,
       "incomplete": 0
     },
     "ids": [
+      "serious:color-contrast",
       "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito"
     ]
   },
   {
@@ -49,10 +40,6 @@
     },
     "ids": [
       "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito"
     ]
   },
   {
@@ -67,10 +54,20 @@
     },
     "ids": [
       "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "404 GET /api/v1/carrito",
-      "401 POST /api/v1/sesion/refresh"
+    ]
+  },
+  {
+    "archivo": "chat-error-390x844",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 1,
+      "minor": 0,
+      "passes": 30,
+      "incomplete": 0
+    },
+    "ids": [
+      "moderate:page-has-heading-one"
     ]
   },
   {
@@ -83,11 +80,7 @@
       "passes": 37,
       "incomplete": 1
     },
-    "ids": [],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito"
-    ]
+    "ids": []
   },
   {
     "archivo": "registro-390x844",
@@ -99,11 +92,7 @@
       "passes": 40,
       "incomplete": 1
     },
-    "ids": [],
-    "red": [
-      "404 GET /api/v1/carrito",
-      "404 GET /api/v1/sesion/politica-contrasena"
-    ]
+    "ids": []
   },
   {
     "archivo": "checkout-sin-sesion-390x844",
@@ -115,11 +104,7 @@
       "passes": 36,
       "incomplete": 1
     },
-    "ids": [],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito"
-    ]
+    "ids": []
   },
   {
     "archivo": "pedidos-sin-sesion-390x844",
@@ -131,64 +116,35 @@
       "passes": 36,
       "incomplete": 1
     },
-    "ids": [],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito"
-    ]
-  },
-  {
-    "archivo": "chat-error-390x844",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 0,
-      "minor": 0,
-      "passes": 35,
-      "incomplete": 1
-    },
-    "ids": [],
-    "red": [
-      "404 GET /api/v1/carrito",
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/chat/conversaciones/00000000-0000-7000-8000-000000000000/mensajes"
-    ]
+    "ids": []
   },
   {
     "archivo": "home-1440x900",
     "totals": {
       "critical": 0,
-      "serious": 1,
+      "serious": 0,
       "moderate": 1,
       "minor": 0,
       "passes": 40,
       "incomplete": 1
     },
     "ids": [
-      "moderate:page-has-heading-one",
-      "serious:target-size"
-    ],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "401 GET /api/v1/carrito"
+      "moderate:page-has-heading-one"
     ]
   },
   {
     "archivo": "carrito-1440x900",
     "totals": {
       "critical": 0,
-      "serious": 0,
+      "serious": 1,
       "moderate": 1,
       "minor": 0,
-      "passes": 28,
+      "passes": 30,
       "incomplete": 0
     },
     "ids": [
+      "serious:color-contrast",
       "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "404 GET /api/v1/carrito",
-      "401 POST /api/v1/sesion/refresh"
     ]
   },
   {
@@ -203,10 +159,6 @@
     },
     "ids": [
       "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito"
     ]
   },
   {
@@ -221,10 +173,20 @@
     },
     "ids": [
       "moderate:page-has-heading-one"
-    ],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito"
+    ]
+  },
+  {
+    "archivo": "chat-error-1440x900",
+    "totals": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 1,
+      "minor": 0,
+      "passes": 30,
+      "incomplete": 0
+    },
+    "ids": [
+      "moderate:page-has-heading-one"
     ]
   },
   {
@@ -237,11 +199,7 @@
       "passes": 37,
       "incomplete": 1
     },
-    "ids": [],
-    "red": [
-      "404 GET /api/v1/carrito",
-      "401 POST /api/v1/sesion/refresh"
-    ]
+    "ids": []
   },
   {
     "archivo": "registro-1440x900",
@@ -253,11 +211,7 @@
       "passes": 40,
       "incomplete": 1
     },
-    "ids": [],
-    "red": [
-      "404 GET /api/v1/carrito",
-      "404 GET /api/v1/sesion/politica-contrasena"
-    ]
+    "ids": []
   },
   {
     "archivo": "checkout-sin-sesion-1440x900",
@@ -269,11 +223,7 @@
       "passes": 36,
       "incomplete": 1
     },
-    "ids": [],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito"
-    ]
+    "ids": []
   },
   {
     "archivo": "pedidos-sin-sesion-1440x900",
@@ -285,27 +235,6 @@
       "passes": 36,
       "incomplete": 1
     },
-    "ids": [],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito"
-    ]
-  },
-  {
-    "archivo": "chat-error-1440x900",
-    "totals": {
-      "critical": 0,
-      "serious": 0,
-      "moderate": 0,
-      "minor": 0,
-      "passes": 35,
-      "incomplete": 1
-    },
-    "ids": [],
-    "red": [
-      "401 POST /api/v1/sesion/refresh",
-      "404 GET /api/v1/carrito",
-      "404 GET /api/v1/chat/conversaciones/00000000-0000-7000-8000-000000000000/mensajes"
-    ]
+    "ids": []
   }
 ]

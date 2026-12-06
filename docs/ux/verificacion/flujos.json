@@ -1,0 +1,103 @@
+{
+  "fecha": "2026-12-06T07:50:52.870Z",
+  "commit": "c1e241f",
+  "deploy": "https://g3-chatbot-frontend.vercel.app/",
+  "banner": {
+    "indicadores": [
+      {
+        "label": "Banner 1: CHATBOT · Equípate para jugar",
+        "w": 40,
+        "h": 24,
+        "dotW": 24,
+        "dotH": 8
+      },
+      {
+        "label": "Banner 2: CHATBOT · Corre por más",
+        "w": 24,
+        "h": 24,
+        "dotW": 8,
+        "dotH": 8
+      },
+      {
+        "label": "Banner 3: CHATBOT · Completa tu entrenamiento",
+        "w": 24,
+        "h": 24,
+        "dotW": 8,
+        "dotH": 8
+      }
+    ],
+    "cumple": true
+  },
+  "chat": {
+    "carrusel": 1,
+    "composerTop": 810,
+    "botonesVisibles": [
+      {
+        "label": "Agregar adidas Entrada 22 Shorts",
+        "top": 176,
+        "bottom": 208,
+        "left": 621,
+        "right": 653,
+        "clicable": true
+      },
+      {
+        "label": "Agregar adidas Entrada 26 Jersey",
+        "top": 176,
+        "bottom": 208,
+        "left": 748,
+        "right": 780,
+        "clicable": true
+      },
+      {
+        "label": "Agregar adidas F50 Messi League",
+        "top": 415,
+        "bottom": 447,
+        "left": 621,
+        "right": 653,
+        "clicable": true
+      },
+      {
+        "label": "Agregar adidas Messi Club",
+        "top": 415,
+        "bottom": 447,
+        "left": 748,
+        "right": 780,
+        "clicable": true
+      },
+      {
+        "label": "Agregar adidas Predator Flexible Ground",
+        "top": 687,
+        "bottom": 719,
+        "left": 621,
+        "right": 653,
+        "clicable": true
+      },
+      {
+        "label": "Agregar adidas Runfalcon 3.0",
+        "top": 654,
+        "bottom": 686,
+        "left": 748,
+        "right": 780,
+        "clicable": true
+      }
+    ],
+    "solapan": 0,
+    "cumple": true
+  },
+  "carrito": {
+    "convAntes": "a98288ef-a42b-70f9-83b0-00ef84568027",
+    "trasIr": "CARRITO |  | INICIAR SESIÓN |  | Cargando carrito… |  | PREPARANDO TU CARRITO |  | Estamos consultando tus productos, precios y stock. En un momento verás el detalle y podrás continuar con el pago. |  | Subtotal | Total | IR A PAGAR |  | Cargando totales…",
+    "trasRecarga": "CARRITO |  | INICIAR SESIÓN | 1 |  | ADIDAS DURAMO SL |  | 42 / Negro |  | S/ 229.00 | 1 | Vaciar carrito |  | El máximo por producto es 10 unidades. |  | Subtotal | S/ 229.00 | Descuento | - | S/ 49.10 | Total | S/ 179.90 | IR A PAGAR",
+    "tieneLinea": true,
+    "tieneSubtotal": true,
+    "convTrasRecarga": "a98288ef-a42b-70f9-83b0-00ef84568027",
+    "countTrasRecarga": 1
+  },
+  "buscar": {
+    "texto": "BUSCAR CHATS |  | INICIAR SESIÓN | Buscar conversaciones | BUSCAR |  | No encontramos conversaciones con “adidas”.",
+    "red": [
+      "200 /buscar?q=adidas",
+      "200 /api/v1/chat/conversaciones/buscar?q=adidas&pagina=1"
+    ]
+  }
+}

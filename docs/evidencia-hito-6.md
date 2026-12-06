@@ -4,7 +4,7 @@
 > **Commits de referencia:** specs `9d97d2d`, backend `e73ba39`, frontend `d979c6f`.
 > **Regla:** este documento no maquilla el estado. Si un criterio no tiene evidencia verificable, se marca **No verificable** y se enlaza la issue o el documento que debe producirlo.
 > **Actualización 2026-11-30:** la sección 7 (UI/UX) se refrescó con el frontend desplegado en `d979c6f` (fixes AA del PR #223) y la evidencia de #214. axe quedó en 0 critical / 0 serious con G6 caído.
-> **Actualización 2026-12-06:** UI/UX se re-capturó con G6 operativo y volvió a **Parcial**: aparecen 3 `serious` de `target-size` y 2 defectos funcionales (carrito y búsqueda). Ver sección 7.
+> **Actualización 2026-12-06 (final):** UI/UX se re-capturó en producción con `c1e241f` (fixes de #224). Los 4 flujos (banner, chat, carrito y búsqueda) pasan y los hallazgos de target-size/carrito/búsqueda quedaron corregidos; sigue **Parcial** por un único fallo AA de contraste en el descuento del carrito. Ver sección 7.
 > **Actualización 2026-12-05:** G6 volvió a responder (catálogo y promociones 200 por el gateway; `/health/dependencies` con G6 `up`) y la alerta #306 se cerró. La demo sigue sin ensayo/grabación y el APIM de G7 espera la clave de suscripción (#313).
 
 ## 1. Resumen
@@ -16,7 +16,7 @@
 | OWASP / seguridad (≥2) | 15 % | Parcial | [`seguridad/informe-pruebas-seguridad.md`](seguridad/informe-pruebas-seguridad.md): P1 #283/#284/#288 cerrados; ZAP pasivo e IDOR autenticado declarados como limitación |
 | Demo funcional final | 25 % | No cumple | [`demo/guion-demo-final.md`](demo/guion-demo-final.md); G6 ya responde, pero falta ensayo/grabación y una cuenta de prueba verificada |
 | Funcionalidades integradas | 15 % | Parcial | G5 certificado; G7 real; G6 operativo (catálogo 200); SMTP `fake`; adjuntos `supabase` |
-| UI/UX mejorada | 10 % | Parcial | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas con G6 operativo (`d979c6f`, 2026-12-06), 18 corridas axe con **3 serious de `target-size`** (2.5.8) y 2 defectos funcionales: `/carrito` no renderiza el ítem y `/buscar` se queda cargando |
+| UI/UX mejorada | 10 % | Parcial | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas en producción (`c1e241f`, 2026-12-06), 18 corridas axe con **2 serious de `color-contrast`** en el descuento del carrito (3,44:1). Los 4 flujos de #224 pasan y target-size/carrito/búsqueda quedaron corregidos |
 | Observabilidad y alertas | 10 % | Parcial | [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md); `/metrics` interno, `/health/dependencies`, `verify-production` e issue `monitoreo-produccion` (abierta y cerrada con G6) |
 | GitHub / integrantes | — | Cumple con reserva | [`evidencia-github-miembros.md`](evidencia-github-miembros.md) |
 
@@ -83,16 +83,15 @@ El guion está en [`demo/guion-demo-final.md`](demo/guion-demo-final.md). Estado
 
 ## 7. UI/UX
 
-Evidencia al 2026-12-06 sobre el frontend desplegado en `d979c6f` **con G6 operativo** ([`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md)):
+Evidencia al 2026-12-06 sobre el frontend desplegado en `c1e241f` **con G6 operativo** ([`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md)):
 
-- **Capturas:** 18 PNG (Home con productos y 3 promociones, Chat con búsqueda real `adidas` y 10 tarjetas, Chat con error, Buscar, Carrito, Login, Registro, Checkout y Pedidos sin sesión) en 390×844 y 1440×900, más 1 de foco por teclado. Las capturas del 2026-11-30 con G6 caído se retiraron de esas pantallas.
-- **axe (18 corridas):** 0 critical, **3 serious de `target-size`** (WCAG 2.5.8) y 8 moderate de `page-has-heading-one` (best-practice preexistente).
-  - Home: los 3 indicadores del carrusel de banners miden 24×8 y 8×8 px.
-  - Chat a 1440: el botón “+” del carrusel queda parcialmente tapado por el compositor fijo.
-- **Defectos funcionales observados:** `/carrito` muestra “vacío” aunque el carrito anónimo tiene 1 ítem (API 200 con `lineas: 1`); `/buscar?q=` responde 200 `[]` y la UI se queda en “Buscando conversaciones…”.
-- **Fixes AA de #223 siguen correctos:** error del chat 5,10:1, placeholder 5,39:1, `role="group"` en el feedback y `.tdot` sin animación con `prefers-reduced-motion`.
-- **WCAG 2.2 AA verificado:** teclado, trampa de foco, `role="log"`/`role="status"`, reflow 320 px, 1.4.3 y 4.1.2. Falla **2.5.8**; sin medir 1.4.11 y 2.4.11.
-- **Límites:** Checkout/Pedidos requieren sesión; el carrito con ítems no se pudo revisar visualmente por el defecto anterior; sin lector de pantalla real; la búsqueda del bot devuelve tarjetas para `adidas` pero no para “zapatillas”.
+- **Capturas:** 18 PNG en producción (Home con productos y 3 promociones, Chat con búsqueda real `adidas` y 10 tarjetas, Chat con error, Buscar vacío, Carrito con 1 ítem, Login, Registro, Checkout y Pedidos sin sesión) en 390×844 y 1440×900, más 1 de foco por teclado.
+- **Los 4 flujos de #224 pasan:** indicadores del banner 24×24 con punto 8×8; “+” del carrusel visible y clicable a 1440; carrito anónimo con la línea y el subtotal tras recargar `/carrito`; búsqueda `[]` con estado vacío (sin spinner). Evidencia en [`ux/verificacion/flujos.json`](ux/verificacion/flujos.json).
+- **axe (18 corridas):** 0 critical, **2 serious de `color-contrast`** (el mismo nodo en los dos viewports) y 10 moderate de `page-has-heading-one` (best-practice preexistente).
+  - El fallo es el importe del descuento del carrito: `#2f9e44` sobre blanco, 13 px = **3,44:1** (mínimo 4,5:1). Aparece solo ahora que `/carrito` renderiza sus líneas.
+- **Fixes AA previos siguen correctos:** error del chat 5,10:1, placeholder 5,39:1, `role="group"` en el feedback y `.tdot` sin animación con `prefers-reduced-motion`.
+- **WCAG 2.2 AA verificado:** teclado, trampa de foco, `role="log"`/`role="status"`, reflow 320 px, 2.5.8 y 4.1.2. Falla **1.4.3 solo en el descuento del carrito**; sin medir 1.4.11 y 2.4.11.
+- **Límites:** Checkout/Pedidos requieren sesión; sin lector de pantalla real; el carrito tarda ~5–6 s en pintar la línea tras recargar; la búsqueda del bot responde a `adidas` pero no a “zapatillas”.
 - **Rendimiento (corte previo):** LCP de carrito 4206 → 1758 ms; JS home 400,2 → 295,1 KB; TBT 783 → 109 ms.
 
 ## 8. Observabilidad y alertas

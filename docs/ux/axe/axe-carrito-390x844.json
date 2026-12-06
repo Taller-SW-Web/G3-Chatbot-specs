@@ -2,19 +2,13 @@
   "pantalla": "carrito",
   "viewport": "390x844",
   "url": "https://g3-chatbot-frontend.vercel.app/carrito",
-  "fecha": "2026-12-06T06:15:40.378Z",
-  "commit": "d979c6f",
+  "fecha": "2026-12-06T07:45:43.667Z",
+  "commit": "c1e241f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
   "contexto": {
     "g6": "operativo",
     "itemEnStore": 1,
-    "apiCarrito": {
-      "status": 200,
-      "lineas": 1,
-      "subtotal": 229
-    },
-    "textoUI": "CARRITO |  | INICIAR SESIÓN |  | Tu carrito está vacío. Prueba con Ver ofertas o Buscar productos.",
-    "nota": "El ítem existe en el carrito anónimo (store y API), pero /carrito renderiza el estado vacío."
+    "textoUI": "CARRITO |  | INICIAR SESIÓN | 1 |  | ADIDAS DURAMO SL |  | 42 / Negro |  | S/ 229.00 | 1 | Vaciar carrito |  | El máximo por producto es 10 unidades. |  | Subtotal | S/ 229.00 | Descuento | - | S/ 49."
   },
   "herramientas": {
     "axeCore": "4.11.4",
@@ -31,13 +25,40 @@
   ],
   "totals": {
     "critical": 0,
-    "serious": 0,
+    "serious": 1,
     "moderate": 1,
     "minor": 0,
-    "passes": 28,
+    "passes": 30,
     "incomplete": 0
   },
   "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "nodes": [
+        {
+          "target": [
+            ".inline-flex > .flex-wrap.gap-x-2.gap-y-1 > .font-semibold"
+          ],
+          "html": "<span class=\"font-semibold\">S/ 49.10</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.44 (foreground color: #2f9e44, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
     {
       "id": "page-has-heading-one",
       "impact": "moderate",

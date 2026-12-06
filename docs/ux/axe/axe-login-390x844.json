@@ -2,8 +2,8 @@
   "pantalla": "login",
   "viewport": "390x844",
   "url": "https://g3-chatbot-frontend.vercel.app/",
-  "fecha": "2026-12-06T06:05:48.551Z",
-  "commit": "d979c6f",
+  "fecha": "2026-12-06T07:46:15.295Z",
+  "commit": "c1e241f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
   "contexto": {
     "g6": "operativo"

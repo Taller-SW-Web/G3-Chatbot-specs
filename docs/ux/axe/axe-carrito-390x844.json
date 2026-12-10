@@ -2,78 +2,43 @@
   "pantalla": "carrito",
   "viewport": "390x844",
   "url": "https://g3-chatbot-frontend.vercel.app/carrito",
-  "fecha": "2026-12-06T07:45:43.667Z",
-  "commit": "c1e241f",
+  "fecha": "2026-12-10T03:53:04.804Z",
+  "commit": "89016a2",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
   "contexto": {
     "g6": "operativo",
-    "itemEnStore": 1,
-    "textoUI": "CARRITO |  | INICIAR SESIÓN | 1 |  | ADIDAS DURAMO SL |  | 42 / Negro |  | S/ 229.00 | 1 | Vaciar carrito |  | El máximo por producto es 10 unidades. |  | Subtotal | S/ 229.00 | Descuento | - | S/ 49."
-  },
-  "herramientas": {
-    "axeCore": "4.11.4",
-    "atAxeCorePlaywright": "4.11.0",
-    "playwright": "1.65.1"
-  },
-  "tags": [
-    "wcag2a",
-    "wcag2aa",
-    "wcag21a",
-    "wcag21aa",
-    "wcag22aa",
-    "best-practice"
-  ],
-  "totals": {
-    "critical": 0,
-    "serious": 1,
-    "moderate": 1,
-    "minor": 0,
-    "passes": 30,
-    "incomplete": 0
+    "lineas": 1,
+    "descuento": "S/ 49.10"
   },
   "violations": [
     {
-      "id": "color-contrast",
-      "impact": "serious",
-      "help": "Elements must meet minimum color contrast ratio thresholds",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=playwright",
-      "tags": [
-        "cat.color",
-        "wcag2aa",
-        "wcag143",
-        "TTv5",
-        "TT13.c",
-        "EN-301-549",
-        "EN-9.1.4.3",
-        "ACT",
-        "RGAAv4",
-        "RGAA-3.2.1"
-      ],
-      "nodes": [
-        {
-          "target": [
-            ".inline-flex > .flex-wrap.gap-x-2.gap-y-1 > .font-semibold"
-          ],
-          "html": "<span class=\"font-semibold\">S/ 49.10</span>",
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.44 (foreground color: #2f9e44, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
-        }
-      ]
-    },
-    {
       "id": "page-has-heading-one",
       "impact": "moderate",
-      "help": "Page should contain a level-one heading",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright",
       "tags": [
         "cat.semantics",
         "best-practice"
       ],
+      "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+      "help": "Page should contain a level-one heading",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=axeAPI",
       "nodes": [
         {
+          "any": [],
+          "all": [
+            {
+              "id": "page-has-heading-one",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "moderate",
+              "message": "Page must have a level-one heading"
+            }
+          ],
+          "none": [],
+          "impact": "moderate",
+          "html": "<html lang=\"es\" class=\"h-full giF-bG_variable REcmnW_variable\">",
           "target": [
             "html"
           ],
-          "html": "<html lang=\"es\" class=\"h-full giF-bG_variable REcmnW_variable\">",
           "failureSummary": "Fix all of the following:\n  Page must have a level-one heading"
         }
       ]

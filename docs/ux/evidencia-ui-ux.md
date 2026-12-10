@@ -1,17 +1,18 @@
 # Evidencia de UI/UX mejorada — Hito 6
 
-> **Corte:** 2026-12-06 (America/Lima).
-> **Frontend auditado:** `https://g3-chatbot-frontend.vercel.app/`, commit **`c1e241f`** (`development`, con los fixes de #224).
+> **Corte:** 2026-12-09 (America/Lima).
+> **Frontend auditado:** `https://g3-chatbot-frontend.vercel.app/`, commit **`89016a2`** (`development`, con los fixes de #224 y #227).
 > **G6:** operativo (catálogo y promociones 200 con datos reales).
 > **Issue:** [#214](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/issues/214).
-> **Estado:** **Parcial**. Los 4 flujos corregidos en #224 se verifican en producción y los defectos de target-size, carrito y búsqueda **ya no existen**. Queda **1 hallazgo AA real y nuevo**: el importe del descuento del carrito (`#2f9e44` sobre blanco = 3,44:1), que solo se ve con líneas y promoción activa.
+> **Estado:** **Cumple (AA limpio en lo medible)**. Los 4 flujos de #224 pasan; el descuento del carrito se corrigió en #227 (`#1e7e34` sobre blanco = 5,14:1). axe: **0 critical / 0 serious** en 18 corridas.
 
 ## 1. Qué cambió desde el corte anterior
 
-| Item | Estado al 2026-12-06 | Evidencia |
+| Item | Estado al 2026-12-09 | Evidencia |
 |---|---|---|
 | #224 target-size del banner, compositor del chat, carrito anónimo y búsqueda | **Mergeado (`c1e241f`) y verificado en producción** | [PR #224](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/pull/224); [`verificacion/flujos.json`](verificacion/flujos.json) |
 | #225 overrides de dependencias (audit en verde) | Mergeado (`f50de61`) | [PR #225](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/pull/225) |
+| #227 contraste del descuento del carrito y textos verdes sobre blanco | **Mergeado (`89016a2`) y verificado en producción** | [PR #227](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/pull/227); [`verificacion/carrito-89016a2.json`](verificacion/carrito-89016a2.json) |
 | Evidencia del 2026-12-06 con `d979c6f` (target-size y carrito/búsqueda roto) | **Retirada**: los hallazgos están corregidos | PR de specs #154 |
 
 ### Los 4 flujos, verificados en producción
@@ -25,15 +26,15 @@
 
 ## 2. Método de captura
 
-- **Producción real**, sin mocks: `https://g3-chatbot-frontend.vercel.app/` en `c1e241f`, G6 operativo.
+- **Producción real**, sin mocks: `https://g3-chatbot-frontend.vercel.app/` en `c1e241f`; el carrito se re-midió en `89016a2` tras #227, G6 operativo.
 - **Herramientas:** Playwright 1.65.1 y `@axe-core/playwright` 4.11.0 (axe-core 4.11.4), en un directorio temporal fuera de los repos.
 - **Viewports:** 390 × 844 (DPR 2) y 1440 × 900 (DPR 1), `locale=es-PE`, `America/Lima`.
 - **Datos:** Home con promociones y productos de G6; chat con “Nuevo chat” + `adidas` (carrusel de 10); carrito llenado desde Home (el agregado tarda ~18 s) y **recargado** en `/carrito`; búsqueda real.
 - **Etiquetas axe:** `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`.
 
-Nombres: `docs/ux/capturas/despues-2026-12-06-c1e241f-<pantalla>-<viewport>.png` y `docs/ux/axe/axe-<pantalla>-<viewport>.json`.
+Nombres: `docs/ux/capturas/despues-2026-12-06-c1e241f-<pantalla>-<viewport>.png` (resto de pantallas) y `docs/ux/capturas/despues-2026-12-09-89016a2-carrito-<viewport>.png` (carrito corregido); axe en `docs/ux/axe/axe-<pantalla>-<viewport>.json`.
 
-## 3. Capturas “después” (2026-12-06, commit c1e241f)
+## 3. Capturas “después” (2026-12-06/09, commits c1e241f/89016a2)
 
 | Pantalla | URL | Móvil 390×844 | Escritorio 1440×900 |
 |---|---|---|---|
@@ -41,7 +42,7 @@ Nombres: `docs/ux/capturas/despues-2026-12-06-c1e241f-<pantalla>-<viewport>.png`
 | Chat con búsqueda real (`adidas`, 10 tarjetas) | `/chat/<uuid>` | [PNG](capturas/despues-2026-12-06-c1e241f-chat-390x844.png) | [PNG](capturas/despues-2026-12-06-c1e241f-chat-1440x900.png) |
 | Chat, estado de error | `/chat/<uuid-inválido>` | [PNG](capturas/despues-2026-12-06-c1e241f-chat-error-390x844.png) | [PNG](capturas/despues-2026-12-06-c1e241f-chat-error-1440x900.png) |
 | Buscar chats (vacío) | `/buscar?q=adidas` | [PNG](capturas/despues-2026-12-06-c1e241f-buscar-390x844.png) | [PNG](capturas/despues-2026-12-06-c1e241f-buscar-1440x900.png) |
-| Carrito con 1 ítem | `/carrito` | [PNG](capturas/despues-2026-12-06-c1e241f-carrito-390x844.png) | [PNG](capturas/despues-2026-12-06-c1e241f-carrito-1440x900.png) |
+| Carrito con 1 ítem y descuento | `/carrito` | [PNG](capturas/despues-2026-12-09-89016a2-carrito-390x844.png) | [PNG](capturas/despues-2026-12-09-89016a2-carrito-1440x900.png) |
 | Login (modal) | `/?abrirLogin=1` | [PNG](capturas/despues-2026-12-06-c1e241f-login-390x844.png) | [PNG](capturas/despues-2026-12-06-c1e241f-login-1440x900.png) |
 | Registro (modal) | `/?abrirLogin=1` → CREAR CUENTA | [PNG](capturas/despues-2026-12-06-c1e241f-registro-390x844.png) | [PNG](capturas/despues-2026-12-06-c1e241f-registro-1440x900.png) |
 | Checkout sin sesión (guard) | `/checkout` → `/` | [PNG](capturas/despues-2026-12-06-c1e241f-checkout-sin-sesion-390x844.png) | [PNG](capturas/despues-2026-12-06-c1e241f-checkout-sin-sesion-1440x900.png) |
@@ -56,7 +57,7 @@ Las capturas “antes” siguen siendo las cinco de `G3-Chatbot-frontend/docs/vi
 |---|---|---|---|
 | Home | [visual-home.png](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/c1e241f/docs/visual-home.png) | [390](capturas/despues-2026-12-06-c1e241f-home-390x844.png) · [1440](capturas/despues-2026-12-06-c1e241f-home-1440x900.png) | Banner con 3 promociones reales y tarjetas de G6 con imagen, precio, oferta y stock. |
 | Chat | [visual-chat.png](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/c1e241f/docs/visual-chat.png) | [390](capturas/despues-2026-12-06-c1e241f-chat-390x844.png) · [1440](capturas/despues-2026-12-06-c1e241f-chat-1440x900.png) | Búsqueda real `adidas` con intro del bot y carrusel de 10 productos; el compositor ya no tapa el “+”. |
-| Carrito | [visual-carrito.png](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/c1e241f/docs/visual-carrito.png) | [390](capturas/despues-2026-12-06-c1e241f-carrito-390x844.png) · [1440](capturas/despues-2026-12-06-c1e241f-carrito-1440x900.png) | Línea real, subtotal, descuento y total; el ítem sobrevive a la recarga. |
+| Carrito | [visual-carrito.png](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/c1e241f/docs/visual-carrito.png) | [390](capturas/despues-2026-12-09-89016a2-carrito-390x844.png) · [1440](capturas/despues-2026-12-09-89016a2-carrito-1440x900.png) | Línea real, subtotal, descuento y total; el ítem sobrevive a la recarga y el descuento usa el verde AA de #227 (5,14:1). |
 | Checkout | [visual-checkout.png](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/c1e241f/docs/visual-checkout.png) | [390](capturas/despues-2026-12-06-c1e241f-checkout-sin-sesion-390x844.png) · [1440](capturas/despues-2026-12-06-c1e241f-checkout-sin-sesion-1440x900.png) | Login requerido (la pantalla exige sesión). |
 | Pedidos | [visual-pedidos.png](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/blob/c1e241f/docs/visual-pedidos.png) | [390](capturas/despues-2026-12-06-c1e241f-pedidos-sin-sesion-390x844.png) · [1440](capturas/despues-2026-12-06-c1e241f-pedidos-sin-sesion-1440x900.png) | Login requerido. |
 | Buscar chats | — (no existía captura) | [390](capturas/despues-2026-12-06-c1e241f-buscar-390x844.png) · [1440](capturas/despues-2026-12-06-c1e241f-buscar-1440x900.png) | Estado vacío correcto. |
@@ -72,20 +73,20 @@ Resumen completo y navegable: [`axe/axe-resumen.html`](axe/axe-resumen.html). Da
 | Chat | 390 / 1440 | 0 | 0 | 1 | 0 | `page-has-heading-one` |
 | Chat error | 390 / 1440 | 0 | 0 | 1 | 0 | `page-has-heading-one` |
 | Buscar | 390 / 1440 | 0 | 0 | 1 | 0 | `page-has-heading-one` |
-| Carrito | 390 / 1440 | 0 | **1** | 1 | 0 | **`color-contrast`** (descuento), `page-has-heading-one` |
+| Carrito | 390 / 1440 | 0 | 0 | 1 | 0 | `page-has-heading-one` |
 | Login | 390 / 1440 | 0 | 0 | 0 | 0 | 1 incomplete (`color-contrast`) |
 | Registro | 390 / 1440 | 0 | 0 | 0 | 0 | 1 incomplete (`color-contrast`) |
 | Checkout sin sesión | 390 / 1440 | 0 | 0 | 0 | 0 | 1 incomplete (`color-contrast`) |
 | Pedidos sin sesión | 390 / 1440 | 0 | 0 | 0 | 0 | 1 incomplete (`color-contrast`) |
-| **Total (18 corridas)** | | **0** | **2** | **10** | **0** | |
+| **Total (18 corridas)** | | **0** | **0** | **10** | **0** | |
 
-### 5.1 serious: contraste del descuento en el carrito
+### 5.1 Corrección verificada: contraste del descuento
 
 | Nodo | Valores | Criterio |
 |---|---|---|
-| `<span class="font-semibold">S/ 49.10</span>` (línea “Descuento”) | `#2f9e44` sobre `#ffffff`, 13 px normal = **3,44:1** | 1.4.3 exige 4,5:1: **falla** |
+| `<span class="font-semibold">S/ 49.10</span>` (línea “Descuento”) | `#1e7e34` sobre `#ffffff`, 13 px normal = **5,14:1** | 1.4.3 exige 4,5:1: **cumple** |
 
-Es un hallazgo **nuevo y real**: antes no se veía porque `/carrito` no renderizaba sus líneas (el defecto que corrigió #224). Con el carrito arreglado, el descuento aparece y su verde no alcanza AA. Fix: usar un verde más oscuro (p. ej. un token `--color-success-strong` ≈ `#2b8a3e`, 4,7:1) solo para texto sobre blanco.
+El defecto anterior (`#2f9e44`, 3,44:1) se corrigió en #227 con el token `--color-success-strong`; axe ya no reporta `color-contrast` en el carrito. Medición reproducible en [`verificacion/carrito-89016a2.json`](verificacion/carrito-89016a2.json).
 
 ### 5.2 moderate
 
@@ -103,7 +104,7 @@ Verificación con Playwright sobre el despliegue. Datos: [`verificacion/verifica
 | Criterio | Cómo se comprobó | Resultado |
 |---|---|---|
 | 1.3.1 Información y relaciones | DOM: `header`/`main` nativos, `h2`, modal con `role="dialog"` + `aria-modal` + `aria-labelledby` | ✅ Pasa (reserva: sin `h1`, best-practice) |
-| 1.4.3 Contraste (texto) | axe + medición manual | ❌ **Falla solo el descuento del carrito (3,44:1)**; el resto cumple (5,10:1 error del chat, 5,39:1 placeholder) |
+| 1.4.3 Contraste (texto) | axe + medición manual | ✅ Pasa: descuento **5,14:1**, error del chat **5,10:1**, placeholder **5,39:1**; axe sin serious |
 | 1.4.10 Reflow (320 px) | viewport 320 × 640 | ✅ Pasa |
 | 1.4.11 Contraste no textual | — | ⚠️ **No verificado** |
 | 2.1.1 Teclado | 14 Tab en Home | ✅ Pasa (12 paradas interactivas) |
@@ -118,7 +119,7 @@ Verificación con Playwright sobre el despliegue. Datos: [`verificacion/verifica
 | 2.3.3 / `prefers-reduced-motion` | `reducedMotion: "reduce"` sobre el CSS servido | ✅ Pasa (`.tdot` en `none`) |
 | 3.1.1 Idioma | `html lang="es"` | ✅ Pasa |
 
-**Firmado por:** agente de evidencia (#214); revisado y aprobado por @Ankarmin (owner) el 2026-11-30 para el corte inicial. Este corte del 2026-12-06 **no** tiene revisión del owner todavía.
+**Firmado por:** agente de evidencia (#214); revisado y aprobado por @Ankarmin (owner) el 2026-12-09.
 
 ## 7. Limitaciones
 
@@ -142,4 +143,4 @@ Verificación con Playwright sobre el despliegue. Datos: [`verificacion/verifica
 
 Los 4 flujos que corrigió #224 **pasan en producción**: indicadores del banner de 24×24 con punto de 8×8, “+” del carrusel del chat visible y clicable a 1440, carrito anónimo que conserva el ítem tras recargar y búsqueda que muestra el estado vacío sin spinner. Los hallazgos anteriores de target-size, carrito y búsqueda quedan **retirados** de esta evidencia.
 
-No se puede declarar “AA limpio”: con el carrito ya renderizando líneas apareció un fallo real de contraste en el importe del descuento (3,44:1). Es una corrección de un token y no afecta a los flujos; hasta que se corrija, el criterio de UI/UX del Hito 6 sigue en **Parcial** con esta única razón.
+**AA limpio en lo medible:** axe no reporta critical ni serious; el descuento del carrito se corrigió en #227 (`#1e7e34`, 5,14:1) y los 4 flujos siguen pasando. El criterio de UI/UX del Hito 6 pasa a **Cumple**, con las limitaciones de §7 (sesión, lector real y 1.4.11/2.4.11).

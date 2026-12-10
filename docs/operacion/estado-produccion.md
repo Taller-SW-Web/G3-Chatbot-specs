@@ -1,7 +1,7 @@
 # Estado de producción — Canal Chatbot G3
 
-> **Snapshot:** 2026-12-05 06:30 UTC. No es un monitoreo continuo; re-verificar antes de la demo.
-> **Commits:** backend `e73ba39`, frontend `d979c6f`; specs `9d97d2d`.
+> **Snapshot:** 2026-12-09 (UTC). No es un monitoreo continuo; re-verificar antes de la demo.
+> **Commits:** backend `4c5178f`, frontend `89016a2`; specs `31146b6`.
 > **Regla:** este documento declara el estado real, incluido lo que está degradado. No reemplaza los runbooks.
 
 ## 1. Checks de solo lectura
@@ -20,22 +20,22 @@
 | `GET .../api/v1/sesion/perfil` directo | **403** `GATEWAY_REQUIRED` | Guardia activa (#283 cerrado) |
 | `GET .../api/v1/chat/conversaciones` directo | **403** `GATEWAY_REQUIRED` | Sin bypass directo |
 | `GET .../api/v1/sesion/perfil` por Kong / Vercel | **401** | Auth funciona; el header se inyecta |
-| `GET .../api/v1/catalogo/productos` | **200** con productos | G6 operativo; el catálogo vuelve a datos reales |
+| `GET .../api/v1/catalogo/productos` | **200** con productos | G6 operativo; catálogo con datos reales |
 | `GET .../api/v1/catalogo/promociones` | **200** con promociones | G6 operativo |
 | G6 host `apim-g6-productos-chile.azure-api.net` | **NXDOMAIN** | El APIM configurado no resuelve; el backend usa una URL operativa |
-| `Verify production` (`e73ba39`) | ✅ run `47488698490` | Liveness/OpenAPI/readiness/guardia/frontend/catálogo en verde |
-| `Catalog warm-up` | ✅ modo monitor | No falla por G6 |
-| Alerta de monitoreo | ✅ issue [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306) cerrada | Abierta el 2026-11-29 y cerrada al volver G6 |
+| `Verify production` (`4c5178f`) | ✅ run `47625310216` | Liveness/OpenAPI/readiness/guardia/frontend/catálogo en verde |
+| `Daily production smoke` | ✅ run `47625415827` | Cerró la alerta #316 |
+| Alertas de monitoreo | ✅ #306 y #316 cerradas | G6 y cold starts de G7 resueltos |
 
 ## 2. Estado por componente
 
 | Componente | Estado | Nota |
 |---|---|---|
-| Frontend Vercel | ✅ 200 | `d979c6f`, con los fixes AA de #223; proxy a Kong verificado (`x-gateway: kong`) |
-| Backend Railway | ✅ health 200; directo 403 | Deploy `e73ba39` en `SUCCESS`; `emailMode=fake` |
+| Frontend Vercel | ✅ 200 | `89016a2`, con fixes AA de #223/#224/#227; proxy a Kong verificado (`x-gateway: kong`) |
+| Backend Railway | ✅ health 200; directo 403 | Deploy `4c5178f` en `SUCCESS`; `emailMode=fake`; precalentamiento de tokens de G7 |
 | Kong | ✅ 3.9.5 | Rate limit, OpenAPI y `X-Gateway-Secret` inyectado |
 | PostgreSQL/Supabase | ✅ ready | `database: up` |
-| G7 Seguridad | ✅ real | Auth/JWT/MFA; código APIM mergeado (#314), clave de suscripción pendiente en Railway (#313) |
+| G7 Seguridad | ✅ real + APIM | #313 cerrada: APIM con clave de suscripción y respaldo directo; `SECURITY_TIMEOUT_SECONDS=5` |
 | G5 Ventas/Postventa | ✅ certificado | Cold start en Postventa (timeout de 1,5 s en el probe); precalentar antes de la demo |
 | G6 Productos | ✅ operativo | Catálogo y promociones 200; el APIM configurado sigue en NXDOMAIN y hay que mantener la URL operativa |
 | G2 Despacho | 🟡 contrato | No verificado en vivo |
@@ -43,25 +43,23 @@
 | SMTP | ❌ `fake` | No envía correo real; excepción declarada |
 | Adjuntos | ✅ `supabase` | Bucket y variables configurados; verificar en la demo |
 | Observabilidad | 🟡 parcial | `/health/dependencies`, alerta por issue y `/metrics` interno; sin dashboard, trazas ni RUM |
-| CI/CD | ✅ | Backend y consumer `e73ba39`; `Verify production` verde; monitoreo separado del gate (#298); cero PRs abiertos |
+| CI/CD | ✅ | `4c5178f` desplegado; `Verify production` verde; monitoreo separado del gate (#298); cero PRs abiertos |
 
-## 3. Incidente G6: resuelto
+## 3. Incidentes resueltos
 
-- El 2026-11-29 G6 dejó de responder: `apim-g6-productos-chile.azure-api.net` quedó en NXDOMAIN y el Container App directo devolvía 404 “Unavailable”.
-- El 2026-12-05 G6 volvió a responder. El catálogo y las promociones por el gateway devuelven **200 con datos**; `/health/dependencies` reporta `products: up` (HTTP 200).
-- La alerta [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306) se cerró al recuperarse; el warm-up y el smoke siguen en modo monitor.
-- **Riesgo residual:** el host APIM configurado sigue sin resolver. El backend funciona con una URL operativa, pero hay que confirmar con G6 la URL definitiva antes de un redespliegue o de la demo.
-- **Efecto en CI/CD:** el deployment `e73ba39` terminó en `SUCCESS` y la verificación post-despliegue quedó verde. Un fallo de G6 ya no bloquea un deployment (#298).
+- **G6 (2026-11-29 → 2026-12-05):** el APIM `apim-g6-productos-chile.azure-api.net` quedó en NXDOMAIN y el Container App directo devolvía 404 “Unavailable”. G6 volvió a responder; catálogo y promociones dan 200 y la alerta [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306) se cerró.
+- **Cold starts de G7 (2026-12-05):** cinco 503 del catálogo por renovación perezosa de tokens. #317 agregó precalentamiento cada 60 s, locks por scope/audiencia, renovación anticipada, keepalive y timeout primario de 3 s. La alerta [#316](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/316) se cerró con el smoke verde.
+- **APIM de G7 (#313):** el código para enviar `Ocp-Apim-Subscription-Key` está mergeado (#314), las specs/ADR están actualizadas (#151) y la configuración se verificó; la URL directa queda como respaldo.
 
 ## 4. Límites y riesgos
 
-- **#313 (P1, abierta):** el código para consumir G7 por API Management está mergeado (#314), pero falta configurar en Railway `SECURITY_BASE_URL`, `SECURITY_FALLBACK_BASE_URL` y `SECURITY_SUBSCRIPTION_KEY` y verificar login con arranque en frío. Hoy producción sigue usando la URL directa de G7.
-- **#283, #284, #286, #287, #288, #289, #308:** cerrados y desplegados (guardia 403, doble barrera, idempotencia por cliente, cookies, correo enmascarado, uploads y OpenAPI por Kong).
-- **ZAP/IDOR:** el informe de seguridad declara el ZAP pasivo y la prueba IDOR autenticada como limitación; el código tiene doble barrera e idempotencia por cliente.
-- **Demo:** G6 ya no bloquea el catálogo, pero falta una cuenta de prueba verificada y el ensayo/grabación de la demo. El guion está en [`demo/guion-demo-final.md`](../demo/guion-demo-final.md).
-- **SMTP/Storage:** SMTP `fake` es una excepción declarada; Storage está en `supabase`.
+- **G6/APIM:** el host APIM configurado sigue en NXDOMAIN; el backend usa una URL operativa. Confirmar la definitiva con G6 antes de un redespliegue.
+- **Demo:** falta una cuenta de prueba verificada y el ensayo/grabación del recorrido completo. El guion está en [`demo/guion-demo-final.md`](../demo/guion-demo-final.md).
 - **Observabilidad:** `/metrics` es interno (403 directo, sin ruta Kong); faltan dashboard, trazas, RUM y las reglas A1/A2/A5/A6.
-- **Monitoreo vs gate:** `source.checkSuites=true` en backend y consumer sigue esperando todos los check suites; el owner debe decidir si lo desactiva o mueve el deploy a GitHub Actions (#298).
+- **SMTP:** `EMAIL_MODE=fake` es una excepción declarada.
+- **ZAP/IDOR:** el informe de seguridad declara el ZAP pasivo y la prueba IDOR autenticada como limitación; el código tiene doble barrera e idempotencia por cliente.
+- **Monitoreo vs gate:** `source.checkSuites=true` sigue esperando todos los check suites; el owner debe decidir si lo desactiva o mueve el deploy a GitHub Actions (#298).
+- **Roster:** el repositorio documenta 7 cuentas; el brief habla de 6.
 
 ## 5. Cómo re-verificar
 

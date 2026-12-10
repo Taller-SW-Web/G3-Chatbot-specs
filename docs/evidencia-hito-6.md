@@ -4,8 +4,8 @@
 > **Commits de referencia:** specs `9d97d2d`, backend `e73ba39`, frontend `d979c6f`.
 > **Regla:** este documento no maquilla el estado. Si un criterio no tiene evidencia verificable, se marca **No verificable** y se enlaza la issue o el documento que debe producirlo.
 > **Actualización 2026-11-30:** la sección 7 (UI/UX) se refrescó con el frontend desplegado en `d979c6f` (fixes AA del PR #223) y la evidencia de #214. axe quedó en 0 critical / 0 serious con G6 caído.
-> **Actualización 2026-12-06 (final):** UI/UX se re-capturó en producción con `c1e241f` (fixes de #224). Los 4 flujos (banner, chat, carrito y búsqueda) pasan y los hallazgos de target-size/carrito/búsqueda quedaron corregidos; sigue **Parcial** por un único fallo AA de contraste en el descuento del carrito. Ver sección 7.
-> **Actualización 2026-12-05:** G6 volvió a responder (catálogo y promociones 200 por el gateway; `/health/dependencies` con G6 `up`) y la alerta #306 se cerró. La demo sigue sin ensayo/grabación y el APIM de G7 espera la clave de suscripción (#313).
+> **Actualización 2026-12-09 (final):** UI/UX se re-capturó en producción con `89016a2` (#224 + #227). Los 4 flujos pasan, el descuento del carrito quedó en 5,14:1 y axe no reporta critical ni serious. UI/UX pasa a **Cumple**; límites en la sección 7.
+> **Actualización 2026-12-05/06:** G6 volvió a responder (catálogo y promociones 200; `/health/dependencies` con G6 `up`); el APIM de G7 se configuró (#313 cerrada), el fix de cold starts (#317) está desplegado y la alerta #316 se cerró. La demo sigue sin ensayo/grabación.
 
 ## 1. Resumen
 
@@ -16,7 +16,7 @@
 | OWASP / seguridad (≥2) | 15 % | Parcial | [`seguridad/informe-pruebas-seguridad.md`](seguridad/informe-pruebas-seguridad.md): P1 #283/#284/#288 cerrados; ZAP pasivo e IDOR autenticado declarados como limitación |
 | Demo funcional final | 25 % | No cumple | [`demo/guion-demo-final.md`](demo/guion-demo-final.md); G6 ya responde, pero falta ensayo/grabación y una cuenta de prueba verificada |
 | Funcionalidades integradas | 15 % | Parcial | G5 certificado; G7 real; G6 operativo (catálogo 200); SMTP `fake`; adjuntos `supabase` |
-| UI/UX mejorada | 10 % | Parcial | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas en producción (`c1e241f`, 2026-12-06), 18 corridas axe con **2 serious de `color-contrast`** en el descuento del carrito (3,44:1). Los 4 flujos de #224 pasan y target-size/carrito/búsqueda quedaron corregidos |
+| UI/UX mejorada | 10 % | Cumple | [`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md): capturas en producción (`c1e241f`/`89016a2`, 2026-12-06/09), 18 corridas axe con **0 critical / 0 serious** y descuento del carrito en 5,14:1. Límites: sesión para checkout/pedidos, lector real y 1.4.11/2.4.11 sin medir |
 | Observabilidad y alertas | 10 % | Parcial | [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md); `/metrics` interno, `/health/dependencies`, `verify-production` e issue `monitoreo-produccion` (abierta y cerrada con G6) |
 | GitHub / integrantes | — | Cumple con reserva | [`evidencia-github-miembros.md`](evidencia-github-miembros.md) |
 
@@ -83,22 +83,22 @@ El guion está en [`demo/guion-demo-final.md`](demo/guion-demo-final.md). Estado
 
 ## 7. UI/UX
 
-Evidencia al 2026-12-06 sobre el frontend desplegado en `c1e241f` **con G6 operativo** ([`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md)):
+Evidencia al 2026-12-09 sobre el frontend desplegado en `c1e241f` (resto de pantallas) y `89016a2` (carrito, con #227), **con G6 operativo** ([`ux/evidencia-ui-ux.md`](ux/evidencia-ui-ux.md)):
 
-- **Capturas:** 18 PNG en producción (Home con productos y 3 promociones, Chat con búsqueda real `adidas` y 10 tarjetas, Chat con error, Buscar vacío, Carrito con 1 ítem, Login, Registro, Checkout y Pedidos sin sesión) en 390×844 y 1440×900, más 1 de foco por teclado.
+- **Capturas:** 18 PNG en producción (Home con productos y 3 promociones, Chat con búsqueda real `adidas` y 10 tarjetas, Chat con error, Buscar vacío, Carrito con 1 ítem y descuento, Login, Registro, Checkout y Pedidos sin sesión) en 390×844 y 1440×900, más 1 de foco por teclado.
 - **Los 4 flujos de #224 pasan:** indicadores del banner 24×24 con punto 8×8; “+” del carrusel visible y clicable a 1440; carrito anónimo con la línea y el subtotal tras recargar `/carrito`; búsqueda `[]` con estado vacío (sin spinner). Evidencia en [`ux/verificacion/flujos.json`](ux/verificacion/flujos.json).
-- **axe (18 corridas):** 0 critical, **2 serious de `color-contrast`** (el mismo nodo en los dos viewports) y 10 moderate de `page-has-heading-one` (best-practice preexistente).
-  - El fallo es el importe del descuento del carrito: `#2f9e44` sobre blanco, 13 px = **3,44:1** (mínimo 4,5:1). Aparece solo ahora que `/carrito` renderiza sus líneas.
+- **axe (18 corridas):** **0 critical, 0 serious** y 10 moderate de `page-has-heading-one` (best-practice preexistente).
+- **Contraste del descuento corregido en #227:** `#1e7e34` sobre blanco, 13 px = **5,14:1**; axe ya no reporta `color-contrast` en el carrito. Evidencia en [`ux/verificacion/carrito-89016a2.json`](ux/verificacion/carrito-89016a2.json).
 - **Fixes AA previos siguen correctos:** error del chat 5,10:1, placeholder 5,39:1, `role="group"` en el feedback y `.tdot` sin animación con `prefers-reduced-motion`.
-- **WCAG 2.2 AA verificado:** teclado, trampa de foco, `role="log"`/`role="status"`, reflow 320 px, 2.5.8 y 4.1.2. Falla **1.4.3 solo en el descuento del carrito**; sin medir 1.4.11 y 2.4.11.
+- **WCAG 2.2 AA verificado:** teclado, trampa de foco, `role="log"`/`role="status"`, reflow 320 px, 1.4.3, 2.5.8 y 4.1.2. Sin medir 1.4.11 y 2.4.11.
 - **Límites:** Checkout/Pedidos requieren sesión; sin lector de pantalla real; el carrito tarda ~5–6 s en pintar la línea tras recargar; la búsqueda del bot responde a `adidas` pero no a “zapatillas”.
 - **Rendimiento (corte previo):** LCP de carrito 4206 → 1758 ms; JS home 400,2 → 295,1 KB; TBT 783 → 109 ms.
 
 ## 8. Observabilidad y alertas
 
-Estado actual (2026-11-30): `/health`, `/health/ready`, `X-Correlation-Id`, `/metrics` (Prometheus 0.0.4 con requests y latencia por ruta/estado) y `/health/dependencies` (G7/G6/G5 con timeout corto). `verify-production` comprueba readiness, catálogo, guardia del gateway y frontend; `smoke`/`warmup` corren en modo monitor y abren/actualizan la issue `monitoreo-produccion` (evidencia: [#306](https://github.com/Taller-SW-Web/G3-Chatbot-backend/issues/306)).
+Estado actual (2026-12-09): `/health`, `/health/ready`, `X-Correlation-Id`, `/metrics` (interno; 403 directo), `/health/dependencies` por Kong y `verify-production`. `smoke`/`warmup` corren en modo monitor y abren/actualizan la issue `monitoreo-produccion`; #306 (G6) y #316 (cold starts de G7) se abrieron y cerraron con su fix.
 
-Pendiente: dashboard, trazas, RUM, reglas A1/A2/A5/A6 y canal externo (Slack/correo). Evidencia de ejecución: verificación post-despliegue [46329467799](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329467799) y warm-up [46329496672](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/46329496672).
+Pendiente: dashboard, trazas, RUM, reglas A1/A2/A5/A6 y canal externo (Slack/correo). Evidencia de ejecución: `verify-production` [47625310216](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/47625310216) y smoke [47625415827](https://github.com/Taller-SW-Web/G3-Chatbot-backend/actions/runs/47625415827).
 
 Ver [`operacion/observabilidad-alertas.md`](operacion/observabilidad-alertas.md).
 

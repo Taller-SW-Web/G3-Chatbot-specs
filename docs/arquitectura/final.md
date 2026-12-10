@@ -9,7 +9,8 @@
 ```mermaid
 flowchart LR
   U[Cliente web/móvil] -->|HTTPS| FE[Frontend Next.js<br/>Vercel]
-  FE -->|Proxy mismo origen| K[Kong OSS DB-less<br/>Railway]
+  FE -->|Proxy mismo origen + apikey| K[Kong Data Plane<br/>Railway]
+  KC[Kong Konnect<br/>Control Plane SaaS] -.->|Configuración, mTLS| K
   K -->|REST/SSE| API[Backend FastAPI<br/>Railway]
   API -->|SQL| DB[(PostgreSQL<br/>Supabase)]
   API -->|Outbox relay| MQ[(RabbitMQ<br/>CloudAMQP)]
@@ -29,7 +30,7 @@ flowchart LR
 | Componente | Responsabilidad | Tecnología / despliegue |
 |---|---|---|
 | Frontend | UI mobile-first, proxy same-origin, SSE, guards de sesión | Next.js en Vercel; `API_PROXY_TARGET` apunta a Kong |
-| API Gateway | Rate limit perimetral, publicación de OpenAPI, paso a FastAPI | Kong OSS DB-less en Railway (ADR-0031) |
+| API Gateway / API Management | Rate limit perimetral, paso a FastAPI, SSE; Developer Portal, consumidores/API keys y analítica en Konnect | Kong Data Plane en Railway (`kong/kong-gateway:3.9`, `GATEWAY_MODE=konnect` o `dbless`) con Control Plane en Kong Konnect (ADR-0031, enmienda 2026-12-09) |
 | Backend API | 8 módulos, REST `/api/v1`, SSE, OpenAPI, outbox relay | FastAPI en Railway; una o más réplicas |
 | Worker/relay | Publica tareas del outbox en RabbitMQ | En el lifespan de la API; modo `direct` como fallback (ADR-0030) |
 | Consumidor | Procesa eventos en proceso separado, reintentos/DLQ | `python -m src.infrastructure.consumer` en Railway |
@@ -59,7 +60,7 @@ flowchart LR
 
 | Elemento | Real hoy | Objetivo / brecha |
 |---|---|---|
-| Kong | Desplegado y verificado | Fail-closed verificado (#283 cerrado) |
+| Kong | Desplegado y verificado | Fail-closed verificado (#283 cerrado). Konnect (API Management): evidencia de Developer Portal, Data Plane «Connected» y Analytics pendiente tras el despliegue (specs#157) |
 | Consumidor | Desplegado; evidencia 2026-11-27 | Re-verificar al HEAD y documentar redeploy |
 | G6 | Operativo (catálogo y promociones 200) | APIM configurado sigue en NXDOMAIN; mantener la URL operativa |
 | G5 | Certificado | Cold start; precalentar antes de demo |
@@ -73,7 +74,7 @@ flowchart LR
 - [ADR-0020](adr/ADR-0020-despliegue-en-railway-vercel-y-supabase.md): despliegue Railway/Vercel/Supabase.
 - [ADR-0025](adr/ADR-0025-monolito-modular-por-capacidad.md): monolito modular.
 - [ADR-0030](adr/ADR-0030-rabbitmq-como-mecanismo-asincrono-del-outbox.md): RabbitMQ/consumidor.
-- [ADR-0031](adr/ADR-0031-api-gateway-kong-oss.md): Kong.
+- [ADR-0031](adr/ADR-0031-api-gateway-kong-oss.md): Kong (enmendado el 2026-12-09: API Management con Kong Konnect).
 - [ADR-0028](adr/ADR-0028-adjuntos-almacenamiento-externo-privado.md): storage externo privado.
 - [ADR-0034](adr/ADR-0034-observabilidad-y-alertas.md): observabilidad/alertas (propuesta).
 

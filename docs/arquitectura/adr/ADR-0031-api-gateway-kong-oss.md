@@ -2,7 +2,7 @@
 
 ## Estado
 
-Aceptada
+Aceptada; enmendada el 2026-12-09 (API Management con Kong Konnect; ver [Enmienda](#enmienda-2026-12-09-api-management-con-kong-konnect))
 
 ## Fecha
 
@@ -109,3 +109,62 @@ El canal Chatbot incorpora **Kong Gateway OSS (3.x) en modo DB-less declarativo*
 - [`docs/contratos-integracion.md`](../../contratos-integracion.md) (§1 cookies y §2 API propia)
 - Backend (lectura, 2026-11-26): `src/shared/infrastructure/http/dependencies/rate_limiter.py`, `docs/openapi.json`
 - Frontend (lectura, 2026-11-26): `next.config.ts`
+
+## Enmienda (2026-12-09): API Management con Kong Konnect
+
+La decisión original se conserva como historia. Esta enmienda precisa el alcance de API Management y, en lo que se contradiga, prevalece sobre las afirmaciones de las secciones 4 y 6, sobre el punto de la sección 7 que excluye Kong Konnect y sobre la consecuencia negativa «Kong OSS no valida JWKS ni ofrece Developer Portal gestionado». Origen: specs#157 (specs#158 duplicada), backend#323 (PR backend#324) y frontend#234 (PR frontend#235).
+
+### Contexto de la enmienda
+
+En la presentación del Hito 5 el docente observó que Kong OSS en modo DB-less cubre solo la capa de API Gateway (Data Plane: enrutamiento, rate limiting por IP, SSE, cabeceras) y no un API Management completo: faltan un Control Plane visual, un Developer Portal, la gestión de consumidores, suscripciones y API keys, y la analítica de uso de la API.
+
+### Decisión de la enmienda
+
+- **Mismo contenedor, imagen distinta.** Se conserva el servicio Kong en Railway y se actualiza la imagen a `kong/kong-gateway:3.9` (modo Free). Pasa a operar en **modo híbrido como Data Plane** (`KONG_ROLE=data_plane`, `KONG_KONNECT_MODE=on`, mTLS con `cluster_mtls=pki`) conectado al Control Plane SaaS de **Kong Konnect** (plan Free).
+- **Qué aporta Konnect:** Gateway Manager (rutas y plugins), Developer Portal que publica `docs/openapi.json`, Consumers y API Keys, y Analytics.
+- **Selección por `GATEWAY_MODE`:**
+  - `dbless` (valor por defecto): CI, desarrollo local y reversa inmediata; lee `gateway/kong.yml.template`, como en la decisión original.
+  - `konnect`: Data Plane conectado a Konnect. Falla en modo cerrado (el contenedor no arranca) si falta alguna de `KONG_CLUSTER_CONTROL_PLANE`, `KONG_CLUSTER_TELEMETRY_ENDPOINT`, `KONG_CLUSTER_CERT` (o `KONG_CLUSTER_CERT_B64`) y `KONG_CLUSTER_CERT_KEY` (o `KONG_CLUSTER_CERT_KEY_B64`).
+- **Certificados y secretos:** el certificado cliente y su clave viven solo en variables de Railway; se escriben en tiempo de ejecución con la clave en modo 600 y nunca se versionan. `KONG_TRUSTED_IPS` sigue restringido a rangos privados y la Admin API permanece desactivada.
+- **Fuente de verdad de la configuración:** `gateway/kong.yml.template` se sincroniza con el Control Plane de Konnect mediante decK (GitOps), conservando la ruta SSE sin búfer, los rate limits y los timeouts de la decisión original.
+- **Requisito obligatorio en modo `konnect`:** el plugin global `request-transformer` que elimina cualquier `X-Gateway-Secret` enviado por el cliente e inyecta `GATEWAY_SHARED_SECRET` **debe configurarse en el Control Plane**. En modo `dbless` lo inyecta `entrypoint.sh`; en modo `konnect` no ocurre. Sin este plugin, FastAPI rechaza todo el tráfico con `403 GATEWAY_REQUIRED`.
+- **Consumidor registrado:** el frontend Next.js en Vercel es el consumidor `g3-chatbot-frontend`, con `key-auth`. Su clave es `GATEWAY_API_KEY`, solo de servidor (nunca `NEXT_PUBLIC_*`), y se inyecta como cabecera `apikey` únicamente en `/api/v1/*` antes del `rewrite` hacia el gateway. Sobrescribe cualquier `apikey` enviada por el cliente y no se expone al navegador. El proxy de mismo origen de [ADR-0023](ADR-0023-proxy-del-frontend-hacia-la-api-mismo-origen.md) no cambia.
+- **Orden de activación sin caída:** primero definir `GATEWAY_API_KEY` en Vercel y después habilitar `key-auth` sobre `/api/v1` en Konnect.
+
+### Plan de reversa
+
+1. **`konnect` → `dbless`:** definir `GATEWAY_MODE=dbless` en el servicio Railway `G3-Chatbot-gateway` y volver a desplegar. `BACKEND_UPSTREAM_URL` se mantiene configurada para este caso.
+2. **Gateway → backend directo:** sin cambios respecto a la sección 2 de la decisión original.
+
+### Alternativas consideradas en la enmienda
+
+| Alternativa | Por qué se descartó |
+|---|---|
+| Mantener solo Kong OSS DB-less | No cubre el requisito de API Management (Control Plane visual, Developer Portal, consumidores y API keys, analítica) |
+| Otro producto de API Management | Obligaría a reemplazar el gateway y a revalidar el streaming SSE y el contrato con el frontend |
+| Control Plane de Kong autoalojado con base de datos | Mayor costo operativo (base de datos, migraciones y un servicio adicional) frente a un Control Plane SaaS gratuito |
+
+### Consecuencias de la enmienda
+
+**Positivas**
+- Cubre las capacidades de API Management exigidas: Control Plane, Developer Portal, gestión de consumidores y API keys, y analítica.
+- No cambia el recorrido de red ni el esquema de mismo origen; la reversa a `dbless` es una variable y un redeploy.
+
+**Negativas y riesgos aceptados**
+- El secreto compartido `GATEWAY_SHARED_SECRET` queda también almacenado en Kong Konnect (SaaS de un tercero), porque el plugin `request-transformer` de Konnect lo contiene. Se acepta como compromiso.
+- Dependencia de un servicio SaaS externo para la gestión de la configuración (el Data Plane sigue atendiendo tráfico con su última configuración si el Control Plane no está disponible, y `dbless` permite recuperar el control local).
+- Más variables y secretos que operar en Railway y Vercel (`KONG_CLUSTER_*`, `GATEWAY_API_KEY`).
+- Omitir el plugin de inyección de `X-Gateway-Secret` en Konnect deja el canal fuera de servicio (`403 GATEWAY_REQUIRED`).
+
+### Evidencia pendiente (seguimiento de specs#157)
+
+Pendiente hasta el despliegue en producción; no se registran valores hasta contar con la evidencia:
+
+- URL pública del Developer Portal.
+- Evidencia de que el Data Plane figura como «Connected» en Konnect.
+- Evidencia de Analytics y de atribución de las peticiones al consumidor `g3-chatbot-frontend`.
+
+### Referencias de la enmienda
+
+- specs#157; backend#323 y PR backend#324; frontend#234 y PR frontend#235.
+- [ADR-0023](ADR-0023-proxy-del-frontend-hacia-la-api-mismo-origen.md).

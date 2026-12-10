@@ -44,7 +44,7 @@ Reglas:
 | [ADR-0028](ADR-0028-adjuntos-almacenamiento-externo-privado.md) | Adjuntos del chat con almacenamiento externo privado, no disco local | Aceptada | 2026-11-21 |
 | [ADR-0029](ADR-0029-modelo-de-datos-de-retroalimentacion.md) | Modelo de datos de retroalimentación: tablas propias y CSAT en Ventas | Aceptada | 2026-11-21 |
 | [ADR-0030](ADR-0030-rabbitmq-como-mecanismo-asincrono-del-outbox.md) | RabbitMQ en CloudAMQP como mecanismo asíncrono del outbox, con consumidor en un proceso aparte | Aceptada | 2026-11-24 |
-| [ADR-0031](ADR-0031-api-gateway-kong-oss.md) | Kong OSS en modo DB-less como API Gateway delante del backend | Aceptada | 2026-11-26 |
+| [ADR-0031](ADR-0031-api-gateway-kong-oss.md) | Kong OSS en modo DB-less como API Gateway delante del backend; enmendado con Kong Konnect (API Management) | Aceptada; enmendada 2026-12-09 | 2026-11-26 |
 | [ADR-0032](ADR-0032-pipeline-ci-por-alcance.md) | Pipeline de CI por alcance, costo y evidencia | Aceptada; ejecución full desde ADR-0033 | 2026-11-27 |
 | [ADR-0033](ADR-0033-pipeline-full-en-cada-run.md) | Pipeline full en cada run | Aceptada | 2026-11-27 |
 | [ADR-0034](ADR-0034-observabilidad-y-alertas.md) | Observabilidad y alertas mínimas del Canal Chatbot | Propuesta | 2026-11-29 |

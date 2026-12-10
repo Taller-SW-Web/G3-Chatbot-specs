@@ -2,57 +2,43 @@
   "pantalla": "carrito",
   "viewport": "390x844",
   "url": "https://g3-chatbot-frontend.vercel.app/carrito",
-  "fecha": "2026-12-06T06:15:40.378Z",
-  "commit": "d979c6f",
+  "fecha": "2026-12-10T03:53:04.804Z",
+  "commit": "89016a2",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
   "contexto": {
     "g6": "operativo",
-    "itemEnStore": 1,
-    "apiCarrito": {
-      "status": 200,
-      "lineas": 1,
-      "subtotal": 229
-    },
-    "textoUI": "CARRITO |  | INICIAR SESIÓN |  | Tu carrito está vacío. Prueba con Ver ofertas o Buscar productos.",
-    "nota": "El ítem existe en el carrito anónimo (store y API), pero /carrito renderiza el estado vacío."
-  },
-  "herramientas": {
-    "axeCore": "4.11.4",
-    "atAxeCorePlaywright": "4.11.0",
-    "playwright": "1.65.1"
-  },
-  "tags": [
-    "wcag2a",
-    "wcag2aa",
-    "wcag21a",
-    "wcag21aa",
-    "wcag22aa",
-    "best-practice"
-  ],
-  "totals": {
-    "critical": 0,
-    "serious": 0,
-    "moderate": 1,
-    "minor": 0,
-    "passes": 28,
-    "incomplete": 0
+    "lineas": 1,
+    "descuento": "S/ 49.10"
   },
   "violations": [
     {
       "id": "page-has-heading-one",
       "impact": "moderate",
-      "help": "Page should contain a level-one heading",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright",
       "tags": [
         "cat.semantics",
         "best-practice"
       ],
+      "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+      "help": "Page should contain a level-one heading",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=axeAPI",
       "nodes": [
         {
+          "any": [],
+          "all": [
+            {
+              "id": "page-has-heading-one",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "moderate",
+              "message": "Page must have a level-one heading"
+            }
+          ],
+          "none": [],
+          "impact": "moderate",
+          "html": "<html lang=\"es\" class=\"h-full giF-bG_variable REcmnW_variable\">",
           "target": [
             "html"
           ],
-          "html": "<html lang=\"es\" class=\"h-full giF-bG_variable REcmnW_variable\">",
           "failureSummary": "Fix all of the following:\n  Page must have a level-one heading"
         }
       ]

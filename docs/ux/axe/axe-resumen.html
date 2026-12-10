@@ -1,93 +1,70 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>axe — G3 Chatbot frontend (d979c6f, G6 operativo, 2026-12-06)</title>
+<html lang="es"><head><meta charset="utf-8"><title>axe — evidencia UI/UX</title>
 <style>
-  :root { color-scheme: light; }
-  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #f7f7f5; color: #1b1812; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .meta { color: #495057; margin: 0 0 20px; }
-  .resumen { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-  .caja { background: #fff; border: 1px solid #ddd9cf; border-radius: 10px; padding: 10px 16px; min-width: 96px; }
-  .caja b { display: block; font-size: 22px; }
-  .critical b { color: #b00020; } .serious b { color: #c2410c; } .moderate b { color: #8a6d00; } .minor b { color: #495057; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #ddd9cf; border-radius: 10px; overflow: hidden; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eeeae2; vertical-align: top; }
-  th { background: #f1efe8; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
-  td.num { text-align: center; font-variant-numeric: tabular-nums; }
-  tr.fila.falla td { background: #fff7f5; }
-  .regla { margin: 0 0 10px; font-size: 13px; }
-  .regla ul { margin: 4px 0 4px 16px; padding: 0; }
-  .regla code { background: #f4f2ea; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
-  .tag { font-size: 11px; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; color: #fff; }
-  .tag.critical { background: #b00020; } .tag.serious { background: #c2410c; } .tag.moderate { background: #8a6d00; } .tag.minor { background: #6c757d; }
-  .ok { color: #1f7a3d; font-weight: 600; }
-  details { margin-top: 6px; font-size: 13px; }
-  footer { margin-top: 20px; color: #495057; font-size: 13px; }
-</style>
-</head>
-<body>
-<h1>Reporte axe — pantallas públicas del Canal Chatbot (G6 operativo)</h1>
-<p class="meta">Frontend desplegado en <code>https://g3-chatbot-frontend.vercel.app/</code> · commit <code>d979c6f</code> · G6 con catálogo y promociones reales · capturado el 2026-12-06 (01:0x–01:4x America/Lima) · axe-core 4.11.4 con etiquetas WCAG 2.0/2.1/2.2 A y AA + best-practice.</p>
-<div class="resumen">
-  <div class="caja critical"><b>0</b>critical</div>
-  <div class="caja serious"><b>3</b>serious</div>
-  <div class="caja moderate"><b>8</b>moderate</div>
-  <div class="caja minor"><b>0</b>minor</div>
-  <div class="caja"><b>18</b>corridas (pantalla × viewport)</div>
-</div>
-<table>
-  <thead><tr><th>Pantalla</th><th>Viewport</th><th>Crit.</th><th>Serio</th><th>Mod.</th><th>Menor</th><th>Hallazgos</th></tr></thead>
-  <tbody>
-<tr class="fila"><td><strong>buscar</strong></td><td>1440x900</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td><div class="regla"><strong>page-has-heading-one</strong> <span class="tag moderate">moderate</span><p>Page should contain a level-one heading</p><ul><li><code>["html"]</code> — Fix all of the following:
-  Page must have a level-one heading</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright">regla axe</a></div></td></tr>
-<tr class="fila"><td><strong>buscar</strong></td><td>390x844</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td><div class="regla"><strong>page-has-heading-one</strong> <span class="tag moderate">moderate</span><p>Page should contain a level-one heading</p><ul><li><code>["html"]</code> — Fix all of the following:
-  Page must have a level-one heading</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright">regla axe</a></div></td></tr>
-<tr class="fila"><td><strong>carrito</strong></td><td>1440x900</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td><div class="regla"><strong>page-has-heading-one</strong> <span class="tag moderate">moderate</span><p>Page should contain a level-one heading</p><ul><li><code>["html"]</code> — Fix all of the following:
-  Page must have a level-one heading</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright">regla axe</a></div></td></tr>
-<tr class="fila"><td><strong>carrito</strong></td><td>390x844</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td><div class="regla"><strong>page-has-heading-one</strong> <span class="tag moderate">moderate</span><p>Page should contain a level-one heading</p><ul><li><code>["html"]</code> — Fix all of the following:
-  Page must have a level-one heading</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright">regla axe</a></div></td></tr>
-<tr class="fila falla"><td><strong>chat</strong></td><td>1440x900</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td><div class="regla"><strong>page-has-heading-one</strong> <span class="tag moderate">moderate</span><p>Page should contain a level-one heading</p><ul><li><code>["html"]</code> — Fix all of the following:
-  Page must have a level-one heading</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright">regla axe</a></div><div class="regla"><strong>target-size</strong> <span class="tag serious">serious</span><p>All touch targets must be 24px large, or leave sufficient space</p><ul><li><code>["button[aria-label=\"Agregar adidas Duramo SL\"]"]</code> — Fix any of the following:
-  Target has insufficient size because it is partially obscured (smallest space is 32px by 10.5px, should be at least 24px by 24px)
-  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 9.6px instead of at least 24px.</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/target-size?application=playwright">regla axe</a></div></td></tr>
-<tr class="fila"><td><strong>chat</strong></td><td>390x844</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td><div class="regla"><strong>page-has-heading-one</strong> <span class="tag moderate">moderate</span><p>Page should contain a level-one heading</p><ul><li><code>["html"]</code> — Fix all of the following:
-  Page must have a level-one heading</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright">regla axe</a></div></td></tr>
-<tr class="fila"><td><strong>chat-error</strong></td><td>1440x900</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["input[placeholder=\"tucorreo@ejemplo.com\"]"]</code></li><li><code>[".pr-12"]</code></li><li><code>[".py-3"]</code></li><li><code>[".font-semibold"]</code></li></ul></div></details></td></tr>
-<tr class="fila"><td><strong>chat-error</strong></td><td>390x844</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["input[placeholder=\"tucorreo@ejemplo.com\"]"]</code></li><li><code>[".pr-12"]</code></li><li><code>[".py-3"]</code></li><li><code>[".font-semibold"]</code></li></ul></div></details></td></tr>
-<tr class="fila"><td><strong>checkout-sin-sesion</strong></td><td>1440x900</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["input[placeholder=\"tucorreo@ejemplo.com\"]"]</code></li><li><code>[".pr-12"]</code></li><li><code>[".hover\\:bg-action-primary-hover"]</code></li><li><code>[".underline.text-left[type=\"button\"]"]</code></li></ul></div></details></td></tr>
-<tr class="fila"><td><strong>checkout-sin-sesion</strong></td><td>390x844</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["input[placeholder=\"tucorreo@ejemplo.com\"]"]</code></li><li><code>[".pr-12"]</code></li><li><code>[".hover\\:bg-action-primary-hover"]</code></li><li><code>[".underline.text-left[type=\"button\"]"]</code></li></ul></div></details></td></tr>
-<tr class="fila falla"><td><strong>home</strong></td><td>1440x900</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td><div class="regla"><strong>page-has-heading-one</strong> <span class="tag moderate">moderate</span><p>Page should contain a level-one heading</p><ul><li><code>["html"]</code> — Fix all of the following:
-  Page must have a level-one heading</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright">regla axe</a></div><div class="regla"><strong>target-size</strong> <span class="tag serious">serious</span><p>All touch targets must be 24px large, or leave sufficient space</p><ul><li><code>[".w-6"]</code> — Fix any of the following:
-  Target has insufficient size (24px by 8px, should be at least 24px by 24px)
-  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px.</li><li><code>[".w-2.bg-border-default.h-2:nth-child(2)"]</code> — Fix any of the following:
-  Target has insufficient size (8px by 8px, should be at least 24px by 24px)
-  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.</li><li><code>[".w-2.bg-border-default.h-2:nth-child(3)"]</code> — Fix any of the following:
-  Target has insufficient size (8px by 8px, should be at least 24px by 24px)
-  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/target-size?application=playwright">regla axe</a></div><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>[".px-2\\.5"]</code></li><li><code>[".text-\\[28px\\]"]</code></li><li><code>[".text-action-primary"]</code></li><li><code>["span[data-testid=\"banner-promocion\"]"]</code></li><li><code>[".text-text-inverse-soft"]</code></li><li><code>[".mt-1"]</code></li><li><code>[".bottom-2"]</code></li></ul></div></details></td></tr>
-<tr class="fila falla"><td><strong>home</strong></td><td>390x844</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td><div class="regla"><strong>page-has-heading-one</strong> <span class="tag moderate">moderate</span><p>Page should contain a level-one heading</p><ul><li><code>["html"]</code> — Fix all of the following:
-  Page must have a level-one heading</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright">regla axe</a></div><div class="regla"><strong>target-size</strong> <span class="tag serious">serious</span><p>All touch targets must be 24px large, or leave sufficient space</p><ul><li><code>[".w-6"]</code> — Fix any of the following:
-  Target has insufficient size (24px by 8px, should be at least 24px by 24px)
-  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 20px instead of at least 24px.</li><li><code>[".w-2.bg-border-default.h-2:nth-child(2)"]</code> — Fix any of the following:
-  Target has insufficient size (8px by 8px, should be at least 24px by 24px)
-  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.</li><li><code>[".w-2.bg-border-default.h-2:nth-child(3)"]</code> — Fix any of the following:
-  Target has insufficient size (8px by 8px, should be at least 24px by 24px)
-  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px.</li></ul><a href="https://dequeuniversity.com/rules/axe/4.11/target-size?application=playwright">regla axe</a></div><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>[".px-2\\.5"]</code></li><li><code>[".text-\\[28px\\]"]</code></li><li><code>[".text-action-primary"]</code></li><li><code>["span[data-testid=\"banner-promocion\"]"]</code></li><li><code>[".text-text-inverse-soft"]</code></li><li><code>[".mt-1"]</code></li><li><code>[".bottom-2"]</code></li></ul></div></details></td></tr>
-<tr class="fila"><td><strong>login</strong></td><td>1440x900</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["input[placeholder=\"tucorreo@ejemplo.com\"]"]</code></li><li><code>[".pr-12"]</code></li><li><code>[".hover\\:bg-action-primary-hover"]</code></li><li><code>[".text-left.underline[type=\"button\"]"]</code></li></ul></div></details></td></tr>
-<tr class="fila"><td><strong>login</strong></td><td>390x844</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["input[placeholder=\"tucorreo@ejemplo.com\"]"]</code></li><li><code>[".pr-12"]</code></li><li><code>[".hover\\:bg-action-primary-hover"]</code></li><li><code>[".text-left.underline[type=\"button\"]"]</code></li></ul></div></details></td></tr>
-<tr class="fila"><td><strong>pedidos-sin-sesion</strong></td><td>1440x900</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["input[placeholder=\"tucorreo@ejemplo.com\"]"]</code></li><li><code>[".pr-12"]</code></li><li><code>[".hover\\:bg-action-primary-hover"]</code></li><li><code>[".underline.text-left[type=\"button\"]"]</code></li></ul></div></details></td></tr>
-<tr class="fila"><td><strong>pedidos-sin-sesion</strong></td><td>390x844</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["input[placeholder=\"tucorreo@ejemplo.com\"]"]</code></li><li><code>[".pr-12"]</code></li><li><code>[".hover\\:bg-action-primary-hover"]</code></li><li><code>[".underline.text-left[type=\"button\"]"]</code></li></ul></div></details></td></tr>
-<tr class="fila"><td><strong>registro</strong></td><td>1440x900</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["label[for=\"reg-nombres\"]"]</code></li><li><code>["#reg-nombres"]</code></li><li><code>["label[for=\"reg-apellidos\"]"]</code></li><li><code>["#reg-apellidos"]</code></li><li><code>["label[for=\"reg-correo\"]"]</code></li><li><code>["#reg-correo"]</code></li><li><code>["label[for=\"reg-celular\"]"]</code></li><li><code>["#reg-celular"]</code></li><li><code>["#reg-celular-ayuda"]</code></li><li><code>["label[for=\"reg-contrasena\"]"]</code></li><li><code>["#reg-contrasena"]</code></li><li><code>[".transition-colors.duration-150.text-text-secondary"]</code></li><li><code>["label[for=\"reg-confirmar\"]"]</code></li><li><code>["#reg-confirmar"]</code></li></ul></div></details></td></tr>
-<tr class="fila"><td><strong>registro</strong></td><td>390x844</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><span class="ok">Sin violaciones</span><details><summary>1 incompleta(s)</summary><div class="regla"><strong>color-contrast</strong> <span class="tag serious">serious</span> Elements must meet minimum color contrast ratio thresholds<ul><li><code>["label[for=\"reg-nombres\"]"]</code></li><li><code>["#reg-nombres"]</code></li><li><code>["label[for=\"reg-apellidos\"]"]</code></li><li><code>["#reg-apellidos"]</code></li><li><code>["label[for=\"reg-correo\"]"]</code></li><li><code>["#reg-correo"]</code></li><li><code>["label[for=\"reg-celular\"]"]</code></li><li><code>["#reg-celular"]</code></li><li><code>["#reg-celular-ayuda"]</code></li><li><code>["label[for=\"reg-contrasena\"]"]</code></li><li><code>["#reg-contrasena"]</code></li><li><code>[".transition-colors.duration-150.text-text-secondary"]</code></li><li><code>["label[for=\"reg-confirmar\"]"]</code></li></ul></div></details></td></tr>
-  </tbody>
-</table>
-<footer>
-  <p>Los totales cuentan reglas, no nodos: una regla puede afectar varios elementos. La columna “Hallazgos” lista cada regla con sus nodos.</p>
-  <p><strong>serious: todos son <code>target-size</code> (WCAG 2.5.8).</strong> Home: los tres indicadores del carrusel de banners miden 24×8 y 8×8 px (espaciado seguro 20 px y 4 px). Chat a 1440: el botón “+” del carrusel queda parcialmente tapado por el compositor fijo (32×10,5 px visibles). Son defectos reales que solo aparecen con contenido real; requieren fix de código y no se corrigieron en esta evidencia.</p>
-  <p>Los <em>moderate</em> son <code>page-has-heading-one</code> (best-practice, no AA): la app usa <code>h2</code> para los títulos y no tiene <code>h1</code>.</p>
-  <p>Los <em>incomplete</em> son contrastes que axe no puede resolver dentro del modal (fondo translúcido); se midieron a mano en <code>../verificacion/contraste.json</code>.</p>
-</footer>
-</body>
-</html>
+body{font-family:system-ui,sans-serif;margin:24px;color:#1b1812}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #dee2e6;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f3f5}
+.ok{color:#1e7e34;font-weight:700}.bad{color:#c92a2a;font-weight:700}
+</style></head><body>
+<h1>axe — evidencia UI/UX</h1>
+<p>Generado desde los JSON de <code>docs/ux/axe/</code>. Etiquetas: wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice.</p>
+<p><strong>Total:</strong> critical 0, serious 0, moderate 10, minor 0.</p>
+<table><thead><tr><th>Pantalla</th><th>Viewport</th><th>Fecha</th><th>Commit</th><th>critical</th><th>serious</th><th>moderate</th><th>minor</th><th>Reglas</th></tr></thead><tbody>
+<tr><td>buscar</td><td>1440x900</td><td>2026-12-06T07:47:26.862Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>buscar</td><td>390x844</td><td>2026-12-06T07:46:10.652Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>carrito</td><td>1440x900</td><td>2026-12-10T03:53:41.020Z</td><td>89016a2</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>carrito</td><td>390x844</td><td>2026-12-10T03:53:04.804Z</td><td>89016a2</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>chat</td><td>1440x900</td><td>2026-12-06T07:47:23.687Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>chat</td><td>390x844</td><td>2026-12-06T07:46:07.538Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>chat-error</td><td>1440x900</td><td>2026-12-06T07:47:29.631Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>chat-error</td><td>390x844</td><td>2026-12-06T07:46:13.431Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>checkout-sin-sesion</td><td>1440x900</td><td>2026-12-06T07:47:35.180Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>0</td><td>0</td><td>—</td></tr>
+<tr><td>checkout-sin-sesion</td><td>390x844</td><td>2026-12-06T07:46:19.322Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>0</td><td>0</td><td>—</td></tr>
+<tr><td>home</td><td>1440x900</td><td>2026-12-06T07:46:31.071Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>home</td><td>390x844</td><td>2026-12-06T07:45:14.640Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>1</td><td>0</td><td>page-has-heading-one (moderate, 1)</td></tr>
+<tr><td>login</td><td>1440x900</td><td>2026-12-06T07:47:31.518Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>0</td><td>0</td><td>—</td></tr>
+<tr><td>login</td><td>390x844</td><td>2026-12-06T07:46:15.295Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>0</td><td>0</td><td>—</td></tr>
+<tr><td>pedidos-sin-sesion</td><td>1440x900</td><td>2026-12-06T07:47:37.849Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>0</td><td>0</td><td>—</td></tr>
+<tr><td>pedidos-sin-sesion</td><td>390x844</td><td>2026-12-06T07:46:22.053Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>0</td><td>0</td><td>—</td></tr>
+<tr><td>registro</td><td>1440x900</td><td>2026-12-06T07:47:32.822Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>0</td><td>0</td><td>—</td></tr>
+<tr><td>registro</td><td>390x844</td><td>2026-12-06T07:46:16.570Z</td><td>c1e241f</td>
+<td class="ok">0</td><td class="ok">0</td>
+<td>0</td><td>0</td><td>—</td></tr>
+</tbody></table>
+<p><strong>Criterio:</strong> 0 critical y 0 serious. Los <code>page-has-heading-one</code> son best-practice (h2 sin h1) y no son AA.</p>
+</body></html>

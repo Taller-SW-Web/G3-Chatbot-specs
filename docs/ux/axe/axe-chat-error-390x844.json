@@ -2,8 +2,8 @@
   "pantalla": "chat-error",
   "viewport": "390x844",
   "url": "https://g3-chatbot-frontend.vercel.app/chat/00000000-0000-7000-8000-000000000000",
-  "fecha": "2026-12-06T06:05:58.627Z",
-  "commit": "d979c6f",
+  "fecha": "2026-12-06T07:46:13.431Z",
+  "commit": "c1e241f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
   "contexto": {
     "g6": "operativo"
@@ -24,43 +24,31 @@
   "totals": {
     "critical": 0,
     "serious": 0,
-    "moderate": 0,
+    "moderate": 1,
     "minor": 0,
-    "passes": 35,
-    "incomplete": 1
+    "passes": 30,
+    "incomplete": 0
   },
-  "violations": [],
-  "incomplete": [
+  "violations": [
     {
-      "id": "color-contrast",
-      "impact": "serious",
-      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "help": "Page should contain a level-one heading",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/page-has-heading-one?application=playwright",
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
       "nodes": [
         {
           "target": [
-            "input[placeholder=\"tucorreo@ejemplo.com\"]"
+            "html"
           ],
-          "html": "<input placeholder=\"tucorreo@ejemplo.com\" aria-label=\"Correo\" autocomplete=\"email\" aria-invalid=\"false\" class=\"wf-input px-3 py-2.5...\" name=\"correo\" style=\"\">"
-        },
-        {
-          "target": [
-            ".pr-12"
-          ],
-          "html": "<input placeholder=\"********\" aria-label=\"Contraseña\" autocomplete=\"current-password\" class=\"wf-input w-full px-3...\" type=\"password\" name=\"password\" style=\"\">"
-        },
-        {
-          "target": [
-            ".py-3"
-          ],
-          "html": "<button type=\"submit\" class=\"wf-btn py-3 text-[12px] font-bold bg-action-primary text-surface-ink hover:bg-action-primary-hover active:scale-[0.98] transition-all duration-150 shadow-sm disabled:opacity-60\">ENTRAR</button>"
-        },
-        {
-          "target": [
-            ".font-semibold"
-          ],
-          "html": "<button type=\"button\" class=\"text-[12px] font-semibold underline text-text-secondary text-left\">¿No verificaste tu correo? Reenviar verificación</button>"
+          "html": "<html lang=\"es\" class=\"h-full giF-bG_variable REcmnW_variable\">",
+          "failureSummary": "Fix all of the following:\n  Page must have a level-one heading"
         }
       ]
     }
-  ]
+  ],
+  "incomplete": []
 }

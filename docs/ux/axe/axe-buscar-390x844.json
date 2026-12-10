@@ -2,17 +2,12 @@
   "pantalla": "buscar",
   "viewport": "390x844",
   "url": "https://g3-chatbot-frontend.vercel.app/buscar?q=adidas",
-  "fecha": "2026-12-06T06:15:53.872Z",
-  "commit": "d979c6f",
+  "fecha": "2026-12-06T07:46:10.652Z",
+  "commit": "c1e241f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
   "contexto": {
     "g6": "operativo",
-    "apiBuscar": {
-      "status": 200,
-      "results": 0
-    },
-    "textoUI": "BUSCAR CHATS |  | INICIAR SESIÓN | Buscar conversaciones | BUSCAR |  | Buscando conversaciones…",
-    "nota": "La búsqueda responde 200 con lista vacía y la UI se queda en 'Buscando conversaciones…'."
+    "textoUI": "BUSCAR CHATS |  | INICIAR SESIÓN | Buscar conversaciones | BUSCAR | adidas | Soy Botleta, un asistente virtual. Encontré 18 productos adidas; en pantalla puedes ver 10 con su pr | 2026-12-06T07:46:00."
   },
   "herramientas": {
     "axeCore": "4.11.4",

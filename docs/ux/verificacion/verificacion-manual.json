@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-06T06:19:38.491Z",
-  "commit": "d979c6f",
+  "fecha": "2026-12-06T07:48:29.643Z",
+  "commit": "c1e241f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
   "checks": {
     "teclado_home": [
@@ -37,19 +37,19 @@
       {
         "tag": "button",
         "label": "Banner 1: CHATBOT · Equípate para jugar",
-        "outline": "solid 3px rgb(27, 24, 18)",
+        "outline": "solid 3px rgb(67, 97, 238)",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "Banner 2: CHATBOT · Corre por más",
-        "outline": "solid 3px rgb(27, 24, 18)",
+        "outline": "solid 3px rgb(67, 97, 238)",
         "visibleFocus": true
       },
       {
         "tag": "button",
         "label": "Banner 3: CHATBOT · Completa tu entrenamiento",
-        "outline": "solid 3px rgb(27, 24, 18)",
+        "outline": "solid 3px rgb(67, 97, 238)",
         "visibleFocus": true
       },
       {
@@ -114,9 +114,7 @@
         "existe": true,
         "ariaLive": "polite",
         "ariaRelevant": "additions",
-        "ariaAtomic": null,
-        "ariaLabel": "Historial de la conversación",
-        "ariaBusy": null
+        "ariaLabel": "Historial de la conversación"
       },
       "crecioElLog": true,
       "mientras": {
@@ -168,21 +166,21 @@
         },
         {
           "label": "Banner 1: CHATBOT · Equípate para jugar",
-          "w": 24,
-          "h": 8,
-          "bajoAA": true
+          "w": 40,
+          "h": 24,
+          "bajoAA": false
         },
         {
           "label": "Banner 2: CHATBOT · Corre por más",
-          "w": 8,
-          "h": 8,
-          "bajoAA": true
+          "w": 24,
+          "h": 24,
+          "bajoAA": false
         },
         {
           "label": "Banner 3: CHATBOT · Completa tu entrenamiento",
-          "w": 8,
-          "h": 8,
-          "bajoAA": true
+          "w": 24,
+          "h": 24,
+          "bajoAA": false
         },
         {
           "label": "Ver todo",
@@ -274,21 +272,21 @@
         },
         {
           "label": "Banner 1: CHATBOT · Equípate para jugar",
-          "w": 24,
-          "h": 8,
-          "bajoAA": true
+          "w": 40,
+          "h": 24,
+          "bajoAA": false
         },
         {
           "label": "Banner 2: CHATBOT · Corre por más",
-          "w": 8,
-          "h": 8,
-          "bajoAA": true
+          "w": 24,
+          "h": 24,
+          "bajoAA": false
         },
         {
           "label": "Banner 3: CHATBOT · Completa tu entrenamiento",
-          "w": 8,
-          "h": 8,
-          "bajoAA": true
+          "w": 24,
+          "h": 24,
+          "bajoAA": false
         },
         {
           "label": "Ver todo",
@@ -395,7 +393,7 @@
       ]
     },
     "localstorage": {
-      "nota": "Estado persistido por zustand en un contexto anónimo del despliegue (clave g3-chat-storage).",
+      "nota": "Estado persistido por zustand tras agregar un ítem anónimo (clave g3-chat-storage).",
       "claves": [
         "accessToken",
         "expiraEn",
@@ -409,7 +407,7 @@
         "cliente",
         "ultimoPedido"
       ],
-      "version": 2
+      "carritoCount": 1
     },
     "contraste_manual": {
       "nota": "Medido sobre el DOM real; axe marca como incomplete los contrastes del modal por el fondo translúcido.",

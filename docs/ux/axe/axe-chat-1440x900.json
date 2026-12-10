@@ -1,16 +1,16 @@
 {
   "pantalla": "chat",
   "viewport": "1440x900",
-  "url": "https://g3-chatbot-frontend.vercel.app/chat/0b8f2246-397c-792a-a1b4-43ba0e064641",
-  "fecha": "2026-12-06T06:17:36.660Z",
-  "commit": "d979c6f",
+  "url": "https://g3-chatbot-frontend.vercel.app/chat/c1b123b2-4c98-7853-8130-533ba2a54f43",
+  "fecha": "2026-12-06T07:47:23.687Z",
+  "commit": "c1e241f",
   "deploy": "https://g3-chatbot-frontend.vercel.app",
   "contexto": {
     "g6": "operativo",
-    "conversacionId": "0b8f2246-397c-792a-a1b4-43ba0e064641",
+    "conversacionId": "c1b123b2-4c98-7853-8130-533ba2a54f43",
     "consulta": "adidas",
     "carruseles": 1,
-    "productosEnCarrusel": 10
+    "botonesAgregar": 10
   },
   "herramientas": {
     "axeCore": "4.11.4",
@@ -27,7 +27,7 @@
   ],
   "totals": {
     "critical": 0,
-    "serious": 1,
+    "serious": 0,
     "moderate": 1,
     "minor": 0,
     "passes": 34,
@@ -50,26 +50,6 @@
           ],
           "html": "<html lang=\"es\" class=\"h-full giF-bG_variable REcmnW_variable\">",
           "failureSummary": "Fix all of the following:\n  Page must have a level-one heading"
-        }
-      ]
-    },
-    {
-      "id": "target-size",
-      "impact": "serious",
-      "help": "All touch targets must be 24px large, or leave sufficient space",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/target-size?application=playwright",
-      "tags": [
-        "cat.sensory-and-visual-cues",
-        "wcag22aa",
-        "wcag258"
-      ],
-      "nodes": [
-        {
-          "target": [
-            "button[aria-label=\"Agregar adidas Duramo SL\"]"
-          ],
-          "html": "<button aria-label=\"Agregar adidas Duramo SL\" class=\"w-8 h-8 shrink-0 wf-btn flex items-center justify-center bg-action-primary text-surface-ink disabled:opacity-40 disabled:cursor-not-allowed\">",
-          "failureSummary": "Fix any of the following:\n  Target has insufficient size because it is partially obscured (smallest space is 32px by 10.5px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 9.6px instead of at least 24px."
         }
       ]
     }

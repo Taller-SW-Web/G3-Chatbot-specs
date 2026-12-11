@@ -98,7 +98,8 @@ El sistema DEBE (SHALL) mapear cada `code` de Seguridad a un mensaje claro, sin 
 #### Scenario: Correo no disponible
 - **DADO** un correo que ya tiene cuenta
 - **CUANDO** Seguridad responde `409 CORREO_NO_DISPONIBLE`
-- **ENTONCES** el formulario muestra el texto genérico "Si el correo es válido, recibirás un mensaje con los pasos a seguir" y ofrece "Iniciar sesión", sin afirmar que la cuenta existe
+- **ENTONCES** el registro muestra la misma pantalla de confirmación que un registro nuevo ("Revisa tu correo") con el correo enmascarado, sin estilo de error ni `role="alert"`, sin afirmar que la cuenta existe y ofreciendo "Ya verifiqué, iniciar sesión" y el reenvío
+- **Y** la respuesta visible (texto, estado de la pantalla y acciones) no permite distinguir un correo nuevo de uno existente (RN-IDE-07)
 
 #### Scenario: Errores de validación del servidor
 - **DADO** una respuesta `400 VALIDACION` con `errores[{campo, mensaje}]`

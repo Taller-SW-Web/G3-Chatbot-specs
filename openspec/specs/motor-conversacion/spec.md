@@ -57,11 +57,18 @@ Incluye:
 - Personalización basada en el historial de compras.
 - Entrenamiento o *fine-tuning* de modelos propios.
 - Edición o borrado de conversaciones desde la UI (solo archivado automático por inactividad).
+- Secciones de categorías y recomendaciones personalizadas en la pantalla de inicio: el Hito 6
+  mantiene banner, hasta 4 ofertas, chat y tres acciones rápidas (Requisito 2). Las secciones por
+  categoría y las recomendaciones basadas en el historial quedan como mejora posterior al Hito 6,
+  pendientes de decisión de producto y de revisión de privacidad (decisión D3, issue #169). El
+  defecto de Home que muestra una sola oferta se corrige en backend #338 y no amplía el alcance.
 
 ## Requirements
 
 ### Requirement: Conversaciones múltiples
 El sistema DEBE (SHALL) permitir crear una nueva conversación en cualquier momento, listar las conversaciones del cliente (o de la sesión anónima) ordenadas por actividad reciente, y buscar entre ellas desde una pantalla propia.
+
+El título de una conversación DEBE (SHALL) derivarse del primer mensaje del cliente de forma determinista, sin una llamada adicional al LLM: se quitan saludos y muletillas ("hola", "buenas", "quiero", "busco", "necesito", etc.), se recorta la puntuación de los extremos, se colapsan los espacios sobrantes y se trunca a 40 caracteres. Si no queda texto útil, el título es "Nueva conversación". El título se calcula después de la redacción de datos sensibles (Requisito 9), así que nunca contiene datos sensibles (RN-CNV-14), y es el mismo texto que usan el listado y la búsqueda de chats.
 
 *Trazabilidad: SPEC-05 · Requisito 1.*
 
@@ -79,6 +86,21 @@ El sistema DEBE (SHALL) permitir crear una nueva conversación en cualquier mome
 - **DADO** la barra lateral abierta
 - **CUANDO** el cliente pulsa "Buscar chats"
 - **ENTONCES** se navega a `SearchChatsPage` (ruta `/buscar`), con el campo "Buscar conversaciones" enfocado y la lista "Recientes" con título, vista previa y fecha de cada conversación
+
+#### Scenario: Título derivado de la intención del primer mensaje
+- **DADO** un cliente que inicia una conversación con "hola, busco zapatillas adidas para correr"
+- **CUANDO** se persiste su primer mensaje
+- **ENTONCES** el título queda "zapatillas adidas para correr" (sin saludos ni muletillas y con un máximo de 40 caracteres), sin una llamada adicional al LLM, y ese mismo título aparece en "Recientes" y en la búsqueda de chats
+
+#### Scenario: Primer mensaje sin contenido útil
+- **DADO** un primer mensaje como "hola, buenas"
+- **CUANDO** se deriva el título
+- **ENTONCES** se usa "Nueva conversación" en lugar de un título vacío o que solo conserva el saludo
+
+#### Scenario: Título sin datos sensibles
+- **DADO** un primer mensaje que contiene un número de tarjeta o un documento de identidad
+- **CUANDO** se deriva el título
+- **ENTONCES** el título contiene `[tarjeta oculta]`, `[documento oculto]` o el texto genérico, nunca el dato original (Requisito 9, RN-CNV-14)
 
 #### Scenario: Buscar por texto
 - **DADO** `SearchChatsPage`
@@ -109,12 +131,29 @@ El sistema DEBE (SHALL) permitir crear una nueva conversación en cualquier mome
 ### Requirement: Pantalla de inicio
 El sistema DEBE (SHALL) mostrar, al abrir la app o al no tener ninguna conversación activa, una pantalla que combine un banner de ofertas, un grid de productos en oferta, el campo de conversación y las acciones rápidas fijas "Ver ofertas", "Rastrear pedido" y "Ayuda con devolución".
 
-*Trazabilidad: SPEC-05 · Requisito 2.*
+El carrusel del banner de ofertas DEBE (SHALL) avanzar automáticamente cada 5–7 s, pausarse mientras el puntero está encima, un elemento del banner tiene el foco de teclado o el cliente lo toca, ofrecer un control visible de pausa/reanudar y NO DEBE (SHALL NOT) avanzar automáticamente cuando el sistema declara `prefers-reduced-motion: reduce`. Los indicadores manuales se conservan (WCAG 2.2.2 Pausar, detener, ocultar).
+
+*Trazabilidad: SPEC-05 · Requisito 2; decisión D1.*
 
 #### Scenario: Primera apertura
 - **DADO** un visitante que abre la app por primera vez
 - **CUANDO** carga `HomePage`
-- **ENTONCES** se muestran el banner de ofertas (carrusel con indicadores) alimentado por `GET /catalogo/promociones` (SPEC-08), un grid de hasta 4 productos en oferta obtenido con la búsqueda `soloOfertas=true` (SPEC-06), el campo de chat en la parte inferior y las tres acciones rápidas fijas, sin necesidad de sesión
+- **ENTONCES** se muestran el banner de ofertas (carrusel con avance automático, control de pausa e indicadores) alimentado por `GET /catalogo/promociones` (SPEC-08), un grid de hasta 4 productos en oferta obtenido con la búsqueda `soloOfertas=true` (SPEC-06), el campo de chat en la parte inferior y las tres acciones rápidas fijas, sin necesidad de sesión
+
+#### Scenario: Avance automático del carrusel de ofertas
+- **DADO** `HomePage` con más de una promoción vigente
+- **CUANDO** el cliente no interactúa con el banner
+- **ENTONCES** el carrusel avanza a la siguiente promoción cada 5–7 s, los indicadores reflejan la posición actual y el control de pausa/reanudar queda visible
+
+#### Scenario: El carrusel se detiene mientras hay interacción
+- **DADO** el carrusel avanzando
+- **CUANDO** el puntero entra al banner, un elemento recibe el foco de teclado o el cliente lo toca
+- **ENTONCES** el avance automático se pausa mientras dure la interacción y se reanuda al salir, salvo que el cliente lo haya pausado con el control
+
+#### Scenario: Movimiento reducido
+- **DADO** un dispositivo que declara `prefers-reduced-motion: reduce`
+- **CUANDO** carga `HomePage`
+- **ENTONCES** el carrusel no avanza solo y solo cambia con los indicadores o el control; los indicadores siguen visibles
 
 #### Scenario: Promociones no disponibles
 - **DADO** que `GET /catalogo/promociones` (SPEC-08) todavía no está disponible (Hito 3), falla o no devuelve promociones vigentes
@@ -673,3 +712,9 @@ La capacidad se considera correctamente implementada cuando:
 - Todos los escenarios definidos se cumplen.
 - Los requisitos no funcionales aplicables se cumplen (precisión de intención ≥ 90 % en CI).
 - No se han incorporado funcionalidades fuera del alcance.
+
+## Decisiones
+
+- **D1 — Avance automático del carrusel de ofertas (2026-12-11).** El carrusel del banner de `HomePage` avanza solo cada 5–7 s, se pausa con hover, foco de teclado y toque, ofrece un control visible de pausa/reanudar y no avanza cuando el sistema declara `prefers-reduced-motion: reduce`; los indicadores manuales se mantienen (WCAG 2.2.2). **Aprobada:** 2026-12-11. **Issues:** #163. **Implementación:** pendiente en `G3-Chatbot-frontend`.
+- **D2 — Título derivado de la intención, sin llamada extra al LLM (2026-12-11).** El título se deriva del primer mensaje del cliente de forma determinista: se quitan saludos y muletillas, se recorta la puntuación de los extremos, se colapsan los espacios sobrantes y se trunca a 40 caracteres; si no queda texto útil, se usa "Nueva conversación". No hay una segunda llamada al LLM y el cálculo ocurre después de la redacción de datos sensibles (RN-CNV-14). **Aprobada:** 2026-12-11. **Issues:** #164.
+- **D3 — Alcance de la pantalla de inicio en el Hito 6 (2026-12-11).** Home se mantiene como banner + hasta 4 ofertas + chat + tres acciones rápidas. Las secciones por categoría y las recomendaciones personalizadas quedan fuera del Hito 6, pendientes de decisión de producto y de revisión de privacidad; el defecto de Home que muestra una sola oferta se corrige en backend #338 y no amplía el alcance. **Aprobada:** 2026-12-11. **Issues:** #169.

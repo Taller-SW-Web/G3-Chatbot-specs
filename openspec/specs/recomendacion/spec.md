@@ -33,6 +33,9 @@ Incluye:
 - Recomendación basada en el historial de compras o en el comportamiento de otros usuarios.
 - Configuración de reglas de cross-sell: es responsabilidad de Productos (SPEC-007).
 - Recomendación de tallas por medidas corporales.
+- Recomendaciones personalizadas en la pantalla de inicio a partir del historial de conversación o de
+  compras: quedan fuera del Hito 6, pendientes de decisión de producto y de revisión de privacidad
+  (decisión D3 de [`motor-conversacion`](../motor-conversacion/spec.md), issue #169).
 
 ## Requirements
 

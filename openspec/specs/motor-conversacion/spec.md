@@ -544,7 +544,7 @@ El sistema DEBE (SHALL) exponer al LLM exactamente las 29 herramientas de la tab
 Reglas del catálogo:
 
 - Los argumentos marcados con `*` son obligatorios; el resto son opcionales. Los esquemas usan `extra="forbid"`: un argumento que no está en la tabla invalida la llamada.
-- `pedidoId`, `codigoSeguimiento` y `devolucionId` son opacos: se reenvían tal como los entrega el módulo dueño, sin validarlos ni transformarlos localmente.
+- `pedidoId`, `codigoSeguimiento` y `devolucionId` son opacos: se reenvían tal como los entrega el módulo dueño, sin transformarlos localmente. Excepción: `consultar_pedidos` y `consultar_seguimiento` validan la *forma* de `pedidoId` (`PED-AAAA-ALNUM` o UUID) antes de llamar a Ventas; si no coincide, piden el número correcto y ofrecen "Ver mis pedidos" sin llamar a Ventas. Un `pedidoId` que sí coincide se reenvía verbatim, sin normalizar mayúsculas ni guiones.
 - Ninguna herramienta de lectura inventa datos. Si el módulo dueño no responde, se devuelve el código de indisponibilidad de su spec (`SERVICIO_NO_DISPONIBLE`, `MODULO_NO_DISPONIBLE` o el definido por la capacidad) con el texto de reintento; no se completa el bloque con datos locales salvo el respaldo documentado en SPEC-20 y SPEC-22.
 - `silenciar_complementos` solo modifica la memoria de trabajo de la conversación; no devuelve bloques ni requiere sesión, y su efecto se conserva hasta que el cliente pida ver complementos otra vez (SPEC-07 · Requisito 3).
 - `preparar_reclamo` y `preparar_devolucion` no registran nada: devuelven el formulario prellenado y el envío ocurre solo con el botón dedicado (SPEC-19 · Requisito 2; SPEC-21 · Requisito 4).

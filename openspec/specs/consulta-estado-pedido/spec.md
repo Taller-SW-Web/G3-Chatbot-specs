@@ -67,6 +67,12 @@ El filtro `desde`/`hasta` aplica solo a las pestañas de pedidos de `OrderHistor
 - **CUANDO** se consulta
 - **ENTONCES** se obtiene `GET /pedidos/PED-2026-00891` y se muestra su estado si pertenece al cliente
 
+#### Scenario: Número con formato inválido
+- **DADO** un `pedidoId` que no tiene la forma `PED-AAAA-ALNUM` ni UUID (por ejemplo "RN-SGT-03")
+- **CUANDO** el cliente lo consulta desde el chat con sesión iniciada
+- **ENTONCES** el asistente pide el número correcto con la acción "Ver mis pedidos" sin llamar a Ventas y sin responder "no pude consultar"
+- **Y** si Ventas rechaza un identificador bien formado por validación (`400`/`422`), se aplica el mismo reprompt de formato inválido, no RN-SGT-03
+
 #### Scenario: Pedido de otro cliente o inexistente
 - **DADO** un número que no existe o que pertenece a otro cliente
 - **CUANDO** se consulta

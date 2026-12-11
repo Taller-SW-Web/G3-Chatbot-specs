@@ -614,8 +614,8 @@ El estado del pedido lo decide **Ventas**. Cuando el pedido está `DESPACHADO`, 
 | `DESPACHADO` | `FALLIDO` | No entregado, regresando al centro |
 | `DESPACHADO` | `PENDIENTE_ASIGNACION` (reprogramado) | Entrega reprogramada para {fecha} |
 | `DESPACHADO` | `DEVUELTO_A_ORIGEN` | Devuelto al centro de despacho (te contactaremos) |
-| `ENTREGADO` | `ENTREGADO` | Entregado el {fecha} |
-| `ANULADO` | `CANCELADO` o — | Anulado el {fecha} (ver §4.1) |
+| `ENTREGADO` | `ENTREGADO` | Entregado (la fecha y hora van en `hitos[]`) |
+| `ANULADO` | `CANCELADO` o — | Anulado (ver §4.1) |
 
 ### 4.1 Contrato de un pedido `ANULADO`
 
@@ -623,7 +623,7 @@ Ventas solo publica el motivo en `historialEstados[estado=ANULADO].motivo` (text
 
 | Campo | Regla |
 |---|---|
-| Etiqueta | "Anulado el {fecha}", con la fecha del último hito `ANULADO` del historial; si el historial no trae fecha, "Anulado". |
+| Etiqueta | "Anulado". La fecha del último hito `ANULADO` viaja en `historial[].fecha` y el cliente la formatea en hora de Lima para el aviso; el backend nunca concatena un timestamp ISO en la etiqueta. |
 | `motivoAnulacion` | Solo si el `motivo` está en la lista conocida: `STOCK_NO_DISPONIBLE` y los códigos de `MotivoAnulacion` de Ventas (`PAGO_NO_COMPLETADO`, `ERROR_SELECCION_PRODUCTO`, `ARREPENTIMIENTO_COMPRA`, `SOLICITUD_CLIENTE`, `ERROR_DATOS_ENVIO` y `DUPLICADO`). Un motivo desconocido o de texto libre produce `null`. |
 | `reembolso` | "Se procesará el reembolso al medio de pago original." solo con evidencia de pago (`pago.estado` `CONFIRMADO` o `PAGADO` en `historialEstados`); sin evidencia de pago es `null`. |
 | Mensajes | Con motivo de stock y pago: "Tu pedido fue anulado por falta de stock. Se procesará el reembolso al medio de pago original."; con stock sin pago: "Tu pedido fue anulado por falta de stock."; con motivo desconocido: "Tu pedido fue anulado." |

@@ -2,6 +2,8 @@
 
 > Pendiente de la tarea H2-08 de [`odd/tasks/hito-2.md`](../odd/tasks/hito-2.md). Documenta las tres interacciones con las que el cliente opina sobre su experiencia, tal como las define SPEC-24 ([`retroalimentacion-cliente`](../openspec/specs/retroalimentacion-cliente/spec.md) y su [`design.md`](../openspec/specs/retroalimentacion-cliente/design.md)). No agrega comportamiento: si algo cambia, se cambia primero en la spec.
 
+> **Layout vigente (2026-12-10, #173):** la app ocupa el viewport (pantalla completa) con un ancho máximo de lectura de 1200 px. Las menciones al marco móvil de 430 px son referencia de wireframe, no el layout de producción (ver [`design-system.md`](design-system.md) §10).
+
 Diseño visual: [archivo de Figma del chatbot](https://www.figma.com/design/RjFXUJR82LQ2vSd6UP2xEj/Chatbot). SPEC-24 no referencia nodos concretos de Figma, por eso se enlaza el archivo general. Los tokens, componentes y reglas de accesibilidad citados abajo están en [`docs/design-system.md`](design-system.md).
 
 **Fuente de las propuestas 2 y 3.** El cambio [`ajustar-calificacion-compra-y-entrega`](../openspec/changes/archive/2026-10-16-ajustar-calificacion-compra-y-entrega/proposal.md), archivado el 2026-10-16, separó la calificación tras el pago en dos requisitos que ya están en el `spec.md` de SPEC-24:
@@ -63,7 +65,7 @@ Reglas comunes a las tres:
 **Mobile-first.**
 - La fila va bajo la burbuja del bot, que es blanca, alineada a la izquierda y con `max-w-[85%]` (§7).
 - Usa la separación ícono-texto de 8 px y la escala de espaciado de 4 px (§4.1).
-- Los controles están pensados para el marco móvil de hasta 430 px (§10).
+- Los controles están pensados para mobile-first; en escritorio la app ocupa el viewport con un ancho máximo de lectura de 1200 px (design-system §10).
 
 **Correspondencia con SPEC-24.**
 - Requisito 1 "Reacciones rápidas tras un bloque de respuesta", escenarios "Reacción positiva", "Cambiar de reacción", "Copiar el texto de la respuesta" y "Registro falla".
@@ -165,7 +167,7 @@ Reglas comunes a las tres:
 - `prefers-reduced-motion` desactiva `sheet-up`.
 
 **Mobile-first.**
-- El popup es una hoja inferior dentro del marco móvil de hasta 430 px (§10).
+- El popup es una hoja inferior anclada al borde inferior del viewport; en escritorio se centra en la columna de lectura de hasta 1200 px (design-system §10).
 - "Enviar calificación" usa el botón primario naranja y "Ahora no" un estilo secundario (§5.1).
 - Los títulos en Oswald solo se usan si el popup lleva un H3 (§3.1).
 

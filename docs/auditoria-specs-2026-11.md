@@ -247,3 +247,21 @@ son deuda documental y una mejora conversacional fuera de las 24 capabilities. S
 > El BFF expone `motivoAnulacion` y `reembolso`; la UI muestra "Anulado el {fecha}", el motivo saneado
 > y el aviso de reembolso solo cuando hay evidencia de pago. Backend #269 · `18c833c`; frontend #193;
 > issues #182 y #143 cerradas.
+
+> [!note] Decisiones 2026-12-11 — QA del Hito 6 (issues #163–#166, #168, #169 y frontend #254)
+> Los owners resolvieron las observaciones de las pruebas funcionales del Hito 6 (2026-12-09) y el
+> resultado quedó registrado en las specs, no solo en los issues. Resumen:
+>
+> | Issue | Decisión | Spec |
+> |---|---|---|
+> | #163 | El carrusel de banners de Home avanza solo cada 5–7 s, se pausa con hover, foco y toque, tiene control de pausa y no avanza con `prefers-reduced-motion: reduce` (WCAG 2.2.2) | `motor-conversacion` D1 |
+> | #164 | El título se deriva del primer mensaje de forma determinista (sin saludos ni muletillas, máx. 40 caracteres, sin LLM) y después de la redacción de datos sensibles | `motor-conversacion` D2 |
+> | #165 | 👍/👎 solo en la última respuesta del asistente; las anteriores conservan "Copiar" y su reacción como estado estático | `retroalimentacion-cliente` D6 |
+> | #166 | No se agrega "Deshacer" al vaciar el carrito: la salvaguarda es la confirmación de RN-CAR-11 | `gestion-carrito` D1 |
+> | #168 | El checkout muestra el cupón aplicado en solo lectura, con "Cambiar" hacia el carrito; no se aplica ni quita allí | `cupones` D1; `checkout-pago` D1 |
+> | #169 | Secciones por categoría y recomendaciones personalizadas en Home quedan fuera del Hito 6; el defecto de ofertas se corrige en backend #338 | `motor-conversacion` D3; `recomendacion` (fuera de alcance) |
+> | frontend #254 | "Crear reclamo" visible en la pestaña Reclamos y en el detalle de un pedido elegible (salvo `CREADO`); el chat sigue entrando por `preparar_reclamo` | `creacion-reclamo` D5 |
+>
+> **Seguimiento:** specs #167 es el issue de seguimiento de QA; no se reescribe como spec y lo cierra
+> el coordinador cuando todo el trabajo enlazado esté mergeado. El catálogo de reglas se actualizó
+> (RN-CNV-01, RN-CNV-34, RN-CNV-47, RN-CAR-11, RN-CHK-28, RN-RCL-12).

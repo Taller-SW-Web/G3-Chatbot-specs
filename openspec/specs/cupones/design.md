@@ -17,6 +17,7 @@
 | Componente | Responsabilidad |
 |---|---|
 | `CouponInput` (dentro de `CartBlock`) | Campo y botón "Aplicar"; estados de carga, error con motivo y aplicado con "Quitar". |
+| `CheckoutCouponSummary` (en `CheckoutPage`) | Muestra el cupón aplicado del resumen del checkout (código y descuento) en solo lectura, con el enlace "Cambiar" que navega a `CartPage`. No incluye campo ni botón "Aplicar" (decisión D1). |
 | `CartDiscountLines` | Línea "Cupón X: -S/ Y". |
 | Avisos de retiro del cupón | Toast o mensaje en el chat. |
 
@@ -38,4 +39,5 @@
 - [ ] `[BE]` Revalidación en `TotalesCalculator` y `CheckoutService`
 - [ ] `[BE]` Rate limit de intentos y herramientas LLM
 - [ ] `[FE]` `CouponInput` y los avisos de retiro
+- [ ] `[FE]` `CheckoutCouponSummary` en `CheckoutPage` (solo lectura + "Cambiar" hacia `CartPage`)
 - [ ] `[QA]` Pruebas de todos los escenarios y de cada motivo de rechazo

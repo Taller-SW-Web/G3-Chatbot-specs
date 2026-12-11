@@ -36,6 +36,9 @@ Incluye:
 - Lista de deseos o favoritos: es una funcionalidad del Marketplace.
 - Guardar para después o tener varios carritos.
 - Compartir el carrito.
+- Deshacer después de vaciar el carrito: la salvaguarda es el diálogo de confirmación (RN-CAR-11);
+  restaurar líneas, cupón y cotización exigiría un snapshot en el servidor y queda fuera del Hito 6
+  (decisión D1, issue #166).
 
 ## Requirements
 
@@ -87,7 +90,7 @@ El sistema DEBE (SHALL) permitir cambiar cantidades y quitar líneas por texto o
 #### Scenario: Vaciar el carrito
 - **DADO** un carrito con líneas
 - **CUANDO** el cliente pide vaciarlo
-- **ENTONCES** se exige confirmación en la UI (SPEC-05 Req. 6) y, al confirmar, el carrito queda vacío (sin cupón ni envío)
+- **ENTONCES** se exige confirmación en la UI (SPEC-05 Req. 6) y, al confirmar, el carrito queda vacío (sin cupón ni envío), sin ofrecer "Deshacer"
 
 ### Requirement: Ver el carrito con totales recalculados
 El sistema DEBE (SHALL) mostrar el bloque `CARRITO` recalculando en cada lectura los precios (`GET /precios`, canal `CHATBOT`), el descuento (`POST /promociones/evaluar`, que devuelve un único `discount_amount` para toda la cesta) y la validez del cupón. Los totales son: `subtotal` (Σ precio regular vigente × cantidad), `descuento` (un solo importe), `costoEnvio` (si hay cotización) y `total`.
@@ -158,3 +161,7 @@ La capacidad se considera correctamente implementada cuando:
 - Todos los escenarios definidos se cumplen.
 - Los requisitos no funcionales aplicables se cumplen.
 - No se han incorporado funcionalidades fuera del alcance.
+
+## Decisiones
+
+- **D1 — Sin "Deshacer" después de vaciar el carrito (2026-12-11).** Vaciar el carrito mantiene el diálogo de confirmación de RN-CAR-11 como única salvaguarda y no agrega un toast de "Deshacer": restaurar líneas, cupón y cotización de envío exigiría un snapshot en el servidor y queda fuera del alcance del Hito 6. Eliminar una línea sigue ofreciendo "Deshacer" durante 10 s (RN-CAR-10). **Aprobada:** 2026-12-11. **Issues:** #166.

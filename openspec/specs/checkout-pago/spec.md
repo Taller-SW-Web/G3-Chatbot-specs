@@ -30,7 +30,7 @@ Secuencia acordada con SPEC-15:
 
 Incluye:
 - Verificación de precondiciones: sesión `CLIENTE`, contacto verificado (correo de la cuenta por defecto; celular opcional), carrito no vacío y válido, dirección con cobertura y cotización vigente.
-- `CheckoutPage`, pantalla completa (no un bloque de chat) accedida desde `CartPage`: líneas, subtotal, descuentos, cupón, envío (SPEC-12), dirección (SPEC-12), total y el botón "Confirmar y pagar".
+- `CheckoutPage`, pantalla completa (no un bloque de chat) accedida desde `CartPage`: líneas, subtotal, descuentos, cupón aplicado en solo lectura (SPEC-13), envío (SPEC-12), dirección (SPEC-12), total y el botón "Confirmar y pagar".
 - 🧩 Según el wireframe, el método de pago es **únicamente tarjeta**: se descarta la opción "Efectivo / Pago contra entrega" que aparecía en el diseño, porque el curso pide explícitamente "simulación de pago con tarjeta" para este canal (ver §6).
 - Sesión de checkout con vigencia de 15 minutos.
 - Formulario de tarjeta seguro (fuera del LLM): número, titular, vencimiento MM/AA y CVV.
@@ -87,6 +87,26 @@ El sistema DEBE (SHALL) crear la sesión de checkout y el pedido en Ventas (SPEC
 - **DADO** dos solicitudes `POST /checkout` con la misma `Idempotency-Key`
 - **CUANDO** se procesan
 - **ENTONCES** se devuelve el mismo checkout y se crea un único pedido
+
+### Requirement: Cupón aplicado en el resumen del checkout
+El sistema DEBE (SHALL) mostrar en `CheckoutPage` el cupón que trae el resumen del checkout (código y descuento) en solo lectura, con un enlace "Cambiar" que vuelve a `CartPage`. El sistema NO DEBE (SHALL NOT) permitir aplicar, reemplazar ni quitar el cupón desde `CheckoutPage`; esas acciones ocurren solo en el carrito o por el chat (SPEC-13).
+
+*Trazabilidad: SPEC-14 · Requisitos 1 y 2; SPEC-13 · Requisito 6 y decisión D1 (issue #168).*
+
+#### Scenario: Resumen con cupón aplicado
+- **DADO** un checkout cuyo resumen trae el cupón RUN10 por S/ 30.00
+- **CUANDO** se muestra `CheckoutPage`
+- **ENTONCES** se muestra "Cupón RUN10: -S/ 30.00" en solo lectura, con el enlace "Cambiar" y sin campo ni botón para aplicar cupones
+
+#### Scenario: Resumen sin cupón
+- **DADO** un checkout sin cupón aplicado
+- **CUANDO** se muestra `CheckoutPage`
+- **ENTONCES** no se muestra el bloque de cupón ni un campo para aplicarlo
+
+#### Scenario: Cambiar el cupón
+- **DADO** el enlace "Cambiar" del cupón en `CheckoutPage`
+- **CUANDO** el cliente lo pulsa
+- **ENTONCES** se navega a `CartPage` con el cupón vigente; el checkout no aplica, reemplaza ni quita cupones
 
 ### Requirement: Captura segura de la tarjeta
 El sistema DEBE (SHALL) capturar los datos de la tarjeta solo en el formulario `PAGO`, enviarlos directo a `POST /checkout/{id}/pago` y descartarlos tras la simulación; solo persiste la marca y los últimos 4 dígitos.
@@ -233,3 +253,7 @@ La capacidad se considera correctamente implementada cuando:
 - Todos los escenarios definidos se cumplen.
 - Los requisitos no funcionales aplicables se cumplen (se verifica la ausencia de datos de tarjeta en la BD, los logs y los prompts).
 - No se han incorporado funcionalidades fuera del alcance.
+
+## Decisiones
+
+- **D1 — Cupón aplicado en el checkout, solo lectura (2026-12-11).** `CheckoutPage` muestra el cupón que trae el resumen (código y descuento) con un enlace "Cambiar" hacia `CartPage`, y no ofrece aplicar, reemplazar ni quitar cupones. La decisión de dominio y el detalle de los escenarios viven en [`cupones`](../cupones/spec.md) (D1). **Aprobada:** 2026-12-11. **Issues:** #168.

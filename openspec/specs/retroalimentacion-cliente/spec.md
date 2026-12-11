@@ -16,7 +16,7 @@ Darle al cliente tres formas distintas de opinar sobre su experiencia — una re
 
 🧩 Esta spec se agrega a partir de tres mockups del equipo (02/10/2026) que unifican tres mecanismos de retroalimentación ya insinuados en otras partes del repo, pero nunca formalizados juntos:
 
-1. **Reacciones rápidas (👍/👎) y copiar**, tras cada bloque de respuesta del asistente. Ya estaba *propuesto* en [`kpis.md` §3](../../../docs/conversacion/kpis.md#csat-propuesta-no-está-en-las-specs) y en la [pregunta abierta 9](../../../docs/conversacion/README.md#preguntas-abiertas) del repo, pero solo al final de una compra, reclamo o devolución, una vez por sesión. Esta spec **amplía** esa propuesta: al ser íconos persistentes y no un modal, se muestran tras cualquier bloque de respuesta del asistente, no solo al cierre de una tarea. Con esto, la pregunta abierta 9 queda resuelta por esta spec.
+1. **Reacciones rápidas (👍/👎) y copiar**, tras la última respuesta del asistente. Ya estaba *propuesto* en [`kpis.md` §3](../../../docs/conversacion/kpis.md#csat-propuesta-no-está-en-las-specs) y en la [pregunta abierta 9](../../../docs/conversacion/README.md#preguntas-abiertas) del repo, pero solo al final de una compra, reclamo o devolución, una vez por sesión. Esta spec **amplía** esa propuesta: al ser íconos persistentes y no un modal, se muestran bajo la última respuesta del asistente, no solo al cierre de una tarea (decisión D6). Con esto, la pregunta abierta 9 queda resuelta por esta spec.
 2. **Calificación del pedido (caritas + comentario)**, al pie del detalle de un pedido `ENTREGADO`, más una **valoración de la experiencia de compra** (popup con estrellas, tras el pago, propia del chatbot). La calificación del pedido **es** la encuesta CSAT de Ventas (su F5), que `SPEC-16` había dejado fuera de alcance explícitamente ("Reembolsos: son responsabilidad de F4…" — en su redacción original, la encuesta CSAT no se mencionaba como parte del canal). Ventas ya publicó `POST /api/v2/csat` con `canal: "CHATBOT"` contemplado, así que esta spec la conecta ahí en vez de construir un almacenamiento propio. ✅ **Resuelto:** la sección "Fuera de alcance" de `SPEC-16` ya se actualizó para reflejar que el CSAT no está fuera de alcance.
 
    **Dueño canónico del CSAT:** el contrato y el backend viven en `mod-postventa` (`POST /pedidos/{pedidoId}/csat`, `csat_router.py`). La UI y el adapter del frontend también pasan a `mod-postventa`: el bloque de calificación se inyecta como slot desde `app/pedido/page.tsx` en el detalle del pedido. `mod-orders` deja de ser dueño del adapter y de la UI del CSAT; solo conserva el detalle del pedido y el flag `csatEnviado`.
@@ -29,7 +29,8 @@ La pantalla "Mi cuenta" desde la que se accede a "Enviar sugerencia / Reportar b
 ## Alcance
 
 Incluye:
-- Reacciones 👍/👎 y "Copiar" tras cada bloque de respuesta del asistente en el chat.
+- Reacciones 👍/👎 y "Copiar" en la última respuesta del asistente del chat; las respuestas anteriores
+  conservan solo "Copiar" y su reacción registrada como estado estático.
 - Calificación del pedido al pie del detalle de un pedido `ENTREGADO`: tres caritas (1, 3, 5) y comentario opcional, enviada a Ventas. No es un modal.
 - Valoración de la experiencia de compra: popup "Califica tu compra" tras el pago, con estrellas (1 a 5) y comentario opcional, guardada en el chatbot (no va a Ventas).
 - Entrada "Ayúdanos a mejorar" en la pantalla "Mi cuenta".
@@ -39,7 +40,8 @@ Incluye:
 
 ### Fuera de alcance
 
-- Eliminación de una reacción ya enviada (cambiarla de 👍 a 👎 o al revés sí está incluido, ver Requisito 1), y edición o eliminación de una calificación ya enviada.
+- Eliminación de una reacción ya enviada (cambiarla de 👍 a 👎 o al revés sí está incluido, solo en la
+  última respuesta, ver Requisito 1), y edición o eliminación de una calificación ya enviada.
 - Esta spec solo registra y notifica por correo (outbox); no hay bandeja ni interfaz de revisión dentro de la app. Cualquier seguimiento posterior con el cliente ocurre por correo, fuera del chat — tal como ya lo anticipa el texto de consentimiento del formulario.
 - La calificación del pedido (CSAT) no tiene panel propio: vive en Ventas, fuera de este repo. La valoración de la experiencia de compra se guarda en `purchase_rating`, sin interfaz de revisión en la app.
 - Pedir la calificación de forma proactiva cuando el pedido se entrega: el chatbot no recibe aviso de entrega; se ofrece solo cuando el cliente abre el pedido.
@@ -47,28 +49,33 @@ Incluye:
 
 ## Requirements
 
-### Requirement: Reacciones rápidas tras un bloque de respuesta
-El sistema DEBE (SHALL) mostrar, debajo de cada bloque de respuesta del asistente (texto, carrusel, o la combinación de ambos en un mismo turno), los controles 👍, 👎 y "Copiar", y DEBE (SHALL) registrar la reacción sin interrumpir la conversación.
+### Requirement: Reacciones rápidas en la última respuesta
+El sistema DEBE (SHALL) mostrar, debajo de la última respuesta del asistente (el mensaje completo del turno, con texto, carrusel o ambos), los controles 👍, 👎 y "Copiar", y DEBE (SHALL) registrar la reacción sin interrumpir la conversación. Las respuestas anteriores DEBEN (SHALL) mostrar solo "Copiar" como acción y, si tienen una reacción registrada, esa reacción se muestra como estado estático sin permitir cambiarla: 👍 y 👎 solo se ofrecen en la última respuesta.
 
-*Trazabilidad: SPEC-24 · Requisito 1. Resuelve la pregunta abierta 9 de `docs/conversacion/README.md`, ampliándola a cualquier bloque de respuesta, no solo al cierre de una tarea.*
+*Trazabilidad: SPEC-24 · Requisito 1. Resuelve la pregunta abierta 9 de `docs/conversacion/README.md`, ampliándola a la última respuesta y no solo al cierre de una tarea. Decisión D6.*
 
 #### Scenario: Reacción positiva
-- **DADO** un bloque de respuesta del asistente ya renderizado
+- **DADO** la última respuesta del asistente ya renderizada
 - **CUANDO** el cliente toca 👍
 - **ENTONCES** el ícono queda marcado como seleccionado, se registra la reacción ligada al `mensaje_id` y al `cliente_id` o `chat_sid`, y no se interrumpe la conversación
 
 #### Scenario: Cambiar de reacción
-- **DADO** un bloque ya marcado con 👍
+- **DADO** la última respuesta marcada con 👍
 - **CUANDO** el cliente toca 👎
 - **ENTONCES** la reacción se actualiza a 👎 (no se acumulan ambas) y se registra el cambio
 
+#### Scenario: Reacción en una respuesta anterior
+- **DADO** una respuesta anterior con 👍 registrado y una respuesta nueva del asistente
+- **CUANDO** el cliente mira la respuesta anterior
+- **ENTONCES** la anterior muestra su 👍 como estado estático, sin permitir cambiarla, y solo ofrece "Copiar"; la respuesta nueva es la única que ofrece 👍 y 👎
+
 #### Scenario: Copiar el texto de la respuesta
-- **DADO** un bloque de respuesta con texto
+- **DADO** una respuesta con texto
 - **CUANDO** el cliente toca "Copiar"
 - **ENTONCES** el texto plano del bloque (sin los datos de las tarjetas estructuradas) se copia al portapapeles del dispositivo, y se confirma con un cambio breve del ícono; no se envía al backend ni se registra como reacción
 
 #### Scenario: Registro falla
-- **DADO** que el backend no responde al registrar una reacción
+- **DADO** que el backend no responde al registrar una reacción en la última respuesta
 - **CUANDO** el cliente toca 👍 o 👎
 - **ENTONCES** el ícono se marca igual en el cliente (optimista) y el reintento del registro ocurre en segundo plano, sin mostrar error ni bloquear el chat
 
@@ -269,7 +276,7 @@ Los endpoints son propios del chatbot y viven en los módulos que indica `design
 - INKA es la tienda y Botleta es el asistente: no hay conflicto de marca (ver "Contexto").
 - ~~La calificación de compra es un modal que aparece después de pagar.~~ **Reemplazado (11/10/2026):** Ventas solo acepta calificar pedidos `ENTREGADO`, así que hay dos momentos: valoración de la compra (local, popup con estrellas) tras el pago, y calificación del pedido (Ventas, bloque al pie con caritas) en el detalle de un pedido entregado.
 - La bandeja de sugerencias/bugs no tiene panel propio: solo se registra, y el seguimiento posterior con el cliente es por correo (ver "Fuera de alcance").
-- Los pulgares 👍/👎 sí se muestran tras cada bloque de respuesta del asistente, no solo al cierre de una tarea — se confirma el alcance ampliado respecto a la propuesta original de `kpis.md`. La pregunta abierta 9 de `docs/conversacion/README.md` queda completamente resuelta por esta spec.
+- Los pulgares 👍/👎 sí se muestran bajo la última respuesta del asistente, no solo al cierre de una tarea — se confirma el alcance ampliado respecto a la propuesta original de `kpis.md`; en las respuestas anteriores queda solo "Copiar" y la reacción registrada como estado estático (decisión D6). La pregunta abierta 9 de `docs/conversacion/README.md` queda completamente resuelta por esta spec.
 
 ## Criterio de completitud
 
@@ -283,3 +290,4 @@ Los endpoints son propios del chatbot y viven en los módulos que indica `design
 ## Decisiones
 
 - **D5 — Retroalimentación completa (auditoría §4).** Se implementan los cuatro mecanismos: reacciones 👍/👎 por mensaje, sugerencias y bugs con captura opcional y notificación interna, CSAT de la entrega reenviado a Ventas, y valoración de la experiencia de compra en `purchase_rating`. Las tablas `message_reaction`, `feedback_suggestion` y `purchase_rating` y la columna `order_ref.csat_sent` son las definidas en `modelo-datos.md`. **Aprobada:** 2026-11-21. **Estado:** Implementado (2026-11-21); código mergeado en backend #141 (`b75fbea6`) y frontend #109 (`7432d463`). **Auditoría:** [auditoría de specs 2026-11](../../../docs/auditoria-specs-2026-11.md). **ADR:** [ADR-0029](../../../docs/arquitectura/adr/ADR-0029-modelo-de-datos-de-retroalimentacion.md).
+- **D6 — Reacciones solo en la última respuesta (2026-12-11).** Solo la última respuesta del asistente ofrece 👍/👎 y "Copiar"; las respuestas anteriores muestran únicamente "Copiar" y, si tienen una reacción registrada, la conservan como estado estático. Una reacción solo puede cambiarse en la última respuesta. **Aprobada:** 2026-12-11. **Issues:** #165.

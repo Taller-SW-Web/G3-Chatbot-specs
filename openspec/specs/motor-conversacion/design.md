@@ -18,7 +18,8 @@
 | `Sidebar` | En orden: "Nuevo chat", "Buscar chats" (navega a `SearchChatsPage`, ruta `/buscar`), "Historial de pedidos", lista "Recientes" (título + vista previa) y un pie con `SesionIndicator` (SPEC-03), que abre `AccountPage` con sesión o `AuthModal` sin ella. |
 | `SearchChatsPage` | Pantalla `/buscar`: campo "Buscar conversaciones" enfocado, recientes y resultados con vista previa y fecha, y estado "Sin resultados". |
 | `FixedQuickActions` | Acciones rápidas fijas "Ver ofertas", "Rastrear pedido" y "Ayuda con devolución", bajo el grid de `HomePage` y al final de la lista de mensajes; son acciones directas REST (`VER_OFERTAS`, `RASTREAR_PEDIDO`, `AYUDA_DEVOLUCION`). |
-| `HomePage` | Banner de ofertas, grid de productos en oferta y el compositor de chat. |
+| `HomePage` | Banner de ofertas (`OfferCarousel`), grid de hasta 4 productos en oferta y el compositor de chat. |
+| `OfferCarousel` (en `HomePage`) | Carrusel del banner: avance automático cada 5–7 s, pausa en hover, foco de teclado y toque, control visible de pausa/reanudar, navegación manual por indicadores y sin avance automático con `prefers-reduced-motion: reduce` (WCAG 2.2.2). |
 | `ChatPage` + `useChat` | Orquesta la vista de una conversación: envía mensajes por REST, lee el stream SSE de la respuesta, renderiza `MessageList`. |
 | `MessageList` / `MessageRenderer` | Mapea `Bloque.tipo` al componente correspondiente; muestra el efecto de streaming token por token. |
 | `Composer` | Campo de texto (máx. 1000 caracteres), envío con Enter, deshabilitado mientras se espera. Con SPEC-23 admite hasta 3 imágenes adjuntas (`AttachmentButton`, `AttachmentPreviewList`) y envía sus `adjuntoIds` junto con el texto. |
@@ -38,7 +39,7 @@
 |---|---|
 | `chatbot_router.py` (adaptador inbound REST) | `POST/GET /conversaciones`, `GET /conversaciones/buscar`, `GET/POST /conversaciones/{id}/mensajes` (el `POST` acepta `adjuntoIds`, SPEC-23); invoca `ChatbotServicePort`. Valida y comprueba la pertenencia antes de abrir el stream (errores `problem+json`) y, en un envío de texto, responde `200 text/event-stream` con los eventos `aceptado`, `token`, `bloque`, `degradado`, `fin` y `error` ([ADR-0021](../../../docs/arquitectura/adr/ADR-0021-streaming-por-sse-en-la-respuesta-del-post.md)). Los endpoints de adjuntos están en SPEC-23. |
 | `ChatbotServicePort` (puerto inbound) | Contrato único que expone el adaptador REST hacia los casos de uso. |
-| `GestionarConversacionUseCase` | Crear, listar, buscar y cargar historial; pertenencia por cliente o `chat_sid`. |
+| `GestionarConversacionUseCase` | Crear, listar, buscar y cargar historial; pertenencia por cliente o `chat_sid`; deriva el título del primer mensaje sin LLM (ver «Título derivado de la conversación»). |
 | `InterpretarYResponderUseCase` | Arma el prompt, llama al LLM, ejecuta herramientas (máx. 5 iteraciones y 1 reintento por error de validación), ensambla los bloques y los entrega como eventos del turno al adaptador REST, que los emite por SSE. Con SPEC-23, incluye en el contexto las imágenes de los últimos 12 mensajes como contenido multimodal (base64). |
 | `LLMProvider` (puerto outbound) + `ClaudeProvider` / `OpenAIProvider` | Llamada con tools, streaming y timeouts. Con SPEC-23, acepta partes de contenido de texto e imagen y declara si el modelo admite visión. |
 | `ToolRegistry` | Nombre, descripción, esquema Pydantic, `requiere_sesion`, `requiere_confirmacion` y handler (un caso de uso). |
@@ -51,17 +52,33 @@
 | `prompts/sistema.md` | Prompt del sistema versionado. |
 | `evals/` | Script `pytest -m evals` que mide la precisión de intención. |
 
+### Título derivado de la conversación
+
+`derive_title` se ejecuta al persistir el primer mensaje del cliente, sobre el texto ya redactado por
+`SensitiveDataFilter` (RN-CNV-14). Pasos deterministas, sin llamada al LLM:
+
+1. Tomar el primer mensaje del cliente ya redactado; no se usa la respuesta del asistente.
+2. Quitar saludos y muletillas de una lista cerrada al inicio del mensaje (`hola`, `buenas`,
+   `buenos días`, `buenas tardes`, `quiero`, `quisiera`, `busco`, `necesito`, `me gustaría`) y los
+   signos de puntuación de los extremos.
+3. Colapsar espacios repetidos y truncar a 40 caracteres.
+4. Si el resultado queda vacío, usar "Nueva conversación".
+
+El título se guarda en `conversation.title` y es el mismo texto que indexa la búsqueda de chats; no
+cambia el contrato del listado (`GET /conversaciones`) ni el de búsqueda.
+
 ## Desglose para issues
 
 - [ ] `[FE]` `AppShell` como layout raíz del App Router con las rutas `/`, `/chat/[id]`, `/carrito`, `/checkout` y `/pedidos`
 - [ ] `[FE]` `Sidebar` con nuevo chat, búsqueda y listado de recientes
 - [ ] `[FE]` `HomePage` con banner de ofertas y grid de productos
+- [ ] `[FE]` `OfferCarousel` con avance automático accesible: pausa en hover, foco y toque, control de pausa y sin avance con `prefers-reduced-motion: reduce`
 - [ ] `[FE]` `ChatPage`, `useChat`, `MessageList` y `MessageRenderer` con soporte de streaming
 - [ ] `[FE]` `Composer`, `QuickReplies`, `TypingIndicator` y `DegradedBanner`
 - [ ] `[FE]` `chatStore` (conversación activa, listado, mensajes, token) y puertos `ChatbotApiPort`/`StreamingPort`
 - [ ] `[FE]` `Axios Adapter` (interceptor JWT) y `SSE Adapter` (lector de `fetch` con streaming y reconsulta única del historial)
 - [ ] `[FE]` `container.ts` y `apiConfig.ts`
-- [ ] `[BE]` Modelos `conversation` y `message` (con `title` derivado) y migraciones Alembic
+- [ ] `[BE]` Modelos `conversation` y `message` (con `title` derivado determinista) y migraciones Alembic
 - [ ] `[BE]` `chatbot_router.py`: conversaciones, búsqueda y mensajes
 - [ ] `[BE]` Streaming SSE en la respuesta del `POST` de mensajes: eventos `aceptado`, `token`, `bloque`, `degradado`, `fin` y `error`
 - [ ] `[BE]` `GestionarConversacionUseCase`

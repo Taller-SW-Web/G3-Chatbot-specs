@@ -43,6 +43,26 @@ Incluye:
 
 ## Requirements
 
+### Requirement: Acceso visible para crear un reclamo
+El sistema DEBE (SHALL) ofrecer un acceso visible a "Crear reclamo" en la pestaña "Reclamos" de `OrderHistoryPage` (haya o no reclamos) y en el detalle de un pedido elegible. El acceso desde el chat ("quiero reclamar" o "Quiero hacer un reclamo") DEBE (SHALL) entrar al flujo de recolección guiada descrito abajo. La elegibilidad sigue las reglas existentes: todo reclamo se asocia a un pedido del cliente (RN-RCL-01) y el detalle solo ofrece "Crear reclamo" en pedidos con compra iniciada (cualquier estado salvo `CREADO`).
+
+*Trazabilidad: SPEC-19 · Requisito 1; frontend #275 y #276 (issue #254).*
+
+#### Scenario: Crear un reclamo desde la pestaña Reclamos
+- **DADO** un cliente autenticado en la pestaña "Reclamos" de `OrderHistoryPage`, con o sin reclamos
+- **CUANDO** la pestaña carga
+- **ENTONCES** se muestra "Crear reclamo" arriba de la lista; al pulsarlo se abre una conversación nueva con el mensaje "Quiero hacer un reclamo" y el asistente sigue el escenario «Falta el pedido» del requisito «Recolección guiada» (pide el pedido y abre el formulario prellenado)
+
+#### Scenario: Crear un reclamo desde el detalle de un pedido
+- **DADO** el detalle de un pedido elegible del cliente (cualquier estado salvo `CREADO`)
+- **CUANDO** el cliente pulsa "Crear reclamo"
+- **ENTONCES** se abre `/reclamo?pedidoId=<id>` con el pedido ya identificado y el formulario de reclamo para completar
+
+#### Scenario: Pedido sin compra iniciada
+- **DADO** el detalle de un pedido `CREADO`
+- **CUANDO** se muestra la pantalla
+- **ENTONCES** el botón "Crear reclamo" no aparece
+
 ### Requirement: Recolección guiada
 El sistema DEBE (SHALL) reunir los datos del reclamo conversando, sin enviarlo hasta la confirmación, y presentar un formulario de revisión prellenado.
 
@@ -187,3 +207,4 @@ La capacidad se considera correctamente implementada cuando:
 ## Decisiones
 
 - **D4 — Duplicados de postventa (auditoría §4).** El chatbot detecta reclamos abiertos del mismo pedido y motivo contra el listado real de Ventas; si existe uno y el cliente no confirma, responde `409 RECLAMO_DUPLICADO` con el código y estado existentes. La confirmación explícita se expresa con `forzar: true` en `POST /api/v1/reclamos`. **Aprobada:** 2026-11-21. **Estado:** Implementado (2026-11-21); código mergeado en backend #141 (`b75fbea6`) y frontend #109 (`7432d463`). **Auditoría:** [auditoría de specs 2026-11](../../../docs/auditoria-specs-2026-11.md). **ADR:** [ADR-0027](../../../docs/arquitectura/adr/ADR-0027-duplicados-de-postventa-y-forzar.md).
+- **D5 — Acceso visible para crear un reclamo (2026-12-11).** Se agrega "Crear reclamo" en la pestaña "Reclamos" (abre el chat con "Quiero hacer un reclamo") y en el detalle de un pedido elegible (navega a `/reclamo?pedidoId=<id>`; no aparece en `CREADO`). El chat sigue entrando por `preparar_reclamo` y el escenario «Falta el pedido», y la elegibilidad no cambia: todo reclamo se asocia a un pedido del cliente (RN-RCL-01). **Aprobada:** 2026-12-11. **Estado:** Implementado; frontend #275 (`mod-postventa`) y frontend #276 (`mod-orders`). **Issues:** [#254](https://github.com/Taller-SW-Web/G3-Chatbot-frontend/issues/254).

@@ -4,6 +4,8 @@
 >
 > **Alcance confirmado (2026-11-21, D5):** reacciones, sugerencias/bugs con adjunto, CSAT y notificación interna. Las tablas y la columna `order_ref.csat_sent` ya están definidas en `modelo-datos.md`; el código aún no está mergeado.
 >
+> **Ajuste de UX (2026-12-11, D6):** 👍 y 👎 solo en la última respuesta del asistente; las anteriores conservan "Copiar" y la reacción registrada como estado estático (issue #165).
+>
 > **Dueño canónico del CSAT (2026-11-26):** el backend y el contrato de `/pedidos/{pedidoId}/csat` son de `mod-postventa` (`csat_router.py`). La UI y el adapter del frontend también pasan a `mod-postventa`: el bloque se inyecta como slot desde `app/pedido/page.tsx` en el detalle del pedido. `mod-orders` conserva el detalle del pedido y el flag `csatEnviado`; no es dueño del adapter ni de la UI del CSAT.
 
 ## Integraciones
@@ -19,7 +21,7 @@
 
 | Componente | Responsabilidad |
 |---|---|
-| `MessageFeedback` (en `MessageRenderer`) | Fila de 👍, 👎 y "Copiar" debajo de cada bloque de respuesta; estado optimista al tocar un ícono. |
+| `MessageFeedback` (en `MessageRenderer`) | Fila de 👍, 👎 y "Copiar" debajo de la última respuesta del asistente; las respuestas anteriores muestran la reacción registrada como estado estático y solo "Copiar" (decisión D6). Estado optimista al tocar un ícono. |
 | `useReaction` (hook) | Envía la reacción al backend, con reintento silencioso en segundo plano si falla. |
 | `PurchaseRatingModal` | Popup "Califica tu compra" tras el pago: estrellas (1–5), comentario opcional, "Enviar calificación" (deshabilitado sin estrellas) y "Ahora no". Al guardar con éxito, el popup se reemplaza por "¡Gracias por tu calificación!". Se monta junto con `OrderConfirmation` (SPEC-15). Se guarda en el chatbot. "Ahora no" se recuerda por pedido en el navegador (LocalStorage, con `orderId` como clave): es por dispositivo por diseño y no se guarda en el backend, así que al borrar el almacenamiento o abrir otro dispositivo el popup puede volver a mostrarse. |
 | `DeliveryRatingFooter` (en `mod-postventa`) | Bloque al pie del detalle de pedido (ruta `/pedido?pedidoId=<id>`), solo si el estado es `ENTREGADO` y no está calificado: "¿Qué tal fue tu pedido?", tres caritas (5, 3, 1) y "Enviar calificación" (deshabilitado sin carita). Se inyecta como slot desde `app/pedido/page.tsx`; `mod-orders` solo aporta el detalle del pedido y el flag `csatEnviado`. Se envía a Ventas; con `201`, el bloque se reemplaza por "¡Gracias por tu calificación!". No se monta en la lista de pedidos (`OrderHistoryPage`); `409 CSAT_ALREADY_SUBMITTED` se muestra como "Ya calificaste este pedido" y `422 ORDER_NOT_DELIVERED` como "Solo puedes calificar pedidos entregados". |
@@ -86,7 +88,7 @@ Se agrega un caso de uso ligero, `GestionarRetroalimentacionUseCase` (sin depend
 - [ ] `[BE]` `SugerenciaService`: validación, subida de captura vía `AttachmentStorage`, registro
 - [ ] `[BE]` Notificación interna por correo (outbox, reutilizando `EmailSender` de SPEC-16)
 - [ ] `[BE]` `RateLimiter`: 30 reacciones/min, 5 sugerencias/hora
-- [ ] `[FE]` `MessageFeedback` y `useReaction` con estado optimista
+- [ ] `[FE]` `MessageFeedback` (solo en la última respuesta) y `useReaction` con estado optimista
 - [ ] `[FE]` `PurchaseRatingModal` tras la confirmación del pedido y `DeliveryRatingFooter` en `mod-postventa`, inyectado como slot desde `app/pedido/page.tsx` en el detalle de un pedido `ENTREGADO` (no en la lista), con los textos de `409`/`422` y sin `clienteId` en el cuerpo
 - [ ] `[FE]` `FeedbackEntryPoint` en "Mi cuenta" y `FeedbackForm` completo
 - [x] `[INT]` Dar seguimiento al issue abierto en `G5-Ventas-Postventas` sobre la autenticación de `POST /api/v2/csat` (pregunta abierta 1 de la spec; resuelta en el acuerdo A15)

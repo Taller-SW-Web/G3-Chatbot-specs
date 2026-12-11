@@ -88,12 +88,20 @@ El sistema DEBE (SHALL) agregar directamente los productos sin variantes y DEBE 
 #### Scenario: Producto sin variantes
 - **DADO** una pelota con `single_sku`
 - **CUANDO** se pulsa "Agregar"
-- **ENTONCES** se envía la acción `AGREGAR_AL_CARRITO {sku, cantidad: 1}` (SPEC-10 y SPEC-11) y aparece la confirmación
+- **ENTONCES** se envía la acción `AGREGAR_AL_CARRITO {sku, cantidad: 1}` (SPEC-10 y SPEC-11), mientras se ejecuta se muestra el estado de carga "Añadiendo…" bloqueando envíos duplicados, y aparece la confirmación
 
 #### Scenario: Producto con variantes
 - **DADO** unas zapatillas con tallas del 38 al 44
 - **CUANDO** se pulsa "Agregar"
-- **ENTONCES** se abre el bloque `SELECTOR_VARIANTE` con las tallas y colores disponibles; las variantes agotadas aparecen deshabilitadas
+- **ENTONCES** se abre el bloque `SELECTOR_VARIANTE` con el nombre del producto, su imagen principal (opcional, cuando esté disponible en el detalle ya cargado del catálogo y nunca extraída del texto del LLM) y las tallas y colores disponibles; las variantes agotadas aparecen deshabilitadas
+- **Y** el texto del turno nombra el producto (por ejemplo, "Medias adidas RUNxCUSHIONED: ¿en qué talla y color?")
+- **Y** mientras se ejecuta la acción de agregado desde el selector, la interfaz muestra el indicador de carga "Añadiendo…" y bloquea envíos duplicados
+
+#### Scenario: Selector de variante en un complemento sugerido
+- **DADO** un complemento con variantes mostrado en el carrusel de complementos (SPEC-07 · Requisito 3)
+- **CUANDO** el cliente pulsa "+" o "Agregar" sobre ese complemento
+- **ENTONCES** se abre `SELECTOR_VARIANTE` con el nombre del complemento y su imagen principal cuando esté disponible (desde el detalle de catálogo ya cargado, nunca desde el texto del LLM), y el texto del turno nombra el complemento
+- **Y** mientras se ejecuta el agregado tras elegir la variante, la interfaz muestra "Añadiendo…" y bloquea envíos duplicados
 
 ### Requirement: Detalle del producto
 El sistema DEBE (SHALL) mostrar el detalle completo (`GET /api/v1/productos/{productoId}?canal=CHATBOT`) con sus variantes y la disponibilidad comercial por SKU al pulsar "Ver detalle" o al pedirlo por texto.

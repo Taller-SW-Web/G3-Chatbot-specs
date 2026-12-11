@@ -66,7 +66,7 @@ El sistema DEBE (SHALL) listar todas las solicitudes de devolución/cambio del c
 #### Scenario: Sin solicitudes
 - **DADO** un cliente sin devoluciones registradas en ningún canal
 - **CUANDO** abre la pestaña "Reembolsos"
-- **ENTONCES** se muestra "Aún no tienes solicitudes de cambio o devolución"
+- **ENTONCES** se muestra "Aún no tienes solicitudes de cambio o devolución" y, si pulsa "Consultar con el asistente", se abre una conversación nueva en el chat ejecutando la acción directa sin LLM `MIS_DEVOLUCIONES` (SPEC-05 · Requisito 13)
 
 ### Requirement: Mostrar el estado del expediente
 El sistema DEBE (SHALL) mostrar el estado del expediente con una etiqueta clara y, cuando exista, el fundamento de un rechazo.

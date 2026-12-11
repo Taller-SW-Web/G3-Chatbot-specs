@@ -74,6 +74,7 @@ El listado PUEDE (MAY) filtrarse con los parámetros opcionales `estado`, `desde
 - **DADO** un cliente sin pedidos
 - **CUANDO** pregunta por su pedido
 - **ENTONCES** se responde "Aún no tienes pedidos" con "Ver ofertas"
+- **Y** si desde el estado vacío del historial de pedidos en `OrderHistoryPage` pulsa "Consultar con el asistente", se abre una conversación nueva en el chat y se ejecuta la acción directa sin LLM `MIS_PEDIDOS` (SPEC-05 · Requisito 13)
 
 #### Scenario: Filtro por fechas de creación
 - **DADO** un cliente con pedidos creados en fechas distintas

@@ -59,6 +59,11 @@ El sistema DEBE (SHALL) listar los reclamos del cliente autenticado (`GET /api/v
 - **CUANDO** consulta
 - **ENTONCES** se responde "No tienes reclamos registrados" y se ofrece "Reportar un problema con un pedido"
 
+#### Scenario: Consultar con el asistente desde el estado vacío de Reclamos
+- **DADO** un cliente autenticado en el estado vacío de Mis pedidos → Reclamos
+- **CUANDO** pulsa "Consultar con el asistente"
+- **ENTONCES** se abre una conversación nueva en el chat y se ejecuta la acción directa sin LLM `MIS_RECLAMOS` (SPEC-05 · Requisito 13), mostrando los reclamos del cliente con su estado (RN-RCL-09/10) o el aviso de que no tiene reclamos con la opción de crear uno
+
 ### Requirement: Mostrar el estado y la respuesta
 El sistema DEBE (SHALL) mostrar el estado del reclamo con su etiqueta, su plazo, y la respuesta textual registrada por Ventas cuando exista.
 

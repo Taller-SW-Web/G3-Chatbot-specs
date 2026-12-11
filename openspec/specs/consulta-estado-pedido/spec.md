@@ -143,6 +143,31 @@ El sistema DEBE (SHALL) mostrar la etiqueta del estado actual, un resumen del pe
 - **CUANDO** se consulta en cualquier superficie
 - **ENTONCES** el estado es "Anulado", no aparece como "Pago confirmado" ni se envió el correo de confirmación (SPEC-16)
 
+### Requirement: Explicar el total del pedido con su desglose de pago
+El sistema DEBE (SHALL) mostrar en el detalle del pedido el desglose que Ventas publica en `PedidoDetalle.pago` (`subtotal`, `descuentoCupon`, `costoEnvio`, `total`), y NO DEBE (SHALL NOT) mostrar la sección cuando solo recibe `total` o cuando no recibe `pago`, para no duplicar el total de la cabecera ni inventar montos.
+
+*Trazabilidad: SPEC-17 · Requisito 6; #258.*
+
+#### Scenario: Pedido con descuento y envío
+- **DADO** un pedido cuyo `pago` trae `subtotal: 299.90`, `descuentoCupon: 20.00`, `costoEnvio: 12.50` y `total: 292.40`
+- **CUANDO** el cliente abre su detalle
+- **ENTONCES** se muestra "Resumen de pago" con Subtotal S/ 299.90, Descuento - S/ 20.00, Envío S/ 12.50 y Total S/ 292.40
+
+#### Scenario: Pedido sin descuento ni envío
+- **DADO** un `pago` con `descuentoCupon: 0` y `costoEnvio: 0`
+- **CUANDO** el cliente abre su detalle
+- **ENTONCES** la sección muestra Subtotal y Total, sin las filas Descuento ni Envío
+
+#### Scenario: Pedido sin desglose
+- **DADO** un `pago` que solo trae `total` (o un pedido sin `pago`)
+- **CUANDO** el cliente abre su detalle
+- **ENTONCES** no se muestra "Resumen de pago" y el total aparece una sola vez, en la cabecera
+
+#### Scenario: Montos serializados como texto
+- **DADO** un `pago` con `subtotal: "299.90"`, `descuentoCupon: "20.00"` y `costoEnvio: "12.50"` (Decimal serializado)
+- **CUANDO** el cliente abre su detalle
+- **ENTONCES** se muestran los mismos montos formateados; un valor no numérico o negativo se ignora, no se convierte en 0
+
 ### Requirement: Preguntas específicas
 El sistema DEBE (SHALL) responder de forma directa las preguntas cerradas sobre el pedido usando los datos obtenidos.
 

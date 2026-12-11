@@ -26,6 +26,8 @@ Incluye:
 - Detalle: estado, fechas, pedido, motivo, `fechaLimiteSLA` y `respuestaVisibleCliente` (si existe).
 - Preguntas directas ("¿ya me respondieron?").
 
+> **Sin filtro de fechas (#174):** el listado de reclamos no ofrece `desde`/`hasta` porque `GET /api/v2/reclamos/me` no publica esos parámetros. Si G5/Ventas los publica, se actualiza esta spec en un cambio aparte; el chatbot no inventa el contrato.
+
 ### Fuera de alcance
 
 - Responder al reclamo o continuar la conversación con el equipo de ventas desde el chat.

@@ -48,7 +48,9 @@ El sistema DEBE (SHALL) determinar a qué pedido se refiere el cliente: si tiene
 
 El listado PUEDE (MAY) filtrarse con los parámetros opcionales `estado`, `desde` y `hasta`. `desde` y `hasta` son fechas ISO (`YYYY-MM-DD`) que filtran por `fechaCreacion` y se reenvían sin transformación a `GET /api/v1/pedidos/me` de Ventas; `page` y `pageSize` conservan la paginación existente. Una fecha con formato inválido o un rango invertido (`desde > hasta`) DEBEN (SHALL) responder `400 VALIDACION` sin llamar a Ventas.
 
-*Trazabilidad: SPEC-17 · Requisito 1. Ampliado 2026-11 con los filtros `desde`/`hasta` publicados por G5.*
+El filtro `desde`/`hasta` aplica solo a las pestañas de pedidos de `OrderHistoryPage` ("En proceso" y "Finalizados") y a la lista de pedidos del chat (`LISTA_PEDIDOS`). Las pestañas "Reembolso/Cambio" y "Reclamos" NO DEBEN (SHALL NOT) mostrar el control de fechas ni enviar `desde`/`hasta`: sus listados (`/devoluciones/me` y `/reclamos/me`) no publican esos parámetros y no se inventa contrato; quedan sin filtro hasta que G5/Ventas los publique y exista un spec delta. No se requiere un endpoint nuevo para pedidos.
+
+*Trazabilidad: SPEC-17 · Requisito 1. Ampliado 2026-11 con los filtros `desde`/`hasta` publicados por G5. Alcance de pestañas fijado 2026-12-10 (#174).*
 
 #### Scenario: Un solo pedido en curso
 - **DADO** un cliente con un pedido `EN_PREPARACION` y otros ya `ENTREGADO`
@@ -90,6 +92,16 @@ El listado PUEDE (MAY) filtrarse con los parámetros opcionales `estado`, `desde
 - **DADO** una petición con `desde=2026-12-31` y `hasta=2026-01-01` (fechas válidas, pero el rango está invertido)
 - **CUANDO** llega a `GET /api/v1/pedidos`
 - **ENTONCES** responde `400 VALIDACION` con `errores[{campo: "desde"|"hasta", mensaje}]`, no se llama a Ventas y no se devuelve ningún listado
+
+#### Scenario: Filtro solo en las pestañas de pedidos
+- **DADO** un cliente autenticado en `OrderHistoryPage`
+- **CUANDO** alterna entre "En proceso", "Finalizados", "Reembolso/Cambio" y "Reclamos"
+- **ENTONCES** el control `desde`/`hasta` solo aparece en "En proceso" y "Finalizados"; en "Reembolso/Cambio" y "Reclamos" no se muestra y no se envían `desde` ni `hasta` a Ventas
+
+#### Scenario: Lista de pedidos del chat con filtro de fechas
+- **DADO** un cliente en el chat con `LISTA_PEDIDOS`
+- **CUANDO** aplica `desde` y `hasta`
+- **ENTONCES** se usa el mismo contrato de `GET /api/v1/pedidos` que las pestañas de pedidos, con la validación de fecha ISO y rango no invertido
 
 ### Requirement: Mostrar el estado y la línea de tiempo
 El sistema DEBE (SHALL) mostrar la etiqueta del estado actual, un resumen del pedido y la línea de tiempo con los hitos del historial (fecha y hora de Lima), y enriquecerla con Despacho cuando el estado sea `DESPACHADO` o `ENTREGADO`.

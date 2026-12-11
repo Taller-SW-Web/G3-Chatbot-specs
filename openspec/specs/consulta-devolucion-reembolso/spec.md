@@ -35,6 +35,8 @@ Incluye:
 - Detalle: estado del expediente, tipo, motivo, evidencia (miniaturas, si las hubo), resolución y — si el resultado fue un reembolso — su estado completo.
 - Preguntas directas ("¿ya me devolvieron el dinero?", "¿aprobaron mi cambio?").
 
+> **Sin filtro de fechas (#174):** la pestaña "Reembolsos" no ofrece `desde`/`hasta` porque `GET /api/v2/devoluciones/me` no publica esos parámetros. Si G5/Ventas los publica, se actualiza esta spec en un cambio aparte; el chatbot no inventa el contrato.
+
 ### Fuera de alcance
 
 - Apelar una solicitud rechazada.

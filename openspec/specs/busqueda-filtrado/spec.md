@@ -143,6 +143,7 @@ El sistema DEBE (SHALL) mostrar hasta 10 productos por carrusel, permitir cargar
 El bloque `CARRUSEL_PRODUCTOS` DEBE incluir en `datos`, además de `productos` y `partial`:
 - `total` (entero): total de coincidencias reportado por Productos para los filtros aplicados. Si la respuesta es parcial, refleja solo lo consultado y el bloque se marca `partial: true`; no se promete un total global.
 - `siguiente` (objeto o `null`): payload exacto para la acción `BUSCAR_PAGINA` con `pagina`, `q`, `categoriaId`, `marcaId`, `precioMin`, `precioMax`, `orden` y `soloOfertas`; `null` si no hay más páginas.
+- `variant` (texto, opcional): `"alternativas"` cuando el bloque proviene del reintento de alternativas cercanas de este requisito; en una búsqueda normal el campo se omite.
 
 El frontend NO DEBE calcular el total ni reconstruir filtros: muestra "Mostrando {productos.length} de {total}" y "Ver más" solo cuando `siguiente` no es `null`, y envía `siguiente` tal cual a `BUSCAR_PAGINA`.
 
@@ -154,14 +155,16 @@ El frontend NO DEBE calcular el total ni reconstruir filtros: muestra "Mostrando
 - **ENTONCES** aparecen 10 tarjetas con el texto "Mostrando 10 de 34", `datos.total=34` y `datos.siguiente` con la página 2 y los filtros normalizados; el botón "Ver más" envía `siguiente` a `BUSCAR_PAGINA` y trae la página siguiente
 
 #### Scenario: Sin resultados
-- **DADO** filtros sin coincidencias
+- **DADO** filtros sin coincidencias y sin alternativas cercanas: no hay categoría para reintentar, o el reintento por categoría y precio tampoco devuelve productos
 - **CUANDO** se busca
 - **ENTONCES** se responde "No encontré productos con esos filtros" y el resultado incluye un bloque `ACCIONES_RAPIDAS` con hasta 3 sugerencias para relajar el filtro más restrictivo (por ejemplo, `BUSCAR_PRODUCTOS` sin `precioMax` o sin `marca`); las acciones usan filtros normalizados y no inventan opciones
 
 #### Scenario: Alternativas cercanas sin coincidencias exactas
-- **DADO** una búsqueda con categoría y otros filtros (marca, talla o color) sin coincidencias, por ejemplo "zapatillas Puma negras" sin productos Puma en el catálogo
+- **DADO** una búsqueda con categoría y, si los hay, marca, precio u ofertas que no devuelve coincidencias, por ejemplo "zapatillas Puma de menos de 300 soles" sin zapatillas Puma en el catálogo
 - **CUANDO** se busca
-- **ENTONCES** el backend repite una sola vez la búsqueda conservando la categoría y el precio y quitando marca, talla y color; si encuentra productos, responde "No encontré coincidencias exactas; te muestro opciones cercanas" con un bloque `CARRUSEL_PRODUCTOS` marcado como alternativas y conserva el bloque `ACCIONES_RAPIDAS` de relajación; nunca presenta esas opciones como coincidencia exacta; si la segunda búsqueda tampoco encuentra productos, se aplica el escenario "Sin resultados"
+- **ENTONCES** el backend hace un único reintento que conserva `categoriaId`, `precioMin`, `precioMax`, `soloOfertas` y `orden`, y descarta `marcaId`, `uso` y el texto libre `q` (por donde viajan la talla y el color solo como ayuda, Req. 1); si el reintento devuelve productos, se responde "No encontré coincidencias con esos filtros; te muestro opciones cercanas" con un `CARRUSEL_PRODUCTOS` que lleva `datos.variant = "alternativas"`, `datos.total` igual a las alternativas de esa única página y `datos.siguiente = null`, y se conserva el bloque `ACCIONES_RAPIDAS` de relajación; el asistente no presenta las alternativas como coincidencia exacta ni afirma que cumplen la marca, talla, color o uso pedidos
+
+**Precedencia frente a "Sin resultados".** Este escenario gana cuando la búsqueda tiene categoría y el reintento devuelve al menos un producto: en ese caso no se responde "No encontré productos con esos filtros". "Sin resultados" aplica solo cuando no hay categoría para reintentar o cuando el reintento tampoco devuelve productos. Si el reintento falla por timeout o `5xx`, se aplica el escenario "Productos no responde" de la tolerancia a fallos.
 
 #### Scenario: Resultado parcial
 - **DADO** que Productos no responde para una parte de los datos
@@ -202,3 +205,4 @@ La capacidad se considera correctamente implementada cuando:
 
 - **D7 — Orden de búsqueda (auditoría §4).** `orden` deja de ser un parámetro ignorado y pasa a un conjunto cerrado: `relevancia | precio_asc | precio_desc | nombre_asc | nombre_desc`, con `relevancia` por defecto y `400 VALIDACION` para valores fuera del conjunto. **Aprobada:** 2026-11-21. **Estado:** Implementado (2026-11-21); código mergeado en backend #141 (`b75fbea6`) y frontend #109 (`7432d463`). **Auditoría:** [auditoría de specs 2026-11](../../../docs/auditoria-specs-2026-11.md).
 - **D8 — Alias de búsqueda, taxonomía G6 y paginación (2026-11-27).** `SEARCH_ALIASES` solo traduce `correr`/`trotar` → `running`; `CARRUSEL_PRODUCTOS.datos` expone `total` y `siguiente`; la taxonomía canónica es la de G6 (`Calzado` > `Fútbol`/`Running`, `Ropa`, `Equipamiento y Accesorios`) y los chips de marca son globales hasta que G6 publique la relación marca↔categoría. **Aprobada:** 2026-11-27. **Issues:** #122, #125, #126.
+- **D9 — Alternativas cercanas en la búsqueda (2026-12-10).** Una búsqueda con categoría que no devuelve coincidencias hace un único reintento que conserva `categoriaId`, `precioMin`/`precioMax`, `soloOfertas` y `orden`, y descarta la marca, `uso` y el texto libre `q`; la talla y el color no son filtros ni condición del reintento (Req. 1): viajan en `q` como ayuda y se pierden con él, así que las alternativas no tienen que compartir la variante pedida. Si el reintento devuelve productos, el bloque `CARRUSEL_PRODUCTOS` lleva `datos.variant = "alternativas"`, `datos.total` de esa única página y `datos.siguiente = null`, el texto aclara que son opciones cercanas y `filtrosVigentes` conserva los filtros originales para los chips de relajación; si no devuelve productos, aplica "Sin resultados". El frontend no agrega componentes: `ProductCarousel` pinta el bloque y `variant` es informativo. **Estado:** propuesta en el PR #179; se aplica al mergear. **Issues:** backend #332. **Implementación:** backend #350.

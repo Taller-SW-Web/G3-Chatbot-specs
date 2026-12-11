@@ -143,7 +143,7 @@
 | RN-CAR-12 | Los totales se recalculan en cada lectura: `subtotal` = Σ (precio regular vigente × cantidad), `descuentos[]` según la evaluación de Productos, `costoEnvio` si hay cotización, y `total`. | SPEC-11 · Req. 3 | Chatbot (descuentos de Productos) |
 | RN-CAR-13 | Una línea cuyo SKU pasó a `INACTIVO` se marca "Ya no disponible", no suma al total y queda excluida del checkout. | SPEC-11 · Req. 3 | Chatbot |
 | RN-CAR-14 | Si la evaluación de promociones no responde, el carrito muestra el subtotal con precios vigentes y el checkout queda bloqueado hasta que la evaluación responda. | SPEC-11 · Req. 3 | Chatbot |
-| RN-CAR-15 | El carrito anónimo vive ligado a la conversación y expira a los 7 días de inactividad; el cliente tiene un único carrito `ACTIVE`, que se conserva entre sesiones y dispositivos. | SPEC-11 · Req. 4 | Chatbot |
+| RN-CAR-15 | El carrito anónimo vive ligado a la conversación y expira a los 7 días de inactividad; no se comparte ni se fusiona entre conversaciones anónimas (decisión D2 de `gestion-carrito`, backend#334). El cliente autenticado tiene un único carrito `ACTIVE`, que se conserva entre sesiones y dispositivos. | SPEC-11 · Req. 4 | Chatbot |
 | RN-CAR-16 | Cuando el pedido pagado se confirma, el carrito pasa a `CONVERTED` y el cliente empieza con uno vacío. | SPEC-11 · Req. 4 | Chatbot |
 
 ## RN-CHK — Checkout y pago

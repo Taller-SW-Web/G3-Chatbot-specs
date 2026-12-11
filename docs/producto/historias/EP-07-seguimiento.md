@@ -41,7 +41,7 @@
 **Criterios de aceptación**
 - `SPEC-17 · Req. 2 · Scenario: Pedido en preparación` — el paso actual aparece resaltado, los anteriores completados y los siguientes en gris.
 - `SPEC-17 · Req. 2 · Scenario: Pedido despachado` — el estado se completa con la etiqueta y los hitos de Despacho.
-- `SPEC-17 · Req. 2 · Scenario: Pedido anulado` — se muestra "Anulado el {fecha}" con el motivo general y, si hubo pago, el aviso de reembolso.
+- `SPEC-17 · Req. 2 · Scenario: Pedido anulado` — se muestra la etiqueta "Anulado" y la fecha del hito ANULADO formateada en Lima, con el motivo general y, si hubo pago, el aviso de reembolso.
 - `SPEC-17 · Req. 5 · Scenario: Pedido ya calificado` — el detalle expone `csatEnviado: true` y el slot de calificación no se monta.
 
 **Prioridad:** Must: es el núcleo de la consulta de estado.

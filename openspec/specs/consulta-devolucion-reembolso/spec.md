@@ -35,6 +35,8 @@ Incluye:
 - Detalle: estado del expediente, tipo, motivo, evidencia (miniaturas, si las hubo), resolución y — si el resultado fue un reembolso — su estado completo.
 - Preguntas directas ("¿ya me devolvieron el dinero?", "¿aprobaron mi cambio?").
 
+> **Sin filtro de fechas (#174):** la pestaña "Reembolsos" no ofrece `desde`/`hasta` porque `GET /api/v2/devoluciones/me` no publica esos parámetros. Si G5/Ventas los publica, se actualiza esta spec en un cambio aparte; el chatbot no inventa el contrato.
+
 ### Fuera de alcance
 
 - Apelar una solicitud rechazada.
@@ -66,7 +68,7 @@ El sistema DEBE (SHALL) listar todas las solicitudes de devolución/cambio del c
 #### Scenario: Sin solicitudes
 - **DADO** un cliente sin devoluciones registradas en ningún canal
 - **CUANDO** abre la pestaña "Reembolsos"
-- **ENTONCES** se muestra "Aún no tienes solicitudes de cambio o devolución"
+- **ENTONCES** se muestra "Aún no tienes solicitudes de cambio o devolución" y, si pulsa "Consultar con el asistente", se abre una conversación nueva en el chat ejecutando la acción directa sin LLM `MIS_DEVOLUCIONES` (SPEC-05 · Requisito 13)
 
 ### Requirement: Mostrar el estado del expediente
 El sistema DEBE (SHALL) mostrar el estado del expediente con una etiqueta clara y, cuando exista, el fundamento de un rechazo.

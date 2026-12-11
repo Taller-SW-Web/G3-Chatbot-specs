@@ -177,6 +177,31 @@ El sistema DEBE (SHALL) responder un pago aprobado con `estado: PAGO_EN_PROCESO`
 - **CUANDO** se responde `POST /checkout/{id}/pago`
 - **ENTONCES** no se devuelve un `200` con `estado` nulo: la respuesta es un error problem+json `402 PAGO_RECHAZADO` (rechazo) o `503 ERROR_PROCESAMIENTO` (error de procesamiento), con `motivo` (por ejemplo `FONDOS_INSUFICIENTES`, `RECHAZADO_POR_EMISOR` o `ERROR_PROCESAMIENTO`) e `intentosRestantes`; `PAGO_EN_PROCESO` solo describe un pago aprobado; backend #182 lo declara en el OpenAPI del BFF como `ProcessPaymentResponse` (rama `feat/182-stock-cancellation-refund`, commit `f394e91`)
 
+### Requirement: Pantalla posterior al pago y recuperación al recargar
+La pantalla posterior al pago DEBE (SHALL) ser `/exito?pedidoId=<id>`, con el identificador del pedido en la query. Mientras `ultimoPedido` siga en memoria, la pantalla usa ese resumen; si no está (por ejemplo, tras recargar), DEBE (SHALL) recuperar el pedido con `GET /api/v1/pedidos/{pedidoId}` (SPEC-17), que valida la pertenencia al cliente. Un `pedidoId` ajeno o inexistente DEBE (SHALL) mostrar el estado vacío sin revelar si existe; sin sesión se aplica el flujo de sesión existente (SPEC-03). La recarga NO DEBE (SHALL NOT) repetir `POST /checkout` ni `POST /checkout/{id}/pago` (RN-CHK-19) y no se crea un endpoint nuevo.
+
+*Trazabilidad: SPEC-14 · Requisito 7; SPEC-17 · Requisito 1; frontend#246; frontend#210.*
+
+#### Scenario: Confirmación con el pedido en la URL
+- **DADO** un pago aprobado que ya tiene `pedidoId`
+- **CUANDO** se muestra la pantalla posterior al pago
+- **ENTONCES** la ruta es `/exito?pedidoId=<id>`, `OrderSuccessPage` muestra el resumen con ese pedido y "Ver estado del pedido" navega a `/pedido?pedidoId=<id>` (SPEC-17)
+
+#### Scenario: Recarga sin `ultimoPedido` en memoria
+- **DADO** una recarga de `/exito?pedidoId=<id>` y `ultimoPedido` ausente porque el store vive solo en memoria (frontend#210)
+- **CUANDO** carga la pantalla
+- **ENTONCES** se recupera el pedido con `GET /api/v1/pedidos/{pedidoId}` y se reconstruye el resumen con los datos del detalle, sin repetir `POST /checkout` ni el pago (RN-CHK-19) y sin un endpoint nuevo
+
+#### Scenario: `pedidoId` ajeno o inexistente
+- **DADO** un `/exito?pedidoId=<id>` cuyo pedido no existe o pertenece a otro cliente
+- **CUANDO** se recupera el pedido
+- **ENTONCES** el BFF responde `404 RECURSO_NO_ENCONTRADO` en ambos casos (SPEC-17) y la pantalla muestra el estado vacío "No encontré ese pedido en tu cuenta" con la acción "Ir a mis pedidos", sin revelar su existencia
+
+#### Scenario: Sin sesión
+- **DADO** un visitante sin sesión que abre `/exito?pedidoId=<id>`
+- **CUANDO** se carga la pantalla
+- **ENTONCES** se aplica el flujo de sesión existente (SPEC-03) y no se consulta el pedido
+
 ### Requirement: Vigencia del checkout
 El sistema DEBE (SHALL) expirar los checkouts no pagados en 15 minutos.
 

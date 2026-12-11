@@ -26,6 +26,8 @@ Incluye:
 - Detalle: estado, fechas, pedido, motivo, `fechaLimiteSLA` y `respuestaVisibleCliente` (si existe).
 - Preguntas directas ("¿ya me respondieron?").
 
+> **Sin filtro de fechas (#174):** el listado de reclamos no ofrece `desde`/`hasta` porque `GET /api/v2/reclamos/me` no publica esos parámetros. Si G5/Ventas los publica, se actualiza esta spec en un cambio aparte; el chatbot no inventa el contrato.
+
 ### Fuera de alcance
 
 - Responder al reclamo o continuar la conversación con el equipo de ventas desde el chat.
@@ -58,6 +60,11 @@ El sistema DEBE (SHALL) listar los reclamos del cliente autenticado (`GET /api/v
 - **DADO** un cliente sin reclamos
 - **CUANDO** consulta
 - **ENTONCES** se responde "No tienes reclamos registrados" y se ofrece "Reportar un problema con un pedido"
+
+#### Scenario: Consultar con el asistente desde el estado vacío de Reclamos
+- **DADO** un cliente autenticado en el estado vacío de Mis pedidos → Reclamos
+- **CUANDO** pulsa "Consultar con el asistente"
+- **ENTONCES** se abre una conversación nueva en el chat y se ejecuta la acción directa sin LLM `MIS_RECLAMOS` (SPEC-05 · Requisito 13), mostrando los reclamos del cliente con su estado (RN-RCL-09/10) o el aviso de que no tiene reclamos con la opción de crear uno
 
 ### Requirement: Mostrar el estado y la respuesta
 El sistema DEBE (SHALL) mostrar el estado del reclamo con su etiqueta, su plazo, y la respuesta textual registrada por Ventas cuando exista.

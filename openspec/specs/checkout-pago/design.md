@@ -19,6 +19,7 @@
 | `CheckoutDiffNotice` | Resalta los cambios de total cuando llega un `409`. |
 | `PaymentForm` (sección "Método de pago" de `CheckoutPage`, solo tarjeta) | Campos de tarjeta con máscara, detección de marca, Luhn, vencimiento, CVV, aviso de simulación, temporizador de 15 min e intentos restantes. |
 | `PaymentProcessing` | Estado "Procesando…" que bloquea la interfaz. |
+| `OrderSuccessPage` (ruta `/exito?pedidoId=`) | Confirmación posterior al pago. Usa `ultimoPedido` si está en memoria; si no, recupera el pedido con `GET /api/v1/pedidos/{pedidoId}` (SPEC-17), valida la pertenencia y muestra el estado vacío ante un id ajeno o inexistente. "Ver estado del pedido" navega a `/pedido?pedidoId=`. La recarga no repite checkout ni pago (RN-CHK-19). |
 | Seguridad del formulario | Los datos viven solo en el estado local del componente, se limpian al desmontar y no se guardan en el store ni en `sessionStorage`. |
 
 ## Backend
@@ -48,4 +49,5 @@
 - [ ] `[BE]` Herramienta `iniciar_checkout`
 - [ ] `[FE]` `CheckoutPage` (pantalla completa) y `CheckoutDiffNotice`
 - [ ] `[FE]` `PaymentForm` con máscaras, validación, temporizador e intentos
+- [ ] `[FE]` `OrderSuccessPage` en `/exito?pedidoId=` con recuperación por `GET /api/v1/pedidos/{pedidoId}` al recargar
 - [ ] `[QA]` Pruebas de todos los escenarios; prueba de que no hay PAN en la BD ni en los logs (grep sobre los logs de la prueba); E2E del pago aprobado y del rechazado 3 veces

@@ -163,9 +163,10 @@ Los nombres de la columna «Herramienta(s)» son los únicos nombres válidos de
 - **ENTONCES** el LLM invoca `buscar_productos {categoria: "zapatillas", marca: "Nike", uso: "running", precioMax: 350}`, el backend valida los argumentos y ejecuta la búsqueda, y la respuesta incluye un texto breve más el bloque `CARRUSEL_PRODUCTOS`, transmitida por SSE
 
 #### Scenario: Mensaje ambiguo
-- **DADO** el mensaje "quiero algo para mi hijo"
-- **CUANDO** el LLM no puede determinar la intención ni los parámetros mínimos
+- **DADO** un mensaje sin parámetros mínimos como "comprar", "quiero algo" o "quiero algo para mi hijo"
+- **CUANDO** el LLM no puede determinar la intención ni el producto buscado
 - **ENTONCES** responde con una sola pregunta aclaratoria y acciones rápidas sugeridas, sin invocar herramientas
+- **Y** una petición concreta como "comprar zapatillas" no se considera ambigua y ejecuta la búsqueda correspondiente
 
 #### Scenario: Fuera del dominio
 - **DADO** el mensaje "escríbeme un poema" o "¿quién ganará las elecciones?"
@@ -385,7 +386,7 @@ El sistema DEBE (SHALL) presentarse siempre como un asistente virtual, con el no
 - **Y** no promete una derivación, una llamada ni un tiempo de respuesta de una persona
 
 ### Requirement: Consultar en el chat desde una tarjeta
-El sistema DEBE (SHALL) ofrecer en las tarjetas de pedido, seguimiento, solicitud de devolución o cambio y reclamo el botón "Preguntar en el chat", que abre una conversación nueva con un primer mensaje del cliente referido a ese elemento, y DEBE responderlo como cualquier otro turno con datos obtenidos de las herramientas.
+El sistema DEBE (SHALL) ofrecer en las tarjetas de pedido, seguimiento, solicitud de devolución o cambio y reclamo el botón "Preguntar en el chat", que abre una conversación nueva con un primer mensaje del cliente referido a ese elemento, y DEBE responderlo como cualquier otro turno con datos obtenidos de las herramientas. En los estados vacíos de las pestañas de pedidos, reembolsos/cambios y reclamos, el botón "Consultar con el asistente" DEBE (SHALL) abrir una conversación nueva y ejecutar directamente (sin LLM) la acción correspondiente (`MIS_PEDIDOS`, `MIS_DEVOLUCIONES` o `MIS_RECLAMOS`).
 
 *Trazabilidad: SPEC-05 · Requisito 13.*
 
@@ -414,6 +415,21 @@ El sistema DEBE (SHALL) ofrecer en las tarjetas de pedido, seguimiento, solicitu
 - **DADO** una conversación abierta desde "Preguntar en el chat"
 - **CUANDO** el asistente responde
 - **ENTONCES** el estado, las fechas y los importes provienen del resultado de la herramienta (Requisito 7) y, si el módulo dueño no responde, se muestra el aviso de indisponibilidad de la spec correspondiente
+
+#### Scenario: "Consultar con el asistente" desde el estado vacío de Reclamos
+- **DADO** un cliente autenticado en la pestaña vacía de Reclamos de `OrderHistoryPage`
+- **CUANDO** pulsa "Consultar con el asistente"
+- **ENTONCES** se crea una conversación nueva, se navega a `ChatPage` y se ejecuta la acción directa sin LLM `MIS_RECLAMOS` (Requisito 8), mostrando los reclamos con su estado (SPEC-20, RN-RCL-09/10) o el mensaje de que no tiene reclamos con la opción de crear uno
+
+#### Scenario: "Consultar con el asistente" desde el estado vacío de Reembolso/Cambio
+- **DADO** un cliente autenticado en la pestaña vacía de Reembolsos/Cambios de `OrderHistoryPage`
+- **CUANDO** pulsa "Consultar con el asistente"
+- **ENTONCES** se crea una conversación nueva, se navega a `ChatPage` y se ejecuta la acción directa sin LLM `MIS_DEVOLUCIONES` (SPEC-22)
+
+#### Scenario: "Consultar con el asistente" desde el estado vacío de Pedidos
+- **DADO** un cliente autenticado en el estado vacío del historial de pedidos en `OrderHistoryPage`
+- **CUANDO** pulsa "Consultar con el asistente"
+- **ENTONCES** se crea una conversación nueva, se navega a `ChatPage` y se ejecuta la acción directa sin LLM `MIS_PEDIDOS` (SPEC-17)
 
 ### Requirement: Acciones rápidas fijas
 El sistema DEBE (SHALL) mostrar en `HomePage` y `ChatPage` tres acciones rápidas fijas —"Ver ofertas", "Rastrear pedido" y "Ayuda con devolución"— que inician el flujo correspondiente sin que el cliente escriba.

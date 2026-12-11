@@ -13,7 +13,7 @@ Mapa de archivos:
 
 | Archivo | Contiene |
 |---|---|
-| `app/globals.css` | Todos los tokens `@theme`, clases `.wf-*`, keyframes, `.wf-phone`, foco |
+| `app/globals.css` | Todos los tokens `@theme`, clases `.wf-*`, keyframes, shell de pantalla completa, `.wf-phone` (solo wireframe), foco |
 | `app/layout.tsx` | Carga `Inter` + `Oswald` con variables `--font-sans` / `--font-display`, `lang="es"` |
 | `app/page.tsx` | Las 13 pantallas + `IconBtn`, `PlaceholderImg`, `SectionLabel`, `AttachmentPopup`, `ProductModal`, `AuthModal`, `Sidebar`, etc. |
 | `app/components/StatusBadge.tsx` | Server Component de badges de estado + `STATUS_VARIANT_MAP` |
@@ -69,9 +69,9 @@ Mapa de archivos:
 
 | Token | Hex | Uso |
 |---|---|---|
-| `surface/ink` | `#1B1812` | Header, burbuja usuario, botones oscuros (`bg-surface-ink text-text-inverse`), fondo `body` (`--background`), hero, `Total a pagar`, tabs activos, tallas activas, dots paginación activos, overlay `bg-surface-ink/60` |
+| `surface/ink` | `#1B1812` | Header, burbuja usuario, botones oscuros (`bg-surface-ink text-text-inverse`), hero, `Total a pagar`, tabs activos, tallas activas, dots paginación activos, overlay `bg-surface-ink/60` |
 | `surface/ink-soft` | `#26221A` | `IconBtn` header, hover sidebar (`hover:bg-surface-ink-soft`), gradiente `PlaceholderImg`, hero "1 / 4", icono camión en seguimiento |
-| `surface/cloud` | `#F7F5F0` | Fondo del teléfono y de todas las pantallas (`bg-surface-cloud`), hover filas buscar, steppers |
+| `surface/cloud` | `#F7F5F0` | Fondo de la app y de todas las pantallas (`bg-surface-cloud`), hover filas buscar, steppers. También es el fondo de los wireframes con marco de teléfono. |
 | `surface/cloud-subtle` | `#EDEAE2` | Divisores (`divide-surface-cloud-subtle`), tabs auth, dropzone evidencia punteada |
 
 ### 2.4 Texto
@@ -107,10 +107,10 @@ Reglas: rojo/naranja ember **nunca** es estado. Todo badge = **icono + texto**, 
 
 ### 2.7 Fondos y decorativos fuera de tokens
 
-- `body`: `#14100B` + 2 radiales (halo volt `rgba(195,229,4,.08)` arriba + puntos `rgba(247,245,240,.07)` trama `22px`).
+- `body`: `#F7F5F0` (`surface/cloud`), fondo neutro y sin trama. El fondo `#14100B` con halo volt y puntos de los mockups queda solo en los wireframes.
 - `PlaceholderImg`: `linear-gradient(135deg, ink-soft, signal-soft, ink)` + esquina volt.
 - Hero: `repeating-linear-gradient(115deg, transparent 0 40px, rgba(247,103,7,.14) 40px 42px, transparent 42px 90px, rgba(195,229,4,.10) 90px 92px)` + `.inka-energy-bar` (`linear-gradient(90deg, action-primary, volt, signal)`, `120×6px`, `radius-full`).
-- `.wf-phone`: `border: 2px solid #000` + `box-shadow: 0 0 0 6px rgba(247,245,240,.06), 0 30px 80px rgba(0,0,0,.55)`.
+- `.wf-phone` (solo wireframe): `border: 2px solid #000` + `box-shadow: 0 0 0 6px rgba(247,245,240,.06), 0 30px 80px rgba(0,0,0,.55)`. No se aplica al `AppShell` ni a pantallas de producción.
 - Blanco puro `#FFF`: tarjetas, burbuja bot, chips, inputs, footers.
 
 ---
@@ -131,7 +131,7 @@ const oswald = Oswald({ subsets: ["latin"], weight: ["500", "700"], variable: "-
 - `body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }`.
 - `h1,h2,h3,.font-heading { font-family: display; weight 700; UPPERCASE; letter-spacing .02em; line-height 1.1; }`.
 - `button { font-family: inherit; cursor: pointer; }`.
-- `.wf-phone { font-variant-numeric: tabular-nums; }` (cantidades, precios y badges siempre tabulares).
+- `.wf-phone` y el shell de la app usan `font-variant-numeric: tabular-nums` (cantidades, precios y badges siempre tabulares).
 - **Display Oswald 700 MAYÚSCULAS solo H1/H2/H3 + nombres de producto.** Todo lo demás Inter. Prohibido Oswald en body/labels/auxiliares.
 
 ### 3.2 Escala (Figma + ajuste real en mockups)
@@ -180,13 +180,13 @@ Gaps reales más usados: `gap-1/1.5/2/3/4`, `px-3/py-2.5/py-3/py-3.5`, burbujas 
 | `sm` | 8px | Botones `.wf-btn`, inputs `.wf-input` |
 | `md` | 12px | Tarjetas `.wf-card`, `PlaceholderImg`, modales chicos (`rounded-md`) |
 | `lg` | 16px | Modales/sheets grandes (`rounded-lg` hero, `rounded-t-lg` sheets) |
-| `full` | 999px | Badges, chips, pills, steppers redondos, teléfono **36px** (`.wf-phone`) |
+| `full` | 999px | Badges, chips, pills, steppers redondos, teléfono **36px** (`.wf-phone`, solo wireframe) |
 
 ### 4.3 Sombras y bordes
 
 - `.wf-card { box-shadow: 0 1px 0 rgba(27,24,18,.08); }` — única sombra de tarjetas.
 - `.wf-check { box-shadow: 0 0 0 5px volt-soft, 0 0 0 6.5px ink; animation: pop .35s … }` — check circular éxito.
-- `.wf-phone`: borde 2px negro + doble sombra exterior (ver §2.7).
+- `.wf-phone` (solo wireframe): borde 2px negro + doble sombra exterior (ver §2.7).
 - Divisores: `divide-surface-cloud-subtle`, `border-dashed border-border-default` en resúmenes.
 
 ### 4.4 Grilla responsive (12 columnas siempre)
@@ -200,7 +200,7 @@ Gaps reales más usados: `gap-1/1.5/2/3/4`, `px-3/py-2.5/py-3/py-3.5`, burbujas 
 | Desktop ≥1200px | 32 / 24 / 1140 | hasta 4/fila |
 | ≥1408px | 40 / 24 / 1320 | — |
 
-Teléfono fijo: `max-width 430px`, `height: max(600px, min(880px, 100dvh-2rem))`, `min-height 600px`, columna flex con `main` scroll interno (`overflow-y-auto no-scrollbar`) y footers `sticky bottom-0`.
+El shell de producción ocupa el viewport y limita el contenido a **1200 px** de lectura (§10). Los máximos de la tabla son referencia de la grilla de los wireframes: el valor de 1320 px no se aplica en producción y los anchos menores se conservan. El marco de teléfono de 430 px (`.wf-phone`) queda solo como referencia de wireframe.
 
 ---
 
@@ -298,9 +298,18 @@ Estilo Tabler: lienzo 24×24, trazo 2px, `currentColor`, separación icono-texto
 
 ---
 
-## 10. Frame móvil y fondo exterior
+## 10. Pantalla completa y ancho de lectura
 
-`.wf-phone`: `width 100% / max 430px` centrado, alto dispositivo (`max(600px, min(880px, 100dvh-2rem))`), `radius 36px`, `overflow hidden`, columna flex, `bg cloud`, borde 2px negro + doble sombra. `body` (`min-h-full flex flex-col items-center py-4 px-3 font-sans`): fondo `#14100B` con halo volt y trama de puntos. `main` scrollea por dentro; header (`sticky top-0 z-20`) y composer/subtotal (`sticky bottom-0`) siempre anclados.
+La app es web, **pantalla completa** y mobile-first (regla del `AGENTS.md` del frontend; patrón ChatGPT / WhatsApp Web). El shell ocupa el viewport: `width: 100%`, `min-height: 100dvh`, sin bisel, sin borde de teléfono y sin fondo punteado.
+
+- **Fondo neutro:** `surface/cloud` (`#F7F5F0`) en `body` y en el shell; se elimina el fondo `#14100B` con halo volt y trama de puntos de los mockups. Header y footers conservan sus tokens (`surface/ink`, blanco).
+- **Ancho máximo de lectura:** **1200 px**, centrado con los márgenes y gutters de §4.4. El repo no tenía un ancho de shell porque todo vivía en el marco de 430 px; 1200 px es el valor elegido para escritorio y no se hereda de otra pantalla. Por encima de 1200 px el contenido no crece y el fondo neutro ocupa el resto.
+- **Scroll:** `main` conserva el scroll interno (`overflow-y-auto no-scrollbar`); header (`sticky top-0 z-20`) y composer/subtotal (`sticky bottom-0`) siguen anclados al viewport. En escritorio el composer se limita al mismo contenedor de 1200 px.
+- **Móvil real:** la app usa el viewport completo; no se simula un dispositivo dentro de otro.
+
+`.wf-phone` queda **solo como referencia de wireframe** (ver §2.7, §4.3 y `docs/wireframes/README.md`): no se aplica al `AppShell` ni a ninguna pantalla de producción. Los wireframes pueden seguir mostrando el marco de 430 px para comunicar la intención mobile-first; no es el layout de la app.
+
+**H-01 (espacio vacío sobre el aviso de privacidad):** queda fuera de este cambio de layout. Si el espacio persiste con la pantalla completa, se reporta como issue aparte; este documento solo fija el shell y el ancho de lectura.
 
 ---
 

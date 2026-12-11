@@ -158,6 +158,11 @@ El frontend NO DEBE calcular el total ni reconstruir filtros: muestra "Mostrando
 - **CUANDO** se busca
 - **ENTONCES** se responde "No encontré productos con esos filtros" y el resultado incluye un bloque `ACCIONES_RAPIDAS` con hasta 3 sugerencias para relajar el filtro más restrictivo (por ejemplo, `BUSCAR_PRODUCTOS` sin `precioMax` o sin `marca`); las acciones usan filtros normalizados y no inventan opciones
 
+#### Scenario: Alternativas cercanas sin coincidencias exactas
+- **DADO** una búsqueda con categoría y otros filtros (marca, talla o color) sin coincidencias, por ejemplo "zapatillas Puma negras" sin productos Puma en el catálogo
+- **CUANDO** se busca
+- **ENTONCES** el backend repite una sola vez la búsqueda conservando la categoría y el precio y quitando marca, talla y color; si encuentra productos, responde "No encontré coincidencias exactas; te muestro opciones cercanas" con un bloque `CARRUSEL_PRODUCTOS` marcado como alternativas y conserva el bloque `ACCIONES_RAPIDAS` de relajación; nunca presenta esas opciones como coincidencia exacta; si la segunda búsqueda tampoco encuentra productos, se aplica el escenario "Sin resultados"
+
 #### Scenario: Resultado parcial
 - **DADO** que Productos no responde para una parte de los datos
 - **CUANDO** se arma el bloque

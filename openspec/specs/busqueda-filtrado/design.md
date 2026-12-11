@@ -24,6 +24,7 @@
 | `AppliedFiltersBar` | Chips de los filtros aplicados, con acción de quitar cada uno. |
 | `LoadMoreButton` | Envía `CARRUSEL_PRODUCTOS.datos.siguiente` a la acción `BUSCAR_PAGINA`; no reconstruye filtros. |
 | `EmptyResults` | Mensaje y hasta 3 acciones de `ACCIONES_RAPIDAS` para relajar el filtro más restrictivo. |
+| `NearbyAlternatives` | Sin coincidencias con categoría y marca, talla o color: una sola búsqueda adicional que conserva categoría y precio y quita marca, talla y color; sus productos van en `CARRUSEL_PRODUCTOS` con `datos.variant = "alternativas"`, junto con las acciones de relajación. |
 
 ## Backend
 

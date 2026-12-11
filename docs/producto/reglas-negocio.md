@@ -49,7 +49,7 @@
 | RN-IDE-19 | No se puede iniciar el checkout sin un contacto verificado: por defecto el correo del perfil (`GET /auth/me`), verificado por G7; el celular es opcional y una verificación local vigente para el número actual se acepta como alternativa. Si no se puede confirmar, se responde `403 CONTACTO_NO_VERIFICADO` (defensivo). En modo legado (`REQUIRE_PHONE_VERIFICATION=true`) se exige el celular y aplica `403 CELULAR_NO_VERIFICADO`. | SPEC-04 · Req. 1 | Chatbot |
 | RN-IDE-20 | El OTP de celular tiene 6 dígitos, vence a los 5 minutos, admite 3 intentos y como máximo 3 envíos cada 15 minutos; el envío es simulado por un adaptador propio. | SPEC-04 · Req. 2 | Chatbot |
 | RN-IDE-21 | El número celular no se puede cambiar desde el chat; el cambio se hace en el perfil de cuenta, fuera del canal. | SPEC-04 · Req. 3 | Seguridad |
-| RN-IDE-22 | "Mi cuenta" es de solo lectura; el último documento se proyecta enmascarado desde `checkout.summary.contacto`, el celular se muestra enmascarado con el estado de verificación local y ningún dato se envía al LLM. | SPEC-03 · Req. 7; SPEC-04 · Req. 3 | Chatbot |
+| RN-IDE-22 | "Mi cuenta" es de solo lectura; el último documento de una compra completada se proyecta enmascarado desde `checkout.summary.contacto` (el número completo solo se entrega al dueño en `GET /api/v1/checkout/ultimo-documento`, para prellenar el checkout, con `Cache-Control: no-store`), el celular se muestra enmascarado con el estado de verificación local y ningún dato se envía al LLM. | SPEC-03 · Req. 7; SPEC-04 · Req. 3 | Chatbot |
 
 ## RN-CNV — Motor de conversación
 
@@ -151,7 +151,7 @@
 | ID | Regla | Fuente | Dueño de la regla |
 |---|---|---|---|
 | RN-CHK-01 | El documento del comprador es siempre obligatorio: `DNI` = 8 dígitos (`^[0-9]{8}$`); `RUC` = 11 dígitos que empiezan por 10, 15, 17 o 20; `CE` = 8 a 12 alfanuméricos (`^[a-zA-Z0-9]{8,12}$`); `PASAPORTE` = 6 a 12 alfanuméricos (`^[a-zA-Z0-9]{6,12}$`). Un formato que no corresponde al tipo se rechaza con `400 DATO_INVALIDO`. | SPEC-12 · Req. 1 | Ventas (acuerdo A14) |
-| RN-CHK-02 | El documento se prellena con el último usado en una compra del canal (guardado en `checkout.summary`), nunca desde el perfil de Seguridad, y queda editable. | SPEC-12 · Req. 1 | Chatbot |
+| RN-CHK-02 | El documento se prellena con el de la última compra completada del canal (checkout en `PAYMENT_APPROVED` o `CONFIRMED`, guardado en `checkout.summary`; los intentos `PENDING_PAYMENT`, `FAILED` y `EXPIRED` no cuentan), nunca desde el perfil de Seguridad, y queda editable. Se obtiene con `GET /api/v1/checkout/ultimo-documento`. | SPEC-12 · Req. 1 | Chatbot |
 | RN-CHK-03 | Para cotizar o pagar, `destinatario` es obligatorio, `direccion` tiene al menos 5 caracteres y `distrito` se elige de un selector de ubigeo obligatorio (resuelve `departamento` y `provincia`). | SPEC-12 · Req. 2 | Chatbot |
 | RN-CHK-04 | Guardar la dirección en Seguridad es opcional; si el guardado falla, el checkout continúa y se informa al cliente. | SPEC-12 · Req. 3 | Chatbot |
 | RN-CHK-05 | La modalidad de envío es siempre `DELIVERY`; no hay retiro en tienda en este canal. | SPEC-12 · Req. 4 | Chatbot |

@@ -26,6 +26,7 @@
 |---|---|
 | `GET /api/v1/direcciones` | Proxy a Seguridad con el token del cliente, usado solo para prellenar. |
 | `POST /api/v1/envio/cotizar {destinatario, direccion, distrito, referencia?}` | Reúne `destino` y `lineas` desde el carrito, consulta a Despacho y guarda el snapshot en el checkout. |
+| `GET /api/v1/checkout/ultimo-documento` | Solo del cliente autenticado (`require_customer`; `401 REQUIERE_SESION` sin sesión). Responde `200 {tipo, numero}` con el documento completo de su última compra completada (`summary.contacto` de un checkout en `PAYMENT_APPROVED` o `CONFIRMED`; `PENDING_PAYMENT`, `FAILED` y `EXPIRED` se ignoran) o `404 SIN_COMPRA_COMPLETADA` si no hay ninguna. Incluye `Cache-Control: no-store` en `200` y `404`; el número nunca se registra en logs. Se declara antes de `GET /api/v1/checkout/{id}` para que el segmento literal no se interprete como id. Solo prellena `BuyerDocumentSection`; `/sesion/perfil` sigue enmascarado. |
 | `EnvioService` | Construye el payload real de Despacho a partir del carrito: `destino` + `lineas` con `sku` y `cantidad`; no calcula ni envía peso ni volumen. |
 | `DespachoClient.cotizar()` | Timeout de 4 s; arma `POST /api/v1/cotizaciones` con los campos reales y normaliza los errores propios de Despacho. |
 | `GuardarDireccionOpcional` | Se ejecuta junto a la creación del pedido (SPEC-15) solo si `guardarDireccion` es `true`; llama a Seguridad y, si falla, no bloquea el checkout: devuelve `avisoDireccion` con "No pudimos guardar tu dirección para la próxima vez". |
@@ -60,7 +61,8 @@
 - [ ] `[BE]` `EnvioService` y `DespachoClient` con el nuevo payload `destino + lineas` y el mapeo de errores
 - [ ] `[BE]` Endpoint `envio/cotizar` con los nombres de campo alineados a Ventas
 - [ ] `[BE]` `GuardarDireccionOpcional` integrado en la creación del pedido, con `guardarDireccion` y `avisoDireccion` no bloqueante
-- [ ] `[FE]` `BuyerDocumentSection` con prellenado del último documento usado
+- [x] `[BE]` Endpoint `GET /api/v1/checkout/ultimo-documento` (última compra completada, solo del dueño, `no-store`)
+- [ ] `[FE]` `BuyerDocumentSection` con prellenado del último documento usado desde `GET /api/v1/checkout/ultimo-documento`
 - [ ] `[FE]` `AddressSection` (campos libres + selector de distrito + checkbox de guardado)
 - [ ] `[FE]` `ShippingQuote` embebido en `CheckoutPage`
 - [ ] `[QA]` Pruebas de todos los escenarios (documento, cobertura, sin cobertura, timeout, recotización y guardado fallido no bloqueante)

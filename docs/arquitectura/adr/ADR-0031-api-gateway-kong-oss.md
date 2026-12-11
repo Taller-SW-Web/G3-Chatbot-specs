@@ -156,13 +156,22 @@ En la presentación del Hito 5 el docente observó que Kong OSS en modo DB-less 
 - Más variables y secretos que operar en Railway y Vercel (`KONG_CLUSTER_*`, `GATEWAY_API_KEY`).
 - Omitir el plugin de inyección de `X-Gateway-Secret` en Konnect deja el canal fuera de servicio (`403 GATEWAY_REQUIRED`).
 
-### Evidencia pendiente (seguimiento de specs#157)
+### Evidencia en producción (2026-12-10, specs#157)
 
-Pendiente hasta el despliegue en producción; no se registran valores hasta contar con la evidencia:
+- **Developer Portal:** <https://f0c75d8c76d5.us.kongportals.com/> (responde `200`).
+- **Data Plane:** el Control Plane `g3-chatbot-prod` muestra un nodo `3.9.1.2` en estado «Connected», «In sync» y «Compatible» (despliegue de Railway `10828123`). Captura: [data plane connected](../capturas/konnect-2026-12-10-data-plane-connected.png).
+- **Consumidor y API key:** `key-auth` activo en las siete rutas `/api/v1/*` (solo cabecera `apikey`, `hide_credentials: true`, sin `key_in_query`). El consumidor `g3-chatbot-frontend` usa la API key que el proxy de Next.js inyecta desde `GATEWAY_API_KEY`.
+- **Analytics:** en las últimas 6 horas el consumidor `g3-chatbot-frontend` registra 24 peticiones en la ruta `chatbot-api-v1`, 3 respuestas `401` (intentos de autenticación fallidos), ningún `5xx` y una latencia media de 2058 ms. Capturas: [resumen](../capturas/konnect-2026-12-10-consumer-analytics-resumen.png), [peticiones](../capturas/konnect-2026-12-10-consumer-peticiones.png), [latencia, rutas y errores](../capturas/konnect-2026-12-10-consumer-latencia-rutas-errores.png), [errores de autenticación](../capturas/konnect-2026-12-10-consumer-errores-autenticacion.png).
+- **Pruebas en vivo (2026-12-10):**
 
-- URL pública del Developer Portal.
-- Evidencia de que el Data Plane figura como «Connected» en Konnect.
-- Evidencia de Analytics y de atribución de las peticiones al consumidor `g3-chatbot-frontend`.
+  | Petición | Resultado |
+  |---|---|
+  | `GET /health` directo al gateway | `200` |
+  | `GET /api/v1/catalogo/productos` directo, sin `apikey` | `401` |
+  | Igual, con una `apikey` inválida | `401` |
+  | Igual, con la clave en la query (`?apikey=`) | `401` |
+  | `GET /api/v1/catalogo/productos` vía `g3-chatbot-frontend.vercel.app` | `200` |
+  | `POST /api/v1/chat/conversaciones` vía Vercel (prueba de SebJoq21) | `201` |
 
 ### Referencias de la enmienda
 

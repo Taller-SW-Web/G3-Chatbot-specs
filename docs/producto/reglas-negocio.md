@@ -12,15 +12,15 @@
 | Área | Épica | Reglas |
 |---|---|---|
 | `IDE` | Identidad y sesión | 22 |
-| `CNV` | Motor de conversación | 46 |
+| `CNV` | Motor de conversación | 47 |
 | `CAT` | Descubrimiento de productos | 17 |
 | `CAR` | Carrito y stock | 16 |
-| `CHK` | Checkout y pago | 27 |
+| `CHK` | Checkout y pago | 28 |
 | `PED` | Grabación y confirmación del pedido | 14 |
 | `SGT` | Seguimiento de pedidos | 15 |
-| `RCL` | Reclamos | 11 |
+| `RCL` | Reclamos | 12 |
 | `DEV` | Devoluciones y reembolsos | 14 |
-| **Total** | | **182** |
+| **Total** | | **185** |
 
 ---
 
@@ -55,7 +55,7 @@
 
 | ID | Regla | Fuente | Dueño de la regla |
 |---|---|---|---|
-| RN-CNV-01 | Una conversación sin mensajes no aparece en el listado; su título se deriva del primer mensaje del cliente con un máximo de 40 caracteres. | SPEC-05 · Req. 1 | Chatbot |
+| RN-CNV-01 | Una conversación sin mensajes no aparece en el listado; su título se deriva del primer mensaje del cliente de forma determinista, sin una llamada extra al LLM: se quitan saludos y muletillas, se recorta la puntuación de los extremos, se colapsan los espacios sobrantes y se trunca a 40 caracteres; si no queda texto útil, se usa "Nueva conversación". El título se calcula después de la redacción de datos sensibles (RN-CNV-14). | SPEC-05 · Req. 1 | Chatbot |
 | RN-CNV-02 | El listado de conversaciones se ordena por último mensaje en orden descendente; al retomar una conversación se cargan sus últimos 50 mensajes. | SPEC-05 · Req. 1 | Chatbot |
 | RN-CNV-03 | Las conversaciones anónimas (cookie `chat_sid`) quedan ligadas al `customer_id` al iniciar sesión. | SPEC-05 · Req. 1 | Chatbot |
 | RN-CNV-04 | La pantalla de inicio muestra un grid de hasta 4 productos en oferta y no requiere sesión; la conversación se crea al enviar el primer mensaje, no antes. | SPEC-05 · Req. 2 | Chatbot |
@@ -88,7 +88,7 @@
 | RN-CNV-31 | "Preguntar en el chat" abre siempre una conversación nueva con el identificador contextual y responde con la herramienta de la capacidad correspondiente; "Consultar con el asistente" en los estados vacíos de Reclamos, Reembolso/Cambio y Pedidos abre una conversación nueva y ejecuta la acción directa sin LLM (`MIS_RECLAMOS`, `MIS_DEVOLUCIONES` o `MIS_PEDIDOS`). | SPEC-05 · Req. 13 | Chatbot |
 | RN-CNV-32 | Las acciones rápidas fijas "Ver ofertas", "Rastrear pedido" y "Ayuda con devolución" están visibles en Inicio y Conversación, se ejecutan directamente y se registran en historial; las dos acciones protegidas requieren sesión y continúan tras login. | SPEC-05 · Req. 14 | Chatbot |
 | RN-CNV-33 | Galería y cámara usan las mismas validaciones de formato, tamaño y cantidad; la cámara se abre con el selector nativo, no se persiste un permiso propio y una foto mayor de 5 MB se rechaza sin compresión. | SPEC-23 · Req. 1 y RNF (Privacidad) | Chatbot |
-| RN-CNV-34 | 👍, 👎 y "Copiar" se muestran bajo cada bloque de respuesta del asistente; hay una sola reacción vigente por mensaje y por quien reacciona (cambiarla la reemplaza) y "Copiar" no se registra en el backend. | SPEC-24 · Req. 1 | Chatbot |
+| RN-CNV-34 | Solo la última respuesta del asistente muestra 👍, 👎 y "Copiar"; las respuestas anteriores muestran solo "Copiar" y, si tienen una reacción registrada, la conservan como estado estático. Hay una sola reacción vigente por mensaje y por quien reacciona (cambiarla la reemplaza, solo en la última respuesta) y "Copiar" no se registra en el backend. | SPEC-24 · Req. 1 | Chatbot |
 | RN-CNV-35 | La reacción se marca de inmediato en la UI; si falla el registro, se reintenta en segundo plano sin mostrar error ni bloquear el chat. | SPEC-24 · Req. 1 | Chatbot |
 | RN-CNV-36 | La calificación de la entrega se ofrece solo al pie del detalle de un pedido `ENTREGADO` que el cliente no ha calificado; no es una ventana emergente ni se pide de forma proactiva al entregarse el pedido. | SPEC-24 · Req. 2 y Fuera de alcance | Ventas (solo califica pedidos `ENTREGADO`, `422 ORDER_NOT_DELIVERED`); Chatbot (ubicación) |
 | RN-CNV-37 | Las caritas se envían a Ventas como `puntuacion` 5 (feliz), 3 (neutral) y 1 (triste), con comentario opcional; la calificación de la entrega no se guarda como calificación propia del chatbot. Cualquier otro valor responde `400 VALIDACION` antes de llamar a Ventas. | SPEC-24 · Req. 2 | Ventas (escala acordada con Marketplace); Chatbot (validación) |
@@ -101,6 +101,7 @@
 | RN-CNV-44 | Cada sugerencia o bug avisa al equipo con un correo interno por el outbox de SPEC-16; si ese correo falla, la sugerencia no se pierde ni se muestra como fallida al cliente. | SPEC-24 · Req. 5 | Chatbot |
 | RN-CNV-45 | Más de 30 reacciones por minuto de un cliente o `chat_sid` se ignoran en silencio; con 5 sugerencias o bugs en una hora, la siguiente se rechaza con "Ya enviaste varias sugerencias, intenta en un rato". | SPEC-24 · Req. 6 | Chatbot |
 | RN-CNV-46 | Un `422 ORDER_NOT_DELIVERED` de Ventas al calificar se muestra como "Solo puedes calificar pedidos entregados", sin tratarlo como error de red; el detalle se refresca y, si el pedido ya no está `ENTREGADO`, el bloque deja de mostrarse. El frontend no envía `clienteId`: el backend lo arma con el `sub` del token. | SPEC-24 · Req. 2 | Ventas (`422`); Chatbot (texto y `clienteId`) |
+| RN-CNV-47 | El carrusel del banner de ofertas de Home avanza solo cada 5–7 s, se pausa con hover, foco de teclado y toque, ofrece un control visible de pausa/reanudar y no avanza con `prefers-reduced-motion: reduce`; los indicadores manuales se mantienen (WCAG 2.2.2). | SPEC-05 · Req. 2 | Chatbot |
 
 ## RN-CAT — Descubrimiento de productos
 
@@ -138,7 +139,7 @@
 | RN-CAR-08 | El carrito admite como máximo 20 líneas (SKU distintos). | SPEC-11 · Req. 1 | Chatbot |
 | RN-CAR-09 | Agregar un SKU que ya está en el carrito suma la cantidad a la línea existente; no se duplica la línea. | SPEC-11 · Req. 1 | Chatbot |
 | RN-CAR-10 | Bajar a 0 la cantidad de una línea la elimina; la eliminación se puede deshacer durante 10 s. | SPEC-11 · Req. 2 | Chatbot |
-| RN-CAR-11 | Vaciar el carrito exige confirmación en la UI; al confirmar, el carrito queda sin líneas, sin cupón y sin envío. | SPEC-11 · Req. 2 | Chatbot |
+| RN-CAR-11 | Vaciar el carrito exige confirmación en la UI; al confirmar, el carrito queda sin líneas, sin cupón y sin envío, y no se ofrece "Deshacer" (decisión D1 de `gestion-carrito`). | SPEC-11 · Req. 2 | Chatbot |
 | RN-CAR-12 | Los totales se recalculan en cada lectura: `subtotal` = Σ (precio regular vigente × cantidad), `descuentos[]` según la evaluación de Productos, `costoEnvio` si hay cotización, y `total`. | SPEC-11 · Req. 3 | Chatbot (descuentos de Productos) |
 | RN-CAR-13 | Una línea cuyo SKU pasó a `INACTIVO` se marca "Ya no disponible", no suma al total y queda excluida del checkout. | SPEC-11 · Req. 3 | Chatbot |
 | RN-CAR-14 | Si la evaluación de promociones no responde, el carrito muestra el subtotal con precios vigentes y el checkout queda bloqueado hasta que la evaluación responda. | SPEC-11 · Req. 3 | Chatbot |
@@ -176,6 +177,7 @@
 | RN-CHK-25 | Cada checkout admite como máximo 3 intentos de pago; al tercer fallo pasa a `FAILED`, se solicita la anulación del pedido y el carrito vuelve a `ACTIVE`. | SPEC-14 · Req. 5 | Chatbot |
 | RN-CHK-26 | Un checkout no pagado expira a los 15 minutos (`410 CHECKOUT_EXPIRADO`); un job revisa cada minuto, marca `EXPIRED` y encola la anulación del pedido. | SPEC-14 · Req. 6 | Chatbot |
 | RN-CHK-27 | `BuyerDocumentSection` muestra "El documento del comprobante puede ser distinto al de tu cuenta."; el documento ingresado se usa solo en el pedido actual y no modifica el perfil. | SPEC-12 · Req. 1 | Chatbot |
+| RN-CHK-28 | `CheckoutPage` muestra el cupón que trae el resumen del checkout (código y descuento) en solo lectura, con un enlace "Cambiar" que vuelve al carrito; no permite aplicar, reemplazar ni quitar cupones, acciones que siguen solo en el carrito o por el chat. | SPEC-13 · Req. 6; SPEC-14 · Req. 2 | Chatbot |
 
 ## RN-PED — Grabación y confirmación del pedido
 
@@ -231,6 +233,7 @@
 | RN-RCL-09 | Estados y etiquetas: `REGISTRADO` = "Recibido", `EN_PROCESO` = "En revisión", `ATENDIDO` = "Respondido", `DERIVADO` = "Derivado a otro equipo". | SPEC-20 · Req. 2 | Ventas (estados); Chatbot (etiquetas) |
 | RN-RCL-10 | La respuesta de Ventas (`respuestaVisibleCliente`) se muestra textual; el LLM puede introducirla, pero no resumirla ni modificarla. | SPEC-20 · Req. 2 y RNF (Fidelidad) | Chatbot |
 | RN-RCL-11 | Un código de reclamo inexistente y uno de otro cliente reciben la misma respuesta. | SPEC-20 · Req. 1 | Ventas (responde `404` en ambos casos) |
+| RN-RCL-12 | "Crear reclamo" es visible en la pestaña Reclamos (haya o no reclamos) y en el detalle de un pedido elegible; desde la pestaña abre el chat con "Quiero hacer un reclamo" y desde el detalle navega a `/reclamo?pedidoId=<id>`. No aparece en pedidos `CREADO` y el chat sigue entrando por `preparar_reclamo`. | SPEC-19 · Req. 1 | Chatbot |
 
 ## RN-DEV — Devoluciones y reembolsos
 

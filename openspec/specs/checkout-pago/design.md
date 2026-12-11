@@ -15,7 +15,8 @@
 
 | Componente | Responsabilidad |
 |---|---|
-| `CheckoutPage` (pantalla completa) | Líneas, importes, `AddressSection` (SPEC-12), "Editar carrito" y "Confirmar y pagar". |
+| `CheckoutPage` (pantalla completa) | Líneas, importes, cupón aplicado en solo lectura (`CheckoutCouponSummary`, SPEC-13) con "Cambiar" hacia `CartPage`, `AddressSection` (SPEC-12), "Editar carrito" y "Confirmar y pagar". |
+| `CheckoutCouponSummary` (de SPEC-13) | Muestra código y descuento del cupón que trae el resumen del checkout; solo lectura y enlace "Cambiar" a `CartPage`. El checkout no aplica ni quita cupones. |
 | `CheckoutDiffNotice` | Resalta los cambios de total cuando llega un `409`. |
 | `PaymentForm` (sección "Método de pago" de `CheckoutPage`, solo tarjeta) | Campos de tarjeta con máscara, detección de marca, Luhn, vencimiento, CVV, aviso de simulación, temporizador de 15 min e intentos restantes. |
 | `PaymentProcessing` | Estado "Procesando…" que bloquea la interfaz. |
@@ -48,6 +49,7 @@
 - [ ] `[BE]` Job de expiración y exclusión del body de pago en los logs
 - [ ] `[BE]` Herramienta `iniciar_checkout`
 - [ ] `[FE]` `CheckoutPage` (pantalla completa) y `CheckoutDiffNotice`
+- [ ] `[FE]` `CheckoutCouponSummary` (cupón aplicado en solo lectura y "Cambiar" hacia `CartPage`)
 - [ ] `[FE]` `PaymentForm` con máscaras, validación, temporizador e intentos
 - [ ] `[FE]` `OrderSuccessPage` en `/exito?pedidoId=` con recuperación por `GET /api/v1/pedidos/{pedidoId}` al recargar
 - [ ] `[QA]` Pruebas de todos los escenarios; prueba de que no hay PAN en la BD ni en los logs (grep sobre los logs de la prueba); E2E del pago aprobado y del rechazado 3 veces

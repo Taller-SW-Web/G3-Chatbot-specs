@@ -15,6 +15,7 @@
 
 | Componente | Responsabilidad |
 |---|---|
+| `ClaimEntryButton` (pestaña "Reclamos" y detalle del pedido) | Botón "Crear reclamo". En la pestaña (`mod-postventa`, frontend #275) abre una conversación nueva con "Quiero hacer un reclamo", haya o no reclamos, y se deshabilita mientras abre; en el detalle (`mod-orders`, frontend #276) navega a `/reclamo?pedidoId=<id>` codificado y no aparece en pedidos `CREADO`. `mod-orders` no importa `mod-postventa`. |
 | `ClaimForm` (bloque `FORMULARIO/RECLAMO`) | Pedido (solo lectura o selector), tipo, motivo (select con los cinco de G5 y sin `OTRO`), descripción con contador, documento (prellenado si existe), solución esperada, "Enviar reclamo" y "Cancelar". |
 | `ClaimReceipt` (bloque `CONSTANCIA_RECLAMO`) | Código destacado con botón para copiar, fecha, plazo (`fechaLimiteSLA`) y "Ver estado" (SPEC-20). |
 | `DuplicateClaimNotice` | Aviso de reclamo abierto con el código existente, su estado y "Registrar uno nuevo de todas formas"; al confirmar, el formulario reenvía con `forzar: true`. |
@@ -72,4 +73,6 @@ G5 también rechaza un motivo fuera de su enum con `400 FORMATO_INVALIDO` (evide
 - [ ] `[BE]` `forzar` en `POST /reclamos` y `409 RECLAMO_DUPLICADO` con el código/estado existente
 - [ ] `[BE]` `VentasClient.reclamos` (registrar, consultar, listar) con su mock, incluida la normalización de errores
 - [ ] `[FE]` `ClaimForm`, `ClaimReceipt` y `DuplicateClaimNotice` con la acción "Registrar uno nuevo de todas formas"
+- [x] `[FE]` "Crear reclamo" en la pestaña Reclamos (`mod-postventa`, frontend #275)
+- [x] `[FE]` "Crear reclamo" en el detalle del pedido (`mod-orders`, frontend #276)
 - [ ] `[QA]` Pruebas de todos los escenarios, incluida la detección de duplicados, el `forzar` y la caída del listado

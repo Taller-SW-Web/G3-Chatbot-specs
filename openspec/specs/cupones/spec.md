@@ -6,7 +6,7 @@
 
 - **David:** `CuponesClient`, aplicar y quitar cupón y recálculo del total.
 - **Alonso:** herramientas `aplicar_cupon` y `quitar_cupon`.
-- **Diego:** campo del cupón en `CheckoutPage`.
+- **Diego:** `CheckoutCouponSummary` (cupón aplicado en solo lectura) en `CheckoutPage`.
 - **Nikol (QA):** casos de prueba a partir de los escenarios, pruebas E2E si el flujo es crítico y validación contra la definición de terminado.
 
 ## Purpose
@@ -37,6 +37,9 @@ Incluye:
 - Consumo del uso del cupón: lo hacen Ventas y Productos al confirmar el pedido.
 - Varios cupones simultáneos.
 - Generación o distribución de cupones.
+- Aplicar, reemplazar o quitar cupones desde `CheckoutPage`: el checkout solo muestra el cupón
+  aplicado en solo lectura, con el enlace "Cambiar" que vuelve al carrito (Requisito 6, decisión D1,
+  issue #168).
 
 ## Requirements
 
@@ -135,6 +138,26 @@ El sistema DEBE (SHALL) limitar los intentos fallidos de cupones.
 - **CUANDO** aplica un cupón válido
 - **ENTONCES** el contador de intentos fallidos se reinicia
 
+### Requirement: Cupón aplicado en el checkout (solo lectura)
+El sistema DEBE (SHALL) mostrar en `CheckoutPage`, cuando el resumen del checkout tiene un cupón aplicado, el código y el descuento del cupón en solo lectura, con un enlace "Cambiar" que vuelve a `CartPage`. El sistema NO DEBE (SHALL NOT) ofrecer un campo para escribir un código, un botón "Aplicar" ni una acción para quitar el cupón desde `CheckoutPage`: los cupones se aplican, reemplazan o quitan solo en el carrito (SPEC-11) o por el chat.
+
+*Trazabilidad: SPEC-13 · Requisito 6; SPEC-14 · Requisito 2. Decisión D1.*
+
+#### Scenario: Cupón aplicado visible en el checkout
+- **DADO** un resumen de checkout con el cupón RUN10 aplicado por S/ 30.00
+- **CUANDO** se muestra `CheckoutPage`
+- **ENTONCES** se muestra "Cupón RUN10: -S/ 30.00" en solo lectura, sin campo para escribir un código ni botón "Aplicar", y con el enlace "Cambiar"
+
+#### Scenario: Cambiar el cupón desde el checkout
+- **DADO** el enlace "Cambiar" del cupón en `CheckoutPage`
+- **CUANDO** el cliente lo pulsa
+- **ENTONCES** se navega a `CartPage` con el cupón vigente para quitarlo o reemplazarlo; ningún cupón se aplica, reemplaza ni quita desde `CheckoutPage`
+
+#### Scenario: Checkout sin cupón
+- **DADO** un resumen de checkout sin cupón aplicado
+- **CUANDO** se muestra `CheckoutPage`
+- **ENTONCES** no se muestra el bloque de cupón ni un campo para aplicarlo
+
 ## Requisitos no funcionales
 
 - **Consistencia:** el chatbot no calcula el descuento del cupón; usa el que devuelve Productos. El total enviado a Ventas coincide con la última evaluación.
@@ -148,3 +171,7 @@ La capacidad se considera correctamente implementada cuando:
 - Todos los escenarios definidos se cumplen.
 - Los requisitos no funcionales aplicables se cumplen.
 - No se han incorporado funcionalidades fuera del alcance.
+
+## Decisiones
+
+- **D1 — Cupón en el checkout en solo lectura (2026-12-11).** `CheckoutPage` muestra el cupón aplicado (código y descuento) cuando el resumen del checkout lo trae, con un enlace "Cambiar" que vuelve a `CartPage`; no hay campo ni acción para aplicar, reemplazar o quitar cupones en el checkout. Aplicar y cambiar sigue ocurriendo solo en el carrito o por el chat. **Aprobada:** 2026-12-11. **Issues:** #168.

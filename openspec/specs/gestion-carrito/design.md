@@ -19,8 +19,8 @@
 | `CartPage` (pantalla completa) | Vista principal del carrito, accedida desde `CartBadge`: líneas, controles +/−, quitar, `CartDiscountLines`, envío, total, avisos de cambios y el botón "Pagar" (navega a `CheckoutPage`, SPEC-14) y "Seguir comprando" (vuelve a `HomePage` o a la conversación). |
 | `CartBlock` (bloque `CARRITO`, dentro del chat) | Versión resumida embebida en la conversación cuando el cliente pregunta "¿cuánto llevo?" o tras agregar un producto; incluye el enlace "Ver carrito completo" que navega a `CartPage`. |
 | `CartBadge` | Ícono con contador de unidades, visible en la cabecera de `HomePage`, `ChatPage` y demás pantallas; abre `CartPage`. |
-| `UndoToast` | Deshacer una eliminación durante 10 s. |
-| `ConfirmDialog` | Confirmación para vaciar el carrito. |
+| `UndoToast` | Deshacer una eliminación de línea durante 10 s; no aplica a "Vaciar carrito" (decisión D1). |
+| `ConfirmDialog` | Confirmación para vaciar el carrito; es la única salvaguarda y no hay "Deshacer" después (decisión D1). |
 | Hooks `useCart` y `useCartMutations` | TanStack Query con invalidación tras cada mutación; comparten estado entre `CartPage` y `CartBlock`. |
 
 ## Backend

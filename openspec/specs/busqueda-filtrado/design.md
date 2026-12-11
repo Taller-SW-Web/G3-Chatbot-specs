@@ -1,6 +1,6 @@
 # Diseño: Búsqueda y filtrado de productos
 
-> Origen: SPEC-06 · Especificación de comportamiento: [`spec.md`](spec.md) · Decisión: [D7](../../../docs/auditoria-specs-2026-11.md)
+> Origen: SPEC-06 · Especificación de comportamiento: [`spec.md`](spec.md) · Decisiones: [D7](../../../docs/auditoria-specs-2026-11.md) y [D9](spec.md#decisiones)
 
 ## Integraciones
 
@@ -20,17 +20,19 @@
 
 | Componente | Responsabilidad |
 |---|---|
-| `ProductCarousel` (SPEC-09) | Muestra los resultados. |
+| `ProductCarousel` (SPEC-09) | Muestra los resultados; con `datos.variant = "alternativas"` pinta el carrusel de opciones cercanas con las mismas tarjetas y sin "Ver más" (`siguiente: null`). |
 | `AppliedFiltersBar` | Chips de los filtros aplicados, con acción de quitar cada uno. |
 | `LoadMoreButton` | Envía `CARRUSEL_PRODUCTOS.datos.siguiente` a la acción `BUSCAR_PAGINA`; no reconstruye filtros. |
 | `EmptyResults` | Mensaje y hasta 3 acciones de `ACCIONES_RAPIDAS` para relajar el filtro más restrictivo. |
+
+> El frontend no cambia en este cambio: no agrega componentes ni estilos. Las alternativas se pintan con `ProductCarousel` y el texto del asistente ("te muestro opciones cercanas") explica el bloque. `datos.variant` es informativo; un cliente que no lo conozca pinta el carrusel igual y el bloque no promete coincidencia exacta.
 
 ## Backend
 
 | Componente | Responsabilidad |
 |---|---|
 | Herramienta `buscar_productos` | Esquema real `{q?, categoria?, marca?, talla?, color?, soloOfertas?, orden?: "relevancia" \| "precio_asc" \| "precio_desc" \| "nombre_asc" \| "nombre_desc", precioMin?, precioMax?, pagina?, tamanio?, canal?, estado?}`; `categoria` y `marca` son nombres que el normalizador convierte a `categoriaId`/`marcaId` antes de llamar a Productos. |
-| `CatalogoService.buscar()` | Normaliza, consulta, mapea a `ProductoResumen`, aplica el orden solicitado y guarda `ultimoCarrusel` y `filtrosVigentes`. Construye `CARRUSEL_PRODUCTOS.datos.total` y `datos.siguiente` (página + filtros normalizados) para que el frontend no reconstruya el contrato. |
+| `CatalogoService.buscar()` | Normaliza, consulta, mapea a `ProductoResumen`, aplica el orden solicitado y guarda `ultimoCarrusel` y `filtrosVigentes`. Construye `CARRUSEL_PRODUCTOS.datos.total` y `datos.siguiente` (página + filtros normalizados) para que el frontend no reconstruya el contrato. Cuando la búsqueda con categoría no devuelve coincidencias, hace un único reintento sin marca, `uso` ni `q` (conserva `categoriaId`, precio, `soloOfertas` y `orden`), mantiene los `filtrosVigentes` originales para los chips y devuelve el bloque con `variant: "alternativas"`, `total` igual a las alternativas devueltas y `siguiente: null`; si el reintento falla, responde como "Productos no responde" (D9). |
 | `OrdenadorResultados` | Traduce `orden` al parámetro de Productos o, para precio, ordena la página enriquecida; valida el conjunto cerrado y responde `400 VALIDACION` si no pertenece. |
 | `Normalizador` | `DEFAULT_SYNONYMS` para categorías, `SEARCH_ALIASES` (`correr`/`trotar` → `running`) para vocabulario de búsqueda, similitud con `SequenceMatcher` (corte 0.8) y caché de categorías y marcas. La taxonomía canónica es la de G6 (`Calzado` > `Fútbol`/`Running`, `Ropa`, `Equipamiento y Accesorios`); no inventa categorías ausentes. |
 | `ProductsClient` | httpx con timeout de 4 s y token de servicio si Productos lo requiere. |

@@ -60,7 +60,7 @@ flowchart LR
 
 | Elemento | Real hoy | Objetivo / brecha |
 |---|---|---|
-| Kong | Desplegado y verificado | Fail-closed verificado (#283 cerrado). Konnect (API Management): evidencia de Developer Portal, Data Plane «Connected» y Analytics pendiente tras el despliegue (specs#157) |
+| Kong | Desplegado y verificado | Fail-closed verificado (#283 cerrado). Konnect (API Management) verificado el 2026-12-10: Developer Portal publicado, Data Plane «Connected», `key-auth` con el consumidor `g3-chatbot-frontend` y Analytics (evidencia en la enmienda de ADR-0031, specs#157) |
 | Consumidor | Desplegado; evidencia 2026-11-27 | Re-verificar al HEAD y documentar redeploy |
 | G6 | Operativo (catálogo y promociones 200) | APIM configurado sigue en NXDOMAIN; mantener la URL operativa |
 | G5 | Certificado | Cold start; precalentar antes de demo |

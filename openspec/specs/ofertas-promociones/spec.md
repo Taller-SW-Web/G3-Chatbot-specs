@@ -29,7 +29,7 @@ El cliente pregunta "¿qué ofertas tienen?", "¿hay descuentos en zapatillas Pu
 
 Incluye:
 - Listado de promociones vigentes del canal `CHATBOT`, con nombre y vigencia (Productos no entrega todavía beneficio, alcance ni modalidad, ni permite filtrarlas por categoría o marca; A16).
-- Productos con oferta de precio (`precio_oferta` vigente de `GET /precios`) dentro de los resultados de búsqueda (SPEC-06).
+- Productos con oferta de precio (`precio_oferta` vigente de `GET /precios`) o alcanzados por una promoción automática vigente del motor (`POST /promociones/evaluar`) dentro de los resultados de búsqueda (SPEC-06).
 - Presentación del precio regular tachado, el precio de oferta y el porcentaje de ahorro en las tarjetas.
 - Explicación de la vigencia ("válido hasta el 30/09").
 - Uso de la evaluación de promociones de Productos para los totales del carrito (lo consume SPEC-11).

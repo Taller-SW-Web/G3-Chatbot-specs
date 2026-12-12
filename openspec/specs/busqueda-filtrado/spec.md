@@ -52,6 +52,12 @@ El sistema DEBE (SHALL) convertir la petición en los filtros que admite `GET /a
 - **CUANDO** se interpreta
 - **ENTONCES** se aplican `precioMin=50` y `precioMax=100` en PEN
 
+#### Scenario: Precio único aproximado
+- **DADO** el mensaje "zapatillas de 400 soles"
+- **CUANDO** no dice "hasta", "máximo" ni "exactamente"
+- **ENTONCES** se interpreta como un rango aproximado de ±10% (360–440), se ordenan los resultados por cercanía a 400 y se ofrece ampliar el rango
+- **Y** si dice "exactamente 400", se consulta el rango exacto 400–400
+
 #### Scenario: Talla o color como texto libre
 - **DADO** el mensaje "zapatillas Nike rojas"
 - **CUANDO** se interpreta

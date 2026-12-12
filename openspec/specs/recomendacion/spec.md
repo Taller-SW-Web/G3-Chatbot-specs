@@ -59,6 +59,12 @@ El sistema DEBE (SHALL) interpretar la necesidad, ejecutar las búsquedas corres
 - **CUANDO** el cliente responde "no sé, muéstrame algo"
 - **ENTONCES** se recomienda con la información disponible, priorizando productos versátiles, y se indica que puede afinar después
 
+#### Scenario: Outfit sin género
+- **DADO** el mensaje "quiero un outfit para correr"
+- **CUANDO** el perfil no indica género
+- **ENTONCES** el asistente pregunta "¿Para quién es el outfit?" con chips Hombre/Mujer/Unisex antes de recomendar
+- **Y** la recomendación final incluye al menos una prenda además del calzado cuando hay stock
+
 ### Requirement: Recomendaciones veraces y disponibles
 El sistema DEBE (SHALL) recomendar únicamente productos activos que no estén `AGOTADO` (con `INDETERMINADO` se puede recomendar sin afirmar que hay stock) y DEBE generar las justificaciones solo a partir de los atributos devueltos por Productos.
 

@@ -316,7 +316,7 @@ Límites provisionales: máx. 3 adjuntos por mensaje, 10 cargas por minuto por c
       "moneda": "PEN",
       "fechaCreacion": "2026-11-05T18:02:00Z",
       "items": [
-        { "productoId": "P-100", "sku": "ZAP-RUN-42-NEG", "descripcion": "Zapatilla X 42/Negro", "cantidad": 1, "precioUnitario": 299.90 }
+        { "productoId": "P-100", "sku": "ZAP-RUN-42-NEG", "descripcion": "Zapatilla X 42/Negro", "cantidad": 1, "precioUnitario": 299.90, "talla": "42", "color": "Negro", "variante": "42 / Negro" }
       ],
       "envio": {
         "destinatario": "Juan Pérez",
@@ -337,6 +337,7 @@ Límites provisionales: máx. 3 adjuntos por mensaje, 10 cargas por minuto por c
     ```
   - **Errores:** `401 REQUIERE_SESION`, `404 RECURSO_NO_ENCONTRADO`, `503 MODULO_NO_DISPONIBLE`.
   - **`csatEnviado`:** `true` si el chatbot ya marcó la calificación de la entrega como enviada en `order_ref.csat_sent` (tras un `201` o un `409 CSAT_ALREADY_SUBMITTED`); `false` si no hay fila local o aún no se calificó. El frontend lo usa para ocultar el slot de CSAT de `mod-postventa` sin volver a preguntar a Ventas. Un pedido de otro canal sin fila local llega como `false`; si ya estaba calificado, Ventas responde `409` al enviar.
+  - **`items[].talla`, `items[].color`, `items[].variante`:** opcionales. Se publican cuando G5 los conoce (o cuando el snapshot local del pedido los tiene); si faltan, los clientes siguen usando `sku` como fallback. El bloque `ESTADO_PEDIDO` del chat los reenvía tal cual.
 
 - **`GET /api/v1/pedidos/{pedidoId}/seguimiento`** (requiere sesión `CLIENTE`):
   - Verifica primero que `pedidoId` pertenezca al cliente en Ventas (SPEC-18 Req. 1) y luego consulta `GET /api/v1/seguimientos/pedidos/{pedidoId}` en Despacho con el token de servicio de `modulo-chatbot` (`aud=api-despacho`, scope `seguimientos:leer`, A11/A4).

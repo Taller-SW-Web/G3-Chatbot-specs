@@ -18,7 +18,7 @@
 |---|---|
 | `ProductCarousel` con la variante `recomendacion` | Tarjetas con una línea de "Por qué te lo recomiendo". |
 | `ClarifyingChips` | Opciones rápidas para las preguntas aclaratorias. |
-| `CrossSellStrip` | Mini carrusel de hasta 3 complementos dentro de la confirmación del carrito. |
+| `CrossSellStrip` | Sección plegable (cerrada por defecto) con hasta 3 complementos en grilla dentro de la confirmación del carrito. |
 
 ## Backend
 

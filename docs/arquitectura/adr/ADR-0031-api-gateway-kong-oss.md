@@ -2,7 +2,7 @@
 
 ## Estado
 
-Aceptada; enmendada el 2026-12-09 (API Management con Kong Konnect; ver [Enmienda](#enmienda-2026-12-09-api-management-con-kong-konnect))
+Aceptada; enmendada el 2026-12-09 (API Management con Kong Konnect; ver [Enmienda](#enmienda-2026-12-09-api-management-con-kong-konnect)) y el 2026-12-11 (`key-auth` fuera de decK; ver [Enmienda](#enmienda-2026-12-11-key-auth-fuera-del-alcance-de-deck))
 
 ## Fecha
 
@@ -177,3 +177,47 @@ En la presentación del Hito 5 el docente observó que Kong OSS en modo DB-less 
 
 - specs#157; backend#323 y PR backend#324; frontend#234 y PR frontend#235.
 - [ADR-0023](ADR-0023-proxy-del-frontend-hacia-la-api-mismo-origen.md).
+
+## Enmienda (2026-12-11): `key-auth` fuera del alcance de decK
+
+La decisión original y la enmienda del 2026-12-09 se conservan como historia. Esta enmienda precisa la «Fuente de verdad de la configuración» de la enmienda anterior: el template no describe todo lo que el Control Plane necesita, y en lo que se contradiga prevalece sobre ella. Origen: backend#364 (prioridad P1, seguridad) y backend#355 (alerta de producción, falso positivo).
+
+### Contexto de la enmienda
+
+`key-auth`, el consumidor `g3-chatbot-frontend` y su credencial existen solo en el Control Plane de Konnect. `gateway/kong.yml.template` no los contiene y la sincronización con decK se ejecutaba sin filtro de etiquetas. `deck gateway sync` borra del Control Plane las entidades que faltan en el archivo, por lo que la siguiente sincronización podía eliminar el plugin `key-auth` (dejar la API abierta) o el consumidor (responder `401` a todo el tráfico). Además, la reversa a `GATEWAY_MODE=dbless` renderiza el template sin `key-auth`, y los checks de producción no envían `apikey`, de modo que backend#355 alerta de forma permanente aunque el servicio funcione.
+
+### Decisión de la enmienda
+
+- **Etiqueta en todo el template.** Todas las entidades de `gateway/kong.yml.template` (servicio, rutas y plugins) llevan la etiqueta `g3-chatbot`, igual que el plugin `request-transformer` que se agrega a la sincronización y el que inyecta `entrypoint.sh` en modo `dbless`.
+- **decK siempre con `--select-tag g3-chatbot`.** `deck gateway diff` y `deck gateway sync` solo leen y solo pueden borrar entidades con esa etiqueta. Las entidades sin etiqueta (plugin `key-auth`, consumidor `g3-chatbot-frontend` y su credencial) quedan invisibles para decK y se gestionan únicamente en Konnect.
+- **`key-auth` en `dbless` condicionado a `GATEWAY_API_KEY`.** Si el entorno del gateway define `GATEWAY_API_KEY`, `entrypoint.sh` agrega `key-auth` (`key_names: [apikey]`, `hide_credentials: true`) a las siete rutas bajo `/api/v1` y el consumidor `g3-chatbot-frontend` con esa credencial, todo con la etiqueta `g3-chatbot`. `/health`, `/openapi.json`, `/docs` y `/redoc` permanecen abiertos. Sigue el patrón de `GATEWAY_SHARED_SECRET`. Si la variable no está definida, el gateway arranca sin `key-auth` y avisa por stderr (sin imprimir la clave), para no romper CI ni el arranque local.
+- **Checks de producción con `apikey`.** `scripts/ci/production_checks.py` envía la cabecera `apikey` con el valor del secreto de GitHub Actions `GATEWAY_API_KEY`, solo a las peticiones dirigidas al gateway (nunca al backend ni al frontend) y sin registrarla.
+- **Migración única.** Las entidades ya sincronizadas antes de esta enmienda no llevan la etiqueta. Antes del primer `sync --select-tag` se etiquetan una sola vez (con `deck gateway apply`, que no borra, o a mano en Gateway Manager), con revisión previa de `deck gateway diff`. El procedimiento está en `docs/operacion/gateway-kong.md` del backend.
+- **Requisito de la reversa.** Para que la reversa a `dbless` conserve `key-auth`, `GATEWAY_API_KEY` debe estar definida en el servicio Railway `G3-Chatbot-gateway` con el mismo valor que la credencial de Konnect y que la variable del frontend.
+
+### Alternativas consideradas en la enmienda
+
+| Alternativa | Por qué se descartó |
+|---|---|
+| B: declarar `key-auth`, el consumidor y la credencial en el template y sincronizarlos con decK | La credencial quedaría en el archivo de sincronización (y en cualquier volcado de decK), y cada rotación de la clave exigiría una sincronización completa con riesgo de borrado |
+| Sincronizar sin `--select-tag` y confiar en la revisión del diff | Un descuido en un solo `sync` abre la API o la deja fuera de servicio; la protección debe estar en el comando, no en la disciplina |
+| Exigir `GATEWAY_API_KEY` en `dbless` (fallar si falta) | Rompería el arranque en CI y local, y las pruebas de integración del gateway |
+
+### Consecuencias de la enmienda
+
+**Positivas**
+- Una sincronización de decK no puede borrar `key-auth`, el consumidor ni su credencial.
+- La reversa a `dbless` conserva `key-auth` cuando `GATEWAY_API_KEY` está definida en Railway.
+- Los checks de producción reflejan el estado real y backend#355 deja de ser un falso positivo.
+- La clave no se versiona ni viaja en archivos de sincronización; rotarla no requiere un `sync`.
+
+**Negativas y riesgos aceptados**
+- Existe estado manual en Konnect que no está en el repositorio: plugin `key-auth` sobre las siete rutas `/api/v1`, consumidor `g3-chatbot-frontend` y su credencial, sin la etiqueta `g3-chatbot`. Debe documentarse y no recrearse desde el template (ver `docs/operacion/gateway-kong.md`).
+- `dbless` sin `GATEWAY_API_KEY` deja `/api/v1` sin `key-auth`: la protección depende de definir la variable en Railway antes de usar la reversa.
+- Un secreto más que rotar en cuatro sitios (Vercel, Railway, GitHub Actions y Konnect), con un orden de rotación definido.
+- Se requiere una migración única de etiquetas; hasta ejecutarla, no debe correrse `sync --select-tag` (crearía entidades duplicadas o fallaría por nombres existentes).
+
+### Referencias de la enmienda
+
+- backend#364 (esta enmienda) y backend#355 (alerta de producción).
+- [Enmienda 2026-12-09](#enmienda-2026-12-09-api-management-con-kong-konnect).

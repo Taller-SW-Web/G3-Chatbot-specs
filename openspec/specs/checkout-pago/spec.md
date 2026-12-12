@@ -29,7 +29,7 @@ Secuencia acordada con SPEC-15:
 ## Alcance
 
 Incluye:
-- Verificación de precondiciones: sesión `CLIENTE`, contacto verificado (correo de la cuenta por defecto; celular opcional), carrito no vacío y válido, dirección con cobertura y cotización vigente.
+- Verificación de precondiciones: sesión `CLIENTE`, contacto verificado (correo de la cuenta por defecto; el teléfono del perfil es obligatorio para delivery), carrito no vacío y válido, dirección con cobertura y cotización vigente.
 - `CheckoutPage`, pantalla completa (no un bloque de chat) accedida desde `CartPage`: líneas, subtotal, descuentos, cupón aplicado en solo lectura (SPEC-13), envío (SPEC-12), dirección (SPEC-12), total y el botón "Confirmar y pagar".
 - 🧩 Según el wireframe, el método de pago es **únicamente tarjeta**: se descarta la opción "Efectivo / Pago contra entrega" que aparecía en el diseño, porque el curso pide explícitamente "simulación de pago con tarjeta" para este canal (ver §6).
 - Sesión de checkout con vigencia de 15 minutos.
@@ -49,12 +49,12 @@ Incluye:
 ## Requirements
 
 ### Requirement: Precondiciones del checkout
-El sistema DEBE (SHALL) verificar las precondiciones al iniciar el checkout y resolver cada una antes de mostrar el resumen, en este orden: sesión (SPEC-03) → contacto verificado (SPEC-04) → carrito válido (SPEC-10 y SPEC-11) → dirección y cotización (SPEC-12) → cupón vigente (SPEC-13). El contacto verificado es el correo de la cuenta por defecto; el celular es opcional. Sesión, contacto, carrito y cupón se resuelven en el chat; la dirección y la cotización se resuelven en `CheckoutPage`, con los campos libres de SPEC-12.
+El sistema DEBE (SHALL) verificar las precondiciones al iniciar el checkout y resolver cada una antes de mostrar el resumen, en este orden: sesión (SPEC-03) → contacto verificado (SPEC-04) → carrito válido (SPEC-10 y SPEC-11) → dirección y cotización (SPEC-12) → cupón vigente (SPEC-13). El contacto verificado es el correo de la cuenta; para delivery el teléfono del perfil es obligatorio y viaja en `summary.contacto.telefono` y en el snapshot de Ventas. Si falta el teléfono, el checkout se rechaza con `403 CONTACTO_NO_VERIFICADO`, `motivo: SIN_TELEFONO_ENTREGA`, antes de crear un pedido que Despacho no podrá aceptar. Sesión, contacto, carrito y cupón se resuelven en el chat; la dirección y la cotización se resuelven en `CheckoutPage`, con los campos libres de SPEC-12.
 
 *Trazabilidad: SPEC-14 · Requisito 1.*
 
 #### Scenario: Todo listo
-- **DADO** un cliente autenticado con el correo de su cuenta verificado (celular opcional), un carrito válido y una dirección cotizada
+- **DADO** un cliente autenticado con el correo de su cuenta verificado y un teléfono de delivery en el perfil, un carrito válido y una dirección cotizada
 - **CUANDO** escribe "quiero pagar" o pulsa "Pagar"
 - **ENTONCES** se navega a `CheckoutPage` con todos los importes calculados por el backend y el botón "Confirmar y pagar S/ X"
 
@@ -62,6 +62,12 @@ El sistema DEBE (SHALL) verificar las precondiciones al iniciar el checkout y re
 - **DADO** un cliente sin dirección elegida
 - **CUANDO** inicia el checkout
 - **ENTONCES** se navega a `CheckoutPage` con la sección de dirección enfocada (campos libres de SPEC-12) y, al cotizarse el envío, se muestra el resumen con los importes actualizados sin volver al chat
+
+#### Scenario: Falta el teléfono para delivery
+- **DADO** un cliente con correo verificado pero sin teléfono en el perfil
+- **CUANDO** intenta confirmar el checkout de delivery
+- **ENTONCES** se rechaza con `403 CONTACTO_NO_VERIFICADO`, `motivo: SIN_TELEFONO_ENTREGA`, y el mensaje "Para entregar a domicilio necesitamos un teléfono de contacto. Agrégalo en Mi cuenta."
+- **Y** no se crea ningún pedido en Ventas
 
 #### Scenario: Carrito vacío o solo con productos no disponibles
 - **DADO** un carrito sin líneas válidas

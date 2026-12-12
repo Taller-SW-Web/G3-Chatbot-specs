@@ -28,7 +28,7 @@ El curso exige igual la "validación del número celular ... del cliente" para e
 
 Incluye:
 - Verificación local (propia del chatbot) del celular vigente en el perfil del cliente (`GET /auth/me` → `celular`), disponible de forma opcional desde "Mi cuenta" o cuando el cliente la pide.
-- Envío de un código OTP simulado y su verificación, con las mismas reglas de vigencia, intentos y límite de reenvíos que ya usa el resto del sistema (SPEC-03, SPEC-14).
+- Envío de un código OTP por un adaptador propio: simulado en desarrollo o entregado por el correo del perfil en producción (`PHONE_OTP_CHANNEL=email`, reutilizando el sender de SPEC-16), con las mismas reglas de vigencia, intentos y límite de reenvíos que ya usa el resto del sistema (SPEC-03, SPEC-14).
 - Persistencia local de "celular verificado" ligada al cliente **y** al número exacto verificado — si el celular cambia en el perfil, la verificación local queda invalidada automáticamente.
 - Almacén de desafíos OTP separado del registro de verificaciones: código de 6 dígitos **hasheado**, vigencia de 5 minutos, intentos y reenvíos limitados.
 - Bloqueo defensivo del checkout cuando no hay un contacto verificado: por defecto el correo del perfil; el celular verificado localmente se acepta como alternativa. Se controla con `REQUIRE_VERIFIED_CONTACT` (nuevo) y `REQUIRE_PHONE_VERIFICATION` (modo legado).
@@ -37,7 +37,7 @@ Incluye:
 ### Fuera de alcance
 
 - Cambio del número celular: es responsabilidad de Seguridad (su SPEC-16), fuera de este canal.
-- Proveedor SMS real: se simula, igual que el pago (SPEC-14).
+- Proveedor SMS real: no se integra; el canal de entrega es configurable (simulado en desarrollo o correo en producción).
 - Exigir el OTP de celular como requisito obligatorio para comprar: el correo verificado del perfil es el contacto por defecto (D2). El modo legado con `REQUIRE_PHONE_VERIFICATION=true` se conserva solo por compatibilidad.
 - Verificación del correo por OTP: el correo se valida con enlace, ya cubierto por el registro (SPEC-01/SPEC-02) — Seguridad confirmó que esto satisface el requisito y no hace falta duplicarlo.
 - Compartir el estado de esta verificación con otros canales (Marketplace, Retail): es una verificación local del chatbot, no del perfil del cliente en Seguridad. Si el cliente compra por otro canal, ese canal no ve esta verificación (y viceversa) — limitación conocida, aceptable mientras A2 siga fuera de alcance.
@@ -84,14 +84,19 @@ El sistema DEBE (SHALL) impedir iniciar el checkout (SPEC-14) cuando el cliente 
 - **ENTONCES** el checkout no se bloquea por contacto; los endpoints de OTP siguen disponibles para una verificación voluntaria
 
 ### Requirement: Envío y verificación del código
-El sistema DEBE (SHALL) generar y enviar un OTP de 6 dígitos por un adaptador SMS **propio y simulado**, y verificarlo con las mismas reglas que ya usa el resto del chatbot: 5 minutos de vigencia, 3 intentos, 3 envíos cada 15 minutos. El código DEBE (SHALL) guardarse solo como hash, nunca en claro, junto con su expiración, el contador de intentos y la ventana de reenvíos; un código consumido no se puede reutilizar y un nuevo envío invalida el desafío anterior.
+El sistema DEBE (SHALL) generar y enviar un OTP de 6 dígitos por un adaptador propio: simulado en desarrollo y, en producción, entregado por el correo del perfil cuando `PHONE_OTP_CHANNEL=email` (reutiliza el sender de SPEC-16). Se verifica con las mismas reglas que ya usa el resto del chatbot: 5 minutos de vigencia, 3 intentos, 3 envíos cada 15 minutos. El código DEBE (SHALL) guardarse solo como hash, nunca en claro, junto con su expiración, el contador de intentos y la ventana de reenvíos; un código consumido no se puede reutilizar y un nuevo envío invalida el desafío anterior.
 
 *Trazabilidad: SPEC-04 · Requisito 2.*
 
 #### Scenario: Verificación exitosa
-- **DADO** un código enviado por el simulador
+- **DADO** un código enviado por el canal configurado (simulado o correo)
 - **CUANDO** el cliente ingresa el código correcto
 - **ENTONCES** se guarda localmente `{customer_id, phone, verified_at}`, el desafío queda consumido, el chat muestra "¡Listo! Tu celular quedó verificado" y se ejecuta la `accionPendiente` si existe (por ejemplo, `INICIAR_CHECKOUT`)
+
+#### Scenario: Entrega por correo
+- **DADO** un entorno con `PHONE_OTP_CHANNEL=email` y un cliente con correo en el perfil
+- **CUANDO** pide el código
+- **ENTONCES** el correo del perfil recibe el código, la respuesta incluye `canal: "email"` y `correoEnmascarado`, y no se envía SMS
 
 #### Scenario: Código incorrecto
 - **DADO** un código erróneo

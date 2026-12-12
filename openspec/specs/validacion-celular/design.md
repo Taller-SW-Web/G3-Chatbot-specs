@@ -24,7 +24,7 @@
 |---|---|
 | `POST /api/v1/contacto/celular/solicitar-otp` | Exige sesión `CLIENTE`; lee el celular vigente de `GET /auth/me`, genera un desafío y lo envía por `SmsSender`. No acepta un celular arbitrario en el cuerpo. |
 | `POST /api/v1/contacto/celular/verificar-otp` | Valida el código contra el hash del desafío vigente, marca el desafío como consumido y guarda `local_phone_verification`; ejecuta la `accionPendiente` si existe. |
-| `SmsSender` (interfaz) + `SimulatedSmsSender` | Adaptador propio, reemplazable. El código solo se expone con `MODO_QA=true` y nunca en producción. |
+| `SmsSender` (interfaz) + `SimulatedSmsSender` / `OtpEmailNotifier` | Adaptador propio, reemplazable: simulado en desarrollo o correo al perfil en producción (`PHONE_OTP_CHANNEL`). El código solo se expone con `MODO_QA=true` y nunca en producción. |
 | `CheckoutGuard` | Con la precedencia de flags del RNF: `REQUIRE_PHONE_VERIFICATION=true` exige solo el celular verificado localmente (`403 CELULAR_NO_VERIFICADO`); si no, `REQUIRE_VERIFIED_CONTACT=true` acepta el correo del perfil o una verificación local vigente del celular y, si no hay ninguno, responde `403 CONTACTO_NO_VERIFICADO`; con ambos flags en `false` no bloquea. En el modo por defecto el correo del perfil es el contacto verificado y el snapshot usa ese correo, no el `email` del cliente. |
 | Herramienta LLM `verificar_celular` | Devuelve el estado o el bloque de formulario; no recibe ni devuelve el código. |
 | Tabla `phone_otp_challenge` | Desafío OTP vigente: `customer_id`, `phone`, `code_hash` (HMAC-SHA256 con `PHONE_OTP_SECRET`), `expires_at`, `attempts`, `consumed_at`, `created_at` (ver `modelo-datos.md`). |
@@ -34,7 +34,7 @@
 
 | Método | Ruta | Sesión | Descripción |
 |---|---|---|---|
-| POST | `/contacto/celular/solicitar-otp` | `CLIENTE` | Sin cuerpo (o `{}`). Responde `202 {enviado: true, celularEnmascarado, expiraEn}`. Con `MODO_QA=true` agrega `codigo` únicamente en el entorno de pruebas. |
+| POST | `/contacto/celular/solicitar-otp` | `CLIENTE` | Sin cuerpo (o `{}`). Responde `202 {enviado: true, celularEnmascarado, canal, correoEnmascarado?, expiraEn}`. Con `MODO_QA=true` agrega `codigo` únicamente en el entorno de pruebas. |
 | POST | `/contacto/celular/verificar-otp` | `CLIENTE` | Cuerpo `{ "codigo": "123456" }`. Responde `200 {celularVerificado: true, celularEnmascarado}`. |
 
 **Supuesto explícito:** el contrato anterior es el que ya usan el backend y el frontend en las ramas de implementación; si cambia, se actualizan el `design.md`, el OpenAPI y el manifiesto del frontend en el mismo cambio.
@@ -64,7 +64,7 @@
 ## Desglose para issues
 
 - [ ] `[BE]` Tabla `phone_otp_challenge` y migración; `local_phone_verification` se mantiene solo para verificaciones exitosas
-- [ ] `[BE]` `SmsSender` (interfaz) y `SimulatedSmsSender` con `MODO_QA`
+- [ ] `[BE]` `SmsSender` (interfaz), `SimulatedSmsSender` y `OtpEmailNotifier` con `MODO_QA` / `PHONE_OTP_CHANNEL`
 - [ ] `[BE]` Endpoints `contacto/celular/solicitar-otp` y `/verificar-otp`, totalmente propios
 - [ ] `[BE]` `CheckoutGuard` con correo verificado por defecto, celular opcional y la precedencia `REQUIRE_PHONE_VERIFICATION` / `REQUIRE_VERIFIED_CONTACT`
 - [ ] `[BE]` Herramienta `verificar_celular`

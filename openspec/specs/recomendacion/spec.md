@@ -82,7 +82,7 @@ El sistema DEBE (SHALL) sugerir complementos, como máximo una vez por producto 
 #### Scenario: Complemento tras agregar al carrito
 - **DADO** que el cliente agregó unas zapatillas de running
 - **CUANDO** Productos devuelve candidatos (por ejemplo, medias técnicas o una botella)
-- **ENTONCES** el mensaje de confirmación incluye "¿Te interesa complementarlo?" con un mini carrusel de hasta 3 candidatos con stock
+- **ENTONCES** el mensaje de confirmación incluye "¿Te interesa complementarlo?" con una sección plegable, cerrada por defecto, y hasta 3 candidatos con stock en una grilla que no recorta tarjetas
 
 #### Scenario: Sin candidatos o servicio caído
 - **DADO** que la API de candidatos no devuelve nada o falla

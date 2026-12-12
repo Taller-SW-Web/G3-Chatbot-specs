@@ -200,7 +200,7 @@ Límites provisionales: máx. 3 adjuntos por mensaje, 10 cargas por minuto por c
     }
     ```
   - `cartId` es opcional; si se indica, debe identificar un carrito del cliente autenticado. El servidor obtiene las líneas del carrito propio y resuelve precios, disponibilidad, descuentos y cupón con Productos, y costo y plazo de envío con Despacho, según SPEC-14. El cliente y el LLM no envían líneas ni importes. La respuesta contiene el resumen calculado por el servidor.
-  - **Contacto verificado y snapshot:** el guard de contacto usa el correo del perfil (`GET /auth/me`), no el `email` de `contacto`; el snapshot del pedido también toma el correo del perfil. El `email` que envíe el cliente no reemplaza al correo verificado de la cuenta.
+  - **Contacto verificado y snapshot:** el guard de contacto usa el correo del perfil (`GET /auth/me`), no el `email` de `contacto`; el snapshot del pedido también toma el correo del perfil. El `email` que envíe el cliente no reemplaza al correo verificado de la cuenta. Para delivery, `contacto.telefono` se toma del perfil (`celular`/`telefono`) y es **obligatorio** en el snapshot: sin él, el checkout responde `403 CONTACTO_NO_VERIFICADO` (`motivo: SIN_TELEFONO_ENTREGA`) y no crea el pedido, porque Despacho/G2 exige `destinatario.telefono`.
   - **Validación de `contacto.tipoDocumento` / `numeroDocumento` (SPEC-12 Req. 1, A14):**
     - `DNI`: `^[0-9]{8}$`
     - `RUC`: `^(10|15|17|20)[0-9]{9}$`

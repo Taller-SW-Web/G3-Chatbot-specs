@@ -86,9 +86,9 @@ Si el formato no corresponde al tipo elegido, Ventas rechaza con `400 Bad Reques
 - **ENTONCES** se muestra el error junto al campo y no se habilita el pago (el frontend nunca deja llegar esto a Ventas, pero si ocurriera, Ventas también lo rechaza con `400 DATO_INVALIDO`)
 
 #### Scenario: Cliente recurrente
-- **DADO** un cliente que ya completó su documento en una compra anterior en este canal
+- **DADO** un cliente con una compra completada anterior en este canal (checkout con pago aprobado o confirmado)
 - **CUANDO** vuelve a comprar
-- **ENTONCES** el campo se prellena con el último documento usado (guardado en `checkout.summary` de su pedido anterior, nunca en el perfil de Seguridad, que no lo modela) y queda editable
+- **ENTONCES** el campo se prellena con el documento de su última compra completada (guardado en `checkout.summary` de ese checkout, nunca en el perfil de Seguridad, que no lo modela) y queda editable; los intentos fallidos, expirados o pendientes no cuentan
 
 #### Scenario: Nota sobre el documento del comprobante
 - **DADO** la sección de documento de `CheckoutPage`

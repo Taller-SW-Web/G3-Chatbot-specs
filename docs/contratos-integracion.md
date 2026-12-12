@@ -104,7 +104,7 @@ Límites provisionales: máx. 3 adjuntos por mensaje, 10 cargas por minuto por c
 | POST | `/sesion/mfa/verificar` | `POST /auth/otp/verificar` |
 | POST | `/sesion/refresh` | `POST /auth/refresh` |
 | POST | `/sesion/logout` | `POST /auth/logout` |
-| GET | `/sesion/perfil` | `GET /auth/me`; agrega `celularVerificado` desde la verificación local y `ultimoDocumento` opcional `{ tipo, numeroEnmascarado }`, tomado de `tipoDocumento` y `documentoEnmascarado` de `/auth/me` o, si Seguridad no los envía, del checkout más reciente del canal (null si no hay documento) |
+| GET | `/sesion/perfil` | `GET /auth/me`; agrega `celularVerificado` desde la verificación local y `ultimoDocumento` opcional `{ tipo, numeroEnmascarado }`, tomado de `tipoDocumento` y `documentoEnmascarado` de `/auth/me` o, si Seguridad no los envía, del checkout de la última compra completada del canal (null si no hay documento). El número completo no sale por este endpoint: el prellenado del checkout usa `GET /api/v1/checkout/ultimo-documento` |
 | GET | `/sesion/politica-contrasena` | `GET /password/politica` |
 | POST | `/contacto/celular/solicitar-otp` | ✅ Implementado (D1, 2026-11-21; backend #141 · `b75fbea6`, frontend #109 · `7432d463`): propio del chatbot (SPEC-04), no depende de Seguridad — ver acuerdo A2. Sin cuerpo; lee el celular vigente de `/auth/me` y responde `202 {enviado: true, celularEnmascarado, expiraEn}` (con `codigo` solo si `MODO_QA=true`). |
 | POST | `/contacto/celular/verificar-otp` | ✅ Implementado (D1, 2026-11-21; backend #141 · `b75fbea6`, frontend #109 · `7432d463`): cuerpo `{codigo}`; responde `200 {celularVerificado: true, celularEnmascarado}`. Errores `400 VALIDACION`, `401 CODIGO_INVALIDO` (con `intentosRestantes`), `401 OTP_INTENTOS_AGOTADOS`, `410 CODIGO_VENCIDO`, `429 LIMITE_REENVIOS` (con `reintentarEn` y `Retry-After`), `409 CELULAR_NO_DISPONIBLE`, `503 SERVICIO_NO_DISPONIBLE`. |
@@ -164,6 +164,7 @@ Límites provisionales: máx. 3 adjuntos por mensaje, 10 cargas por minuto por c
 | Método | Ruta | Sesión | Descripción |
 |---|---|---|---|
 | POST | `/checkout` | Obligatoria (`CLIENTE`) | Crea la sesión de checkout (vigencia 15 min) y el pedido `CREADO` en Ventas, y devuelve el resumen. Requiere `Idempotency-Key`. |
+| GET | `/checkout/ultimo-documento` | Obligatoria (`CLIENTE`) | Documento `{tipo, numero}` de la última compra completada del cliente (checkout en `PAYMENT_APPROVED` o `CONFIRMED`), solo para el dueño y con `Cache-Control: no-store`; `404 SIN_COMPRA_COMPLETADA` si no hay ninguna. Prellena el documento del checkout (RN-CHK-02). |
 | GET | `/checkout/{checkoutId}` | Obligatoria (`CLIENTE`) | Estado del checkout, expiración e intentos restantes. |
 | POST | `/checkout/{checkoutId}/pago` | Obligatoria (`CLIENTE`) | Datos de tarjeta, que se procesan en el simulador y **no se persisten**. Requiere `Idempotency-Key`. |
 | GET | `/pedidos` | Obligatoria (`CLIENTE`) | Pedidos del cliente (proxy de Ventas `/api/v1/pedidos/me`, filtrado por `sub`). |
